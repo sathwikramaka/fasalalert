@@ -6,7 +6,6 @@
 Live weather compared against IMD climate normals and the ICAR crop calendar, scored per crop and growth stage, mapped across India.
 
 [![Upstream](https://img.shields.io/badge/Team_repo-SpatioFarm-00d4ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SpatioFarm/fasalalert)
-[![Report](https://img.shields.io/badge/Project_report-Read-00ff88?style=for-the-badge&logo=microsoftword&logoColor=white)](docs/FasalAlert_Report.docx)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
@@ -44,7 +43,7 @@ python main.py
 
 ```
 data/                     GeoJSON boundaries, IMD normals, crop calendar and thresholds
-docs/                     project report
+docs/                     demo script
 src/gui/app.py            Streamlit dashboard
 src/logic/stress.py       CSS formula and classification
 src/logic/spatial.py      GeoPandas and Folium map
