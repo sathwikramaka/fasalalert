@@ -1,4 +1,6 @@
-import sys
+import os
 import subprocess
+import sys
 
-subprocess.run([sys.executable, "-m", "streamlit", "run", "src/gui/app.py"])
+app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "gui", "app.py")
+subprocess.run([sys.executable, "-m", "streamlit", "run", app])
