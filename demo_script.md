@@ -34,8 +34,8 @@ Action: Click the "Fetch & Analyse" button.
 
 Say:
 "When I click Fetch & Analyse, the app gets the last 30 days of
-weather from Open-Meteo for each district's coordinates, computes
-anomalies against the IMD normals for the same days, and scores each
+weather from NASA POWER for each district's coordinates, computes
+anomalies against the 2001–2025 normals for the same days, and scores each
 district using our CSS formula. All of this takes a few seconds."
 
 ---
