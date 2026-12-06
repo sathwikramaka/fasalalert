@@ -346,6 +346,7 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
 (() => {
 const F = window.FA, $ = id => document.getElementById(id);
 const fmt = (x, d = 0) => x.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const pts = x => Math.round(Math.abs(x)) === 1 ? 'point' : 'points';
 const sgn = (x, d = 1) => (Math.abs(x) < .5 * 10 ** -d ? '±' : x > 0 ? '+' : '−') + fmt(Math.abs(x), d);
 const day = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long'});
 const MONTH = new Date(F.end + 'T00:00').toLocaleDateString('en-GB', {month: 'long'});
@@ -406,7 +407,7 @@ $('month-dek').textContent = `Across ${fmt(inField.length)} districts, ${fmt(pai
 $('stats').innerHTML = [
   [warm, 'districts were warmer than normal', `By more than half a degree. Typical district: ${sgn(med(0))} °C.`],
   [dry, 'districts had less rain than normal', `By more than 5 mm. Typical district: ${sgn(med(1), 0)} mm.`],
-  [humid, 'districts had more humid air than normal', `By more than 2 points. Typical district: ${sgn(med(2), 0)} points.`],
+  [humid, 'districts had more humid air than normal', `By more than 2 points. Typical district: ${sgn(med(2), 0)} ${pts(med(2))}.`],
 ].map(([n, t, s]) => `<li class="stat"><b>${fmt(n)} <span style="display:inline;font-size:1rem;color:var(--muted)">of ${fmt(ok.length)}</span></b><span>${t}</span><small>${s}</small></li>`).join('');
 
 const clsColour = () => { const r = RAMP[dark() ? 'dark' : 'light']; return {Low: r[1], Moderate: r[3], High: r[5]}; };
@@ -519,7 +520,7 @@ const tipText = d => {
   if (!d) return '';
   let v;
   if (cur === 'css') { const s = score(d); v = s ? `${CN[s[1]]}, score <b>${fmt(s[0], 1)}</b>` : '<span>No crop scored this month</span>'; }
-  else { const L = LAYERS[cur]; v = `${L.name} <b>${sgn(delta(d, L.i), L.d)} ${L.unit === 'points' ? 'points' : L.unit}</b>`; }
+  else { const L = LAYERS[cur]; v = `${L.name} <b>${sgn(delta(d, L.i), L.d)} ${L.unit === 'points' ? pts(delta(d, L.i)) : L.unit}</b>`; }
   return `<b>${d.name}</b> <span>${d.state}</span><br>${d.held_by ? `<span>${HELD(d)}</span><br>` : ''}${v}`;
 };
 geo.eachLayer(l => {
