@@ -37,6 +37,18 @@ def normals_for_window(normals_df, district, state, days):
 
 
 # -----------------------------
+# HOT DAYS: days whose maximum temperature passed the crop's heat limit,
+# against the same days in a normal year (2001–2025 share for each month).
+# Missing days are skipped, not counted as cool ones.
+# -----------------------------
+def heat_days(tmax, normals_df, district, state, days, limit):
+    t = [x for x in tmax if x == x]
+    rows = normals_df[(normals_df["district"] == district) & (normals_df["state"] == state)]
+    share = rows.set_index("month").loc[[d.month for d in days], f"tmax_above_{limit}"].mean()
+    return {"hot": sum(x > limit for x in t), "usual": share * len(t), "days": len(t), "limit": limit}
+
+
+# -----------------------------
 # GROWTH STAGE FROM THE ICAR CROP CALENDAR
 # Returns None when the crop is not in the field that month.
 # -----------------------------
@@ -57,30 +69,31 @@ def crop_stage(sowing, harvest, month):
     return "vegetative" if f <= 0.5 else "flowering" if f < 0.8 else "grain_filling"
 
 
+def _hot(heat):
+    return (f"{heat['hot']} of {heat['days']} days above {heat['limit']} °C, "
+            f"against {heat['usual']:.0f} in a normal year")
+
+
 # -----------------------------
 # DIRECTION-AWARE ADVISORY GENERATOR
-# Sign of delta determines stress type:
-#   ΔTemp > 0  → heat stress     | ΔTemp < 0  → cold stress
+#   more hot days than normal → heat stress
 #   ΔRain < 0  → drought         | ΔRain > 0  → waterlogging
 #   ΔHum > 0   → fungal risk     | ΔHum < 0   → dry stress
 # -----------------------------
 # components (from stress.stress_components) picks the dominant driver by its
-# share of the score; without it, raw |delta| is compared, which mixes °C, mm and %.
-def generate_advisory(css, crop, anomalies=None, components=None):
+# share of the score; heat is the dict from heat_days.
+def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
 
     if css < 3:
         return f"{crop}: No stress. Conditions are normal."
 
     elif css < 6:
         if anomalies:
-            dt = anomalies["delta_temp"]
             dr = anomalies["delta_rain"]
             dh = anomalies["delta_humidity"]
             hints = []
-            if dt > 2:
-                hints.append("above-normal temperature — monitor for heat stress")
-            elif dt < -2:
-                hints.append("below-normal temperature — watch for cold damage")
+            if heat and heat["hot"] >= heat["usual"] + 3:
+                hints.append(f"{_hot(heat)} — monitor for heat stress")
             if dr < -10:
                 hints.append("rainfall deficit — consider supplemental irrigation")
             elif dr > 10:
@@ -90,37 +103,22 @@ def generate_advisory(css, crop, anomalies=None, components=None):
             elif dh < -10:
                 hints.append("low humidity — increase irrigation frequency")
             if hints:
-                return f"{crop}: Moderate stress. {'; '.join(hints).capitalize()}."
+                h = "; ".join(hints)
+                return f"{crop}: Moderate stress. {h[0].upper() + h[1:]}."
         return f"{crop}: Moderate stress. Monitor field conditions closely."
 
     else:
         # High stress — direction-specific urgent advisory
-        if anomalies:
-            dt = anomalies["delta_temp"]
+        if anomalies and components:
             dr = anomalies["delta_rain"]
             dh = anomalies["delta_humidity"]
 
-            # Find dominant driver
-            temp_contrib = abs(dt)
-            rain_contrib = abs(dr)
-            hum_contrib  = abs(dh)
-
-            dominant = max(
-                ("temp", components["temp"]     if components else temp_contrib),
-                ("rain", components["rain"]     if components else rain_contrib),
-                ("hum",  components["humidity"] if components else hum_contrib),
-                key=lambda x: x[1]
-            )[0]
+            # The dominant driver is the largest part of the score
+            dominant = max(components, key=components.get)
 
             if dominant == "temp":
-                if dt > 0:
-                    return (f"{crop}: HIGH heat stress "
-                            f"({dt:.1f} °C above normal). "
-                            f"Irrigate within 48 hours to cool root zone.")
-                else:
-                    return (f"{crop}: HIGH cold stress "
-                            f"({-dt:.1f} °C below normal). "
-                            f"Apply frost protection immediately.")
+                return (f"{crop}: HIGH heat stress ({_hot(heat)}). "
+                        f"Irrigate within 48 hours to cool root zone.")
 
             elif dominant == "rain":
                 if dr < 0:
@@ -151,8 +149,10 @@ def generate_advisory(css, crop, anomalies=None, components=None):
 if __name__ == "__main__":
 
     anomalies = get_anomalies(38, 5, 85, 29, 50, 68)
+    heat = {"hot": 18, "usual": 4, "days": 30, "limit": 35}
+    parts = {"temp": 0.28, "rain": 0.1, "humidity": 0.05}
     print("Anomalies:", anomalies)
 
-    print(generate_advisory(8.5, "Wheat", anomalies))
-    print(generate_advisory(4.2, "Rice",  anomalies))
+    print(generate_advisory(8.5, "Wheat", anomalies, parts, heat))
+    print(generate_advisory(4.2, "Rice",  anomalies, parts, heat))
     print(generate_advisory(1.5, "Maize", anomalies))

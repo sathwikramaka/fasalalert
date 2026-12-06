@@ -17,7 +17,7 @@ os.chdir(ROOT)
 
 from src.logic.spatial import BASE, load_districts, weather_points
 from src.logic.stress import load_thresholds, stress_components, calculate_css, classify_css
-from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage
+from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage, heat_days
 from src.utils.weather_api import get_weather_batch
 
 OUT = "docs/assets"
@@ -46,21 +46,23 @@ for w in weather.itertuples():
     if n is None:
         continue
     a = get_anomalies(w.temperature, w.rainfall, w.humidity, *n)
-    deltas = (a["delta_temp"], a["delta_rain"], a["delta_humidity"])
     scored = {}
     for crop, season in calendar.get((w.gadm, w.state), {}).items():
         stage = crop_stage(season["sowing"], season["harvest"], month)
         if crop not in thresholds or stage is None:
             continue
-        css = calculate_css(*deltas, crop, stage, thresholds)
-        parts = stress_components(*deltas, crop, stage, thresholds)
+        heat = heat_days(w.tmax, normals, w.district, w.state, days, thresholds[crop][stage]["temp_threshold"])
+        args = (heat, a["delta_rain"], a["delta_humidity"], crop, stage, thresholds)
+        css, parts = calculate_css(*args), stress_components(*args)
         scored[crop] = {
             "stage": stage, "css": css, "cls": classify_css(css),
             "driver": max(parts, key=parts.get),
-            "advice": generate_advisory(css, crop.capitalize(), a, parts).split(": ", 1)[1],
+            "hot": [heat["hot"], round(heat["usual"]), heat["limit"]],  # days above the limit, normally, limit
+            "advice": generate_advisory(css, crop.capitalize(), a, parts, heat).split(": ", 1)[1],
         }
         rows.append({"district": w.district, "state": w.state, "crop": crop, "stage": stage,
                      "temp_c": w.temperature, "normal_temp_c": round(n[0], 1),
+                     "heat_limit_c": heat["limit"], "hot_days": heat["hot"], "normal_hot_days": round(heat["usual"], 1),
                      "rain_mm": w.rainfall, "normal_rain_mm": round(n[1], 1),
                      "humidity_pct": w.humidity, "normal_humidity_pct": round(n[2], 1),
                      "css": css, "category": classify_css(css), "advisory": scored[crop]["advice"]})
@@ -118,4 +120,5 @@ print(f"Weather {start} to {end}: {len(weather)} of {len(gdf)} districts, {len(d
 print("Temperature against normal, °C:", gaps.describe().round(2).to_dict())
 print("Furthest from normal:", gaps.abs().sort_values().tail(8).round(1).to_dict())
 print(df.groupby(["crop", "category"]).size().unstack(fill_value=0))
+print("Main cause:", pd.Series([s["driver"] for d in districts for s in d["crops"].values()]).value_counts().to_dict())
 print(f"data.js {os.path.getsize(f'{OUT}/data.js') / 1e6:.1f} MB")
