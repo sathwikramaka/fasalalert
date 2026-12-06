@@ -38,7 +38,7 @@ states     = sorted(gdf["state"].unique())
 # ---------------------------
 st.sidebar.header("🔍 User Inputs")
 
-selected_state = st.sidebar.selectbox("Select State", states)
+selected_state = st.sidebar.selectbox("Select State", states, index=states.index("Punjab"))
 
 districts_in_state = sorted(
     gdf[gdf["state"] == selected_state]["district"].unique()

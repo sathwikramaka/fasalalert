@@ -121,24 +121,24 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None, hum
             dominant = max(components, key=components.get)
 
             if dominant == "temp":
-                return (f"{crop}: HIGH heat stress ({_hot(heat)}). "
+                return (f"{crop}: High heat stress ({_hot(heat)}). "
                         f"Irrigate within 48 hours to cool root zone.")
 
             elif dominant == "rain":
                 if dr < 0:
-                    return (f"{crop}: HIGH drought stress "
+                    return (f"{crop}: High drought stress "
                             f"({-dr:.0f} mm less rain than normal). "
                             f"Irrigate immediately — crop water demand critical.")
                 else:
-                    return (f"{crop}: HIGH waterlogging risk "
+                    return (f"{crop}: High waterlogging risk "
                             f"({dr:.0f} mm more rain than normal). "
                             f"Ensure drainage channels are clear.")
 
             else:  # humidity dominant
-                return (f"{crop}: HIGH humidity stress ({_humid(humid)}). "
+                return (f"{crop}: High humidity stress ({_humid(humid)}). "
                         f"Apply fungicide — disease outbreak risk.")
 
-        return f"{crop}: HIGH stress! Take immediate action (irrigation/spray)."
+        return f"{crop}: High stress. Take immediate action: irrigate or spray."
 
 
 # -----------------------------

@@ -48,7 +48,7 @@ a = get_anomalies(38, 20, 60, 29, 50, 60)
 heat = {"over": 20, "usual": 2, "days": 30, "limit": 35}
 parts = stress_components(heat, a["delta_rain"], none, "wheat", "grain_filling", thresholds)
 assert parts["temp"] > parts["rain"]
-assert "heat stress (20 of 30 days above 35 °C, against 2 in a normal year)" in generate_advisory(7, "Wheat", a, parts, heat, none)
+assert "Wheat: High heat stress (20 of 30 days above 35 °C, against 2 in a normal year)" in generate_advisory(7, "Wheat", a, parts, heat, none)
 #    and a humid month (25 humid days against 5) with no other stress names humidity
 humid = {"over": 25, "usual": 5, "days": 30, "limit": 85}
 parts = stress_components(none, 0, humid, "soybean", "flowering", thresholds)
