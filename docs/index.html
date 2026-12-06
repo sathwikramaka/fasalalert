@@ -347,6 +347,7 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
 (() => {
 const F = window.FA, $ = id => document.getElementById(id);
 const fmt = (x, d = 0) => x.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const one = x => fmt(Math.floor(x * 10 + 1e-9) / 10, 1);   // score rounded down: 5.95 is Moderate, so 5.9, not 6.0
 const pts = x => Math.round(Math.abs(x)) === 1 ? 'point' : 'points';
 const sgn = (x, d = 1) => (Math.abs(x) < .5 * 10 ** -d ? '±' : x > 0 ? '+' : '−') + fmt(Math.abs(x), d);
 const day = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long'});
@@ -433,7 +434,7 @@ const drawWorst = () => {
   const top = F.crops.flatMap(c => pairs.filter(p => p.c === c).sort((a, b) => b.css - a.css).slice(0, 3));
   $('worst-rows').innerHTML = top.map(p =>
     `<tr><td>${p.d.name}<small>${p.d.state}</small></td><td>${CN[p.c]}<small>${SN[p.stage]}</small></td>
-     <td><span class="lvl">${sw(C[p.cls])}${p.cls}</span></td><td>${fmt(p.css, 1)}</td><td>${p.advice}${p.driver ? `<small>Main cause: ${DRV[p.driver]}</small>` : ''}</td></tr>`).join('');
+     <td><span class="lvl">${sw(C[p.cls])}${p.cls}</span></td><td>${one(p.css)}</td><td>${p.advice}${p.driver ? `<small>Main cause: ${DRV[p.driver]}</small>` : ''}</td></tr>`).join('');
 };
 $('levels').innerHTML = LEVELS.map(([k, r, t], i) => `<li>${sw(RAMP.light[i * 2 + 1])}<b>${k}</b><span>Score ${r}. ${t}</span></li>`).join('');
 const drawLevels = () => { const C = clsColour(); $('levels').querySelectorAll('.sw').forEach((s, i) => s.style.background = C[LEVELS[i][0]]); };
@@ -520,7 +521,7 @@ onTheme = () => { BASES.Plain.setStyle(landStyle); border.setStyle({color: css('
 const tipText = d => {
   if (!d) return '';
   let v;
-  if (cur === 'css') { const s = score(d); v = s ? `${CN[s[1]]}, score <b>${fmt(s[0], 1)}</b>` : '<span>No crop scored this month</span>'; }
+  if (cur === 'css') { const s = score(d); v = s ? `${CN[s[1]]}, score <b>${one(s[0])}</b>` : '<span>No crop scored this month</span>'; }
   else { const L = LAYERS[cur]; v = `${L.name} <b>${sgn(delta(d, L.i), L.d)} ${L.unit === 'points' ? pts(delta(d, L.i)) : L.unit}</b>`; }
   return `<b>${d.name}</b> <span>${d.state}</span><br>${d.held_by ? `<span>${HELD(d)}</span><br>` : ''}${v}`;
 };
@@ -544,7 +545,7 @@ function popup(d, at) {
   const cs = Object.entries(d.crops).sort((a, b) => b[1].css - a[1].css);
   if (d.held_by) h += '<small>The crop calendar does not cover this area, so no crops are scored.</small>';
   else if (cs.length) {
-    h += '<h4>Crops in the field</h4>' + cs.map(([c, s]) => row(`${CN[c]}, ${SN[s.stage]}`, `${sw(C[s.cls])}${s.cls} ${fmt(s.css, 1)}`)).join('');
+    h += '<h4>Crops in the field</h4>' + cs.map(([c, s]) => row(`${CN[c]}, ${SN[s.stage]}`, `${sw(C[s.cls])}${s.cls} ${one(s.css)}`)).join('');
     const [c, s] = crop !== 'all' && d.crops[crop] ? [crop, d.crops[crop]] : cs[0];
     h += `<p class="adv"><b>${CN[c]}:</b> ${s.advice}</p>`;
   } else h += '<small>None of the six crops is in the field here this month.</small>';
