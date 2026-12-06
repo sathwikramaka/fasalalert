@@ -1,3 +1,6 @@
+import calendar
+import re
+
 import pandas as pd
 
 # -----------------------------
@@ -21,13 +24,58 @@ def get_anomalies(temp, rain, humidity, normal_temp, normal_rain, normal_humidit
 
 
 # -----------------------------
+# IMD NORMALS FOR THE SAME DAYS AS THE OBSERVED WINDOW
+# Temperature and humidity: mean of each day's monthly normal.
+# Rainfall: each day gets its month's total / days in that month, summed,
+# so a 30-day window is compared with about one month of normal rain.
+# -----------------------------
+def normals_for_window(normals_df, district, state, days):
+    rows = normals_df[normals_df["district"].str.lower() == district.lower()]
+    if rows["state"].nunique() > 1:  # Aurangabad, Bilaspur, Hamirpur, Raigarh are in two states
+        rows = rows[rows["state"] == state]
+    if rows.empty:
+        return None
+    month = rows.set_index("month")
+    temp = rain = hum = 0.0
+    for d in days:
+        m = month.loc[d.month]
+        temp += m["normal_temp_c"]
+        hum  += m["normal_humidity_pct"]
+        rain += m["normal_rainfall_mm"] / calendar.monthrange(d.year, d.month)[1]
+    return temp / len(days), rain, hum / len(days)
+
+
+# -----------------------------
+# GROWTH STAGE FROM THE ICAR CROP CALENDAR
+# Returns None when the crop is not in the field that month.
+# -----------------------------
+MONTHS = {name: i for i, name in enumerate(calendar.month_name) if name}
+
+def crop_stage(sowing, harvest, month):
+    sow  = MONTHS[re.findall(r"[A-Z][a-z]+", sowing)[0]]    # "May – June" -> May
+    harv = MONTHS[re.findall(r"[A-Z][a-z]+", harvest)[-1]]  # "March – April" -> April
+    length = (harv - sow) % 12 or 12
+    p = (month - sow) % 12
+    if p > length:
+        return None
+    if p == 0:
+        return "sowing"
+    if p == length:
+        return "harvest"
+    f = p / length
+    return "vegetative" if f <= 0.5 else "flowering" if f < 0.8 else "grain_filling"
+
+
+# -----------------------------
 # DIRECTION-AWARE ADVISORY GENERATOR
 # Sign of delta determines stress type:
 #   ΔTemp > 0  → heat stress     | ΔTemp < 0  → cold stress
 #   ΔRain < 0  → drought         | ΔRain > 0  → waterlogging
 #   ΔHum > 0   → fungal risk     | ΔHum < 0   → dry stress
 # -----------------------------
-def generate_advisory(css, crop, anomalies=None):
+# components (from stress.stress_components) picks the dominant driver by its
+# share of the score; without it, raw |delta| is compared, which mixes °C, mm and %.
+def generate_advisory(css, crop, anomalies=None, components=None):
 
     if css < 3:
         return f"{crop}: No stress. Conditions are normal."
@@ -67,9 +115,9 @@ def generate_advisory(css, crop, anomalies=None):
             hum_contrib  = abs(dh)
 
             dominant = max(
-                ("temp", temp_contrib),
-                ("rain", rain_contrib),
-                ("hum",  hum_contrib),
+                ("temp", components["temp"]     if components else temp_contrib),
+                ("rain", components["rain"]     if components else rain_contrib),
+                ("hum",  components["humidity"] if components else hum_contrib),
                 key=lambda x: x[1]
             )[0]
 
