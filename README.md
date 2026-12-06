@@ -5,9 +5,9 @@
 **Which Indian districts' crops are under weather stress, and what should farmers do?**
 The last 30 days of weather in every district compared with the normal for the same days, scored for each crop at its current growth stage, and mapped across the whole of India with advice.
 
-[![Live dashboard](https://img.shields.io/badge/Live_dashboard-Open-00d4ff?style=for-the-badge&logo=leaflet&logoColor=white)](https://sathwikramaka.github.io/fasalalert/)
+[![Streamlit app](https://img.shields.io/badge/Streamlit_app-Open-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://fasalalert-iirs.streamlit.app)
+[![Static map](https://img.shields.io/badge/Static_map-Open-00d4ff?style=for-the-badge&logo=leaflet&logoColor=white)](https://sathwikramaka.github.io/fasalalert/)
 [![Snapshot CSV](https://img.shields.io/badge/Snapshot-CSV-00ff88?style=for-the-badge&logo=databricks&logoColor=white)](docs/assets/fasalalert_snapshot.csv)
-[![Streamlit app](https://img.shields.io/badge/Streamlit_app-Run_locally-f37626?style=for-the-badge&logo=streamlit&logoColor=white)](#-run-it-yourself)
 
 [![tests](https://github.com/sathwikramaka/fasalalert/actions/workflows/tests.yml/badge.svg)](https://github.com/sathwikramaka/fasalalert/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -18,22 +18,22 @@ The last 30 days of weather in every district compared with the normal for the s
 ![NASA POWER](https://img.shields.io/badge/NASA_POWER-0B3D91?logo=nasa&logoColor=white)
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)
 
-<img src="docs/figures/dashboard.jpg" width="900" alt="Dashboard: map of India within its official boundary, districts coloured by crop stress score, with the highest scores on the south-east coast">
+<a href="https://fasalalert-iirs.streamlit.app"><img src="docs/figures/app.jpg" width="900" alt="The Streamlit app: map of India within its official boundary, districts coloured by crop stress score, with the highest scores on the south-east coast"></a>
 
 </div>
 
 ---
 
-## 🧭 Two ways to use it
+## 🧭 Where to use it
 
-| | Live dashboard | Streamlit app |
+| | Streamlit app | Static map |
 |---|---|---|
-| **Where** | [sathwikramaka.github.io/fasalalert](https://sathwikramaka.github.io/fasalalert/), in any browser, nothing to install | On your own computer: `python main.py` (steps in [Run it yourself](#-run-it-yourself)) |
-| **What** | Every district and every crop in the field this month, on one map of India | Up to 20 districts of one state, for the crop and stage you pick |
-| **Weather** | A snapshot of the last 30 days, refreshed by running `scripts/build_dashboard.py` | Fetched from NASA POWER when you click *Fetch & Analyse* |
-| **Built with** | HTML and Leaflet, on GitHub Pages | Streamlit and Folium |
+| **Where** | [fasalalert-iirs.streamlit.app](https://fasalalert-iirs.streamlit.app) | [sathwikramaka.github.io/fasalalert](https://sathwikramaka.github.io/fasalalert/) |
+| **What** | Everything, on three pages. *India this month*: the map of every district and crop, the month's numbers, the crops in the field and the most stressed districts. *Pick districts*: fresh weather for up to 20 districts of one state, for the crop and stage you choose. *How the score works*: the method, the team and the data | The *India this month* map and numbers only |
+| **Weather** | *India this month* reads the snapshot below; *Pick districts* fetches from NASA POWER when you click *Fetch & Analyse* | The snapshot below |
+| **Built with** | Streamlit, Folium and Altair, on Streamlit Community Cloud | HTML and Leaflet, on GitHub Pages |
 
-Both use the same Python code for the weather, the normals and the score (`src/`). The live dashboard is a static page because GitHub Pages only serves files and cannot run Python, so `scripts/build_dashboard.py` scores every district in Python and writes the results into the page's data file, `docs/assets/data.js`. The Streamlit app needs Python running behind it, so it runs on your computer.
+Both read the same snapshot, `docs/assets/data.js`, which `scripts/build_dashboard.py` writes after scoring every district in Python, so their numbers match. The app sleeps after 12 hours without visitors and takes a moment to wake up; the static map, plain files served by GitHub Pages, opens at once. To run the app on your own computer, see [Run it yourself](#-run-it-yourself).
 
 ## 📊 Key results
 
@@ -74,8 +74,8 @@ Each file, where it comes from and its terms: [`data/README.md`](data/README.md)
 | **The whole of India** | **On a phone** |
 | <img src="docs/figures/dashboard_kashmir.jpg" width="430" alt="Jammu and Kashmir and Ladakh within India's official boundary, including Gilgit-Baltistan and Aksai Chin, with the temperature for Aksai Chin on hover"> | <img src="docs/figures/dashboard_phone.jpg" width="200" alt="The dashboard on a phone, the whole of India fitting the screen"> |
 
-A single static page on GitHub Pages: pick a crop or a weather layer, switch between plain and satellite maps and between light and dark mode, hover a district for its score and click it for the weather, each crop's level and the advice.
-**[Open the live dashboard →](https://sathwikramaka.github.io/fasalalert/)**
+The static map on GitHub Pages; the app's *India this month* page shows the same map and numbers. Pick a crop or a weather layer, switch between plain and satellite maps and between light and dark mode, hover a district for its score and click it for the weather, each crop's level and the advice.
+**[Open the Streamlit app →](https://fasalalert-iirs.streamlit.app)** · **[Open the static map →](https://sathwikramaka.github.io/fasalalert/)**
 
 ## 🚀 Run it yourself
 
@@ -87,11 +87,11 @@ pip install -r requirements.txt
 
 | Want to… | Do this |
 |---|---|
-| Run the Streamlit app | `python main.py` (opens http://localhost:8501) |
-| Open the dashboard locally | `python -m http.server 8766 -d docs` → http://localhost:8766 |
-| Refresh the dashboard with the latest 30 days | `python scripts/build_dashboard.py` (about 5 minutes, writes `docs/assets/`) |
+| Run the Streamlit app on your computer | `python main.py` (opens http://localhost:8501) |
+| Open the static map locally | `python -m http.server 8766 -d docs` → http://localhost:8766 |
+| Refresh the app's and the static map's data with the latest 30 days | `python scripts/build_dashboard.py` (about 5 minutes, writes `docs/assets/`), then push |
 | Check the scoring, the map data and the app | `python tests/test_pipeline.py`, `python tests/test_geo.py` and `python tests/test_app.py` (run on every push) |
-| Put the app online | On [Streamlit Community Cloud](https://share.streamlit.io): repository `sathwikramaka/fasalalert`, branch `main`, main file `src/gui/app.py`, Python 3.12 |
+| Put the app online | Done: [fasalalert-iirs.streamlit.app](https://fasalalert-iirs.streamlit.app) runs from `main` on [Streamlit Community Cloud](https://share.streamlit.io) (main file `src/gui/app.py`, Python 3.12) and updates itself after each push |
 | Remake the normals or the boundary files | `python scripts/make_normals.py`, `python scripts/make_boundaries.py` (once; the results are in `data/`) |
 
 <details>
@@ -122,16 +122,19 @@ CSS = [ w1 × max(0, hot days − normal hot days) / days
 <summary><b>Folder layout</b></summary>
 
 ```
-src/gui/app.py               the Streamlit app (runs on your computer)
+src/gui/app.py               the Streamlit app: its three pages, india.py, pick.py and how.py
+src/gui/india.py             India this month: the map, numbers, crops and most stressed districts
+src/gui/pick.py              Pick districts: fresh weather for the districts, crop and stage you choose
+src/gui/how.py               How the score works, the team and the data
 src/logic/stress.py          CSS formula and classification
 src/logic/spatial.py         districts with current names, weather points, Folium map
 src/utils/weather_api.py     30-day weather and normals from NASA POWER
 src/utils/helpers.py         anomalies, normals for a date window, crop stage, advisory
-scripts/build_dashboard.py   scores every district and writes the live dashboard's data
+scripts/build_dashboard.py   scores every district and writes the snapshot both maps read
 scripts/make_normals.py      monthly normals for every district (run once)
 scripts/make_boundaries.py   India's boundary, the regions GADM leaves out, base map (run once)
-tests/                       test_pipeline.py (scoring), test_geo.py (map data), test_app.py (the app starts)
-docs/                        the live dashboard (GitHub Pages): index.html, assets/ (data, CSV), figures/
+tests/                       test_pipeline.py (scoring), test_geo.py (map data), test_app.py (every app page runs)
+docs/                        the static map (GitHub Pages): index.html, assets/ (snapshot, CSV), figures/
 data/                        boundaries, normals, crop calendar and thresholds; sources in data/README.md
 main.py                      starts the Streamlit app
 ```
@@ -148,6 +151,7 @@ main.py                      starts the Streamlit app
 - **Real normals, from the same source as the weather.** `imd_district_normals.csv` was not district data: its 593 districts shared 33 rounded profiles, about one per state, so a hill district got the plains' normal (Uttarkashi read 26 °C colder than "normal"). Weather and normals now both come from NASA POWER at each district's own point: daily values for the last 30 days, and the 2001–2025 monthly climatology. The 6 °C screen that hid 28 hill districts is no longer needed and is gone.
 - **Current names.** Odisha, Uttarakhand, Ladakh (Leh and Kargil), Budgam, Baramulla, Poonch, and Diu, which GADM labels "Junagadh". Diu was taking the crops of Junagadh in Gujarat; the calendar is now matched on district and state.
 - **No made-up numbers.** The app filled in 30 °C, 50 mm and 70 % for any district without a normal and scored it anyway; it now leaves the district out and says so.
+- **Everything in the Streamlit app.** The app scored only the districts you picked, and the national map lived on a separate static page. The app now has three pages, with the national map, the month's numbers, the crops in the field and the most stressed districts built in Streamlit from the same snapshot, and it is online at [fasalalert-iirs.streamlit.app](https://fasalalert-iirs.streamlit.app).
 - **Smaller fixes.** The app and `main.py` work from any folder; the 20-district limit in the app is enforced; the Folium map uses the same colours as the dashboard; a Low score no longer says conditions are normal; the old OpenWeatherMap output file, an unused CSV helper and empty README stubs are removed; `test_geo.py` now checks the map data; tests run on every push; MIT licence for the code.
 
 </details>
@@ -183,7 +187,7 @@ Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
 
 | Member | Built |
 |---|---|
-| **Sathwik Ramaka** | the Streamlit app (`app.py`) and the live dashboard (`docs/`, `build_dashboard.py`) · [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
+| **Sathwik Ramaka** | the Streamlit app (`src/gui/`) and the static map (`docs/`, `build_dashboard.py`) · [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
 | **Swathi A Patil** | `stress.py`, `crop_thresholds.json`, `crop_calendar.json` |
 | **Kadiri Yaswanthi** | `weather_api.py` — weather data · [LinkedIn](https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/) · [GitHub](https://github.com/YASWANTHI2410) |
 | **Himanshu Bhanja** | `spatial.py`, `helpers.py`, repo setup · [LinkedIn](https://www.linkedin.com/in/himanshu-bhanja-70362a2bb/) |
