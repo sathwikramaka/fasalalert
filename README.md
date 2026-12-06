@@ -7,7 +7,7 @@ The last 30 days of weather in every district compared with IMD climate normals,
 
 [![Live dashboard](https://img.shields.io/badge/Live_dashboard-Open-00d4ff?style=for-the-badge&logo=leaflet&logoColor=white)](https://sathwikramaka.github.io/fasalalert/)
 [![Snapshot CSV](https://img.shields.io/badge/Snapshot-CSV-00ff88?style=for-the-badge&logo=databricks&logoColor=white)](docs/assets/fasalalert_snapshot.csv)
-[![Team repo](https://img.shields.io/badge/Team_repo-SpatioFarm-f37626?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SpatioFarm/fasalalert)
+[![Streamlit app](https://img.shields.io/badge/Streamlit_app-Run_it-f37626?style=for-the-badge&logo=streamlit&logoColor=white)](#-run-it-yourself)
 
 ![Python](https://img.shields.io/badge/Python_3.12-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
@@ -134,7 +134,7 @@ The normals file shares 33 rounded profiles across 593 districts, mostly one per
 
 ## 👥 Team
 
-SpatioFarm · Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
+Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
 
 | Member | Built |
 |---|---|
@@ -143,4 +143,4 @@ SpatioFarm · Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-IS
 | **Kadiri Yaswanthi** | `weather_api.py` — weather data · [LinkedIn](https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/) · [GitHub](https://github.com/YASWANTHI2410) |
 | **Himanshu Bhanja** | `spatial.py`, `helpers.py`, repo setup · [LinkedIn](https://www.linkedin.com/in/himanshu-bhanja-70362a2bb/) |
 
-<sub>This is a fork of the team repository [SpatioFarm/fasalalert](https://github.com/SpatioFarm/fasalalert). Weather data by [Open-Meteo.com](https://open-meteo.com/).</sub>
+<sub>Weather data by [Open-Meteo.com](https://open-meteo.com/).</sub>
