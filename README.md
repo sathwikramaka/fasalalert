@@ -90,7 +90,8 @@ pip install -r requirements.txt
 | Run the Streamlit app | `python main.py` (opens http://localhost:8501) |
 | Open the dashboard locally | `python -m http.server 8766 -d docs` → http://localhost:8766 |
 | Refresh the dashboard with the latest 30 days | `python scripts/build_dashboard.py` (about 5 minutes, writes `docs/assets/`) |
-| Check the scoring and the map data | `python tests/test_pipeline.py` and `python tests/test_geo.py` (run on every push) |
+| Check the scoring, the map data and the app | `python tests/test_pipeline.py`, `python tests/test_geo.py` and `python tests/test_app.py` (run on every push) |
+| Put the app online | On [Streamlit Community Cloud](https://share.streamlit.io): repository `sathwikramaka/fasalalert`, branch `main`, main file `src/gui/app.py`, Python 3.12 |
 | Remake the normals or the boundary files | `python scripts/make_normals.py`, `python scripts/make_boundaries.py` (once; the results are in `data/`) |
 
 <details>
@@ -129,7 +130,7 @@ src/utils/helpers.py         anomalies, normals for a date window, crop stage, a
 scripts/build_dashboard.py   scores every district and writes the live dashboard's data
 scripts/make_normals.py      monthly normals for every district (run once)
 scripts/make_boundaries.py   India's boundary, the regions GADM leaves out, base map (run once)
-tests/                       test_pipeline.py (scoring), test_geo.py (map data)
+tests/                       test_pipeline.py (scoring), test_geo.py (map data), test_app.py (the app starts)
 docs/                        the live dashboard (GitHub Pages): index.html, assets/ (data, CSV), figures/
 data/                        boundaries, normals, crop calendar and thresholds; sources in data/README.md
 main.py                      starts the Streamlit app

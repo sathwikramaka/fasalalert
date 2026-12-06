@@ -29,7 +29,7 @@ st.caption("Scores the districts you pick with the last 30 days of NASA POWER we
 # ---------------------------
 # LOAD STATIC DATA (cached)
 # ---------------------------
-@st.cache_data
+@st.cache_resource  # one shared copy of the 78 MB district file; only read, never changed
 def load_geo():
     return load_districts()
 
