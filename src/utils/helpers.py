@@ -101,7 +101,7 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None, hum
             hints = []
             if heat and heat["over"] >= heat["usual"] + 3:
                 hints.append(f"{_hot(heat)} — monitor for heat stress")
-            if dr < -10:
+            if dr < -10 and (not components or components["rain"] > 0):  # not at harvest
                 hints.append("rainfall deficit — consider supplemental irrigation")
             elif dr > 10:
                 hints.append("excess rainfall — check field drainage")
