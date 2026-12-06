@@ -397,7 +397,6 @@ const colour = d => {
 // ---------- intro and results ----------
 const all = F.districts, ok = all.filter(d => !d.held_by), inField = all.filter(d => Object.keys(d.crops).length);  // ok: districts, not the occupied areas
 const HELD = d => `Indian territory under ${d.held_by === 'China' ? 'Chinese' : 'Pakistani'} occupation`;
-for (const d of all) for (const s of Object.values(d.crops)) s.advice = s.advice.replace(/^HIGH /, 'High ');  // the app's advice shouts
 const pairs = all.flatMap(d => Object.entries(d.crops).map(([c, s]) => ({d, c, ...s})));
 const nCls = k => pairs.filter(p => p.cls === k).length;
 $('lede').innerHTML = `We compared the last 30 days of weather in all <strong class="num">${fmt(ok.length)}</strong> districts with what is normal, and scored each crop at its current stage. Weather from ${day(F.start)} to ${day(F.end)}.`;

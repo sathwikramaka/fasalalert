@@ -31,11 +31,7 @@ WEATHER = {  # name, place in obs/norm, unit, decimals, edges, colours from belo
 @st.cache_resource
 def snapshot():
     js = open("docs/assets/data.js", encoding="utf-8").read()
-    S = {k: json.loads(v) for k, v in re.findall(r"window\.(\w+) = (.*?);\n", js)}
-    for d in S["FA"]["districts"]:
-        for s in d["crops"].values():
-            s["advice"] = re.sub(r"^HIGH ", "High ", s["advice"])  # the advice shouts
-    return S
+    return {k: json.loads(v) for k, v in re.findall(r"window\.(\w+) = (.*?);\n", js)}
 
 
 def one(x):  # one decimal rounded down, so 5.95 (Moderate) shows 5.9, not a High-looking 6.0

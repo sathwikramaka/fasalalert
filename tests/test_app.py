@@ -13,7 +13,7 @@ assert len(at.metric) == 3 and len(at.table) == 1
 
 at.switch_page("pick.py").run()
 assert not at.exception, at.exception
-assert "Punjab" in at.sidebar.selectbox[0].options
+assert at.sidebar.selectbox[0].value == "Punjab"
 assert at.sidebar.radio[0].options == ["Sowing", "Vegetative", "Flowering", "Grain filling", "Harvest"]
 assert at.sidebar.button[0].label == "🚀 Fetch & Analyse"
 
