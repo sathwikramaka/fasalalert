@@ -93,7 +93,7 @@ def _humid(humid):
 def generate_advisory(css, crop, anomalies=None, components=None, heat=None, humid=None):
 
     if css < 3:
-        return f"{crop}: No stress. Conditions are normal."
+        return f"{crop}: Low stress. No action needed."
 
     elif css < 6:
         if anomalies:

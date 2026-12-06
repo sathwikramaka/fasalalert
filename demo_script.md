@@ -1,31 +1,34 @@
 # FasalAlert — Live Demo Script
-**Presenter:** Sathvik (Member 2 — GUI)
-**Target Duration:** 4–5 minutes
-**Setup:** App running at localhost:8501, browser open, internet on (no API key needed)
+**Presenter:** Sathwik Ramaka (app and dashboard)
+**Target Duration:** 5–6 minutes
+**Setup:** Streamlit app running at localhost:8501 (`python main.py`), the live dashboard open in a second tab (https://sathwikramaka.github.io/fasalalert/), internet on (no API key needed)
 
 ---
 
 ## INTRO (30 seconds)
 Say:
-"This is FasalAlert — a real-time crop stress advisory dashboard built
-for district agricultural officers. I'll now do a live walkthrough using
-5 districts across two states, with Wheat at the Grain-filling stage —
-one of the most heat-sensitive phases for wheat."
+"This is FasalAlert, a crop stress advisory for district agricultural
+officers. It compares the last 30 days of weather in a district with what
+is normal for the same days, and scores each crop at its growth stage.
+It comes in two parts: a live dashboard for the whole country, and this
+app, which scores the districts you pick with fresh weather."
 
 ---
 
 ## STEP 1 — Sidebar Setup (45 seconds)
 Action: In the sidebar, select the following:
 - State → Punjab
-- Districts → Select: Ludhiana, Amritsar, Karnal, Hisar, Jaipur
+- Districts → Ludhiana, Amritsar, Patiala, Bathinda, Gurdaspur
 - Crop → Wheat
-- Growth Stage → Grain-filling
+- Growth Stage → the stage wheat is at now in Punjab: Sowing in October,
+  Vegetative November to January, Flowering in February, Grain filling in
+  March, Harvest in April
 
 Say:
-"I've selected 5 districts across Punjab, Haryana and Rajasthan.
-The crop is Wheat and the growth stage is Grain-filling — this is
-when wheat is most vulnerable to heat stress. The sidebar lets you
-select up to 20 districts at once for state-level monitoring."
+"I've picked five wheat districts in Punjab. The growth stage matters:
+wheat at grain filling is hurt by days above 35 °C, while at the
+vegetative stage the limit is 28 °C. The app takes up to 20 districts
+of one state at a time."
 
 ---
 
@@ -33,10 +36,10 @@ select up to 20 districts at once for state-level monitoring."
 Action: Click the "Fetch & Analyse" button.
 
 Say:
-"When I click Fetch & Analyse, the app gets the last 30 days of
-weather from NASA POWER for each district's coordinates, computes
-anomalies against the 2001–2025 normals for the same days, and scores each
-district using our CSS formula. All of this takes a few seconds."
+"The app now gets the last 30 days of weather from NASA POWER at each
+district's centre, compares it with the 2001–2025 normal for the same
+days at the same point, and scores each district with our Crop Stress
+Score, from 0 to 10."
 
 ---
 
@@ -44,60 +47,75 @@ district using our CSS formula. All of this takes a few seconds."
 Action: Point to the 4 metric cards at the top.
 
 Say:
-"At the top we have four summary cards — the average Crop Stress Score
-across all selected districts, the hottest district, the wettest, and
-the most stressed. This gives an instant overview without needing to
-read the full table."
+"The four cards give the average Crop Stress Score of the selection, the
+hottest district, the wettest, and the most stressed, so you get the
+picture before reading the table."
 
 ---
 
 ## STEP 4 — District Detail Table (45 seconds)
-Action: Scroll down to the dataframe table. Point to columns.
+Action: Scroll down to the table. Point to the columns.
 
 Say:
-"The district detail table shows every queried district with live
-temperature, rainfall, humidity, anomaly values, CSS score and the
-specific advisory text. Officers can see at a glance which districts
-need attention."
+"The table shows each district's 30-day average temperature, total
+rainfall and average humidity against normal, how many days passed the
+crop's heat and humidity limits against a normal year, the score, the
+level and the advice."
 
 Action: Click the "Download Results as CSV" button.
 
 Say:
-"And with one click, the full results can be exported as a CSV file
-for offline field use or for sharing with block-level officers."
+"With one click the results go to a CSV file for offline field use or
+for sharing with block-level officers."
 
 ---
 
-## STEP 5 — Advisory Panels (45 seconds)
-Action: Scroll down to the red advisory panels.
+## STEP 5 — Stress Map (30 seconds)
+Action: Scroll to the map. Hover over a district.
 
 Say:
-"For any district with a CSS score above 6 — meaning HIGH stress —
-the app automatically generates a prominent red advisory panel.
-Here you can see Ludhiana with CSS 8.5 is flagged for critical heat
-stress, with a specific action: irrigate within 48 hours. Hisar is
-also flagged for drought stress."
+"The map colours each district by its score, within India's official
+boundary. Hovering shows the score and the advice."
+
+---
+
+## STEP 6 — Advisory Panels (30 seconds)
+Action: Scroll to the bottom.
+
+Say, if a red panel is shown:
+"Any district scoring 6 or more gets a red panel with the main cause and
+what to do, for example drainage after heavy rain or irrigation in a
+heatwave."
+
+Say, if the green message is shown:
+"None of these districts is under high stress this month. For scale: in
+the March 2022 heatwave, Ludhiana, Karnal, Hisar, Ganganagar and Meerut had
+16 to 18 days above 35 °C, against 5 to 9 in a normal year."
+
+---
+
+## STEP 7 — The Live Dashboard (45 seconds)
+Action: Switch to the dashboard tab. Click one of the darkest districts.
 
 Say:
-"These advisories are crop and stage specific — a CSS of 8.5 during
-Grain-filling triggers a different action than the same score during
-Sowing. The thresholds are all defined in our crop_thresholds.json
-config file."
+"The live dashboard runs the same score for all 594 districts and every
+crop in the field this month. Because it is a static web page, anyone can
+open it without installing anything; we refresh it by rerunning the
+scoring script."
 
 ---
 
 ## CLOSING (30 seconds)
 Say:
-"To summarise — FasalAlert gives district agricultural officers a
-single spatial tool to monitor live crop stress across multiple
-districts, get instant advisories, and export results — all in
-under 3 seconds per query. Thank you."
+"To sum up, FasalAlert gives district agricultural officers one place to
+see which crops are under weather stress, why, and what to do, for the
+whole country or for the districts they pick. Thank you."
 
 ---
 
 ## Quick Troubleshooting (just in case)
 | Problem | Fix |
 |---|---|
-| App won't start | Run: streamlit run src\gui\app.py |
+| App won't start | Run `python main.py` from the project folder, after `pip install -r requirements.txt` |
 | Browser doesn't open | Go to http://localhost:8501 manually |
-| No data after clicking Fetch | Check internet connection |
+| No data after clicking Fetch | Check the internet connection; NASA POWER may be busy, so wait a minute and try again |

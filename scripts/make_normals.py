@@ -1,8 +1,8 @@
 """Climate normals for every district from NASA POWER, taken at the same point as the
 daily weather: the monthly climatology, and how often the day's maximum temperature
-passed each crop heat limit in data/crop_thresholds.json, and the daily average
-humidity each humidity limit, 2001–2025. Run again when
-the limits change (about 10 minutes); writes data/normals_nasa_power.csv.
+passed each crop heat limit in data/crop_thresholds.json, and how often the daily
+average humidity passed each humidity limit, 2001–2025. Run again when the limits
+change (about 10 minutes); writes data/normals_nasa_power.csv.
 
     python scripts/make_normals.py
 """

@@ -7,7 +7,7 @@ The last 30 days of weather in every district compared with the normal for the s
 
 [![Live dashboard](https://img.shields.io/badge/Live_dashboard-Open-00d4ff?style=for-the-badge&logo=leaflet&logoColor=white)](https://sathwikramaka.github.io/fasalalert/)
 [![Snapshot CSV](https://img.shields.io/badge/Snapshot-CSV-00ff88?style=for-the-badge&logo=databricks&logoColor=white)](docs/assets/fasalalert_snapshot.csv)
-[![Streamlit app](https://img.shields.io/badge/Streamlit_app-Run_it-f37626?style=for-the-badge&logo=streamlit&logoColor=white)](#-run-it-yourself)
+[![Streamlit app](https://img.shields.io/badge/Streamlit_app-Run_locally-f37626?style=for-the-badge&logo=streamlit&logoColor=white)](#-run-it-yourself)
 
 [![tests](https://github.com/sathwikramaka/fasalalert/actions/workflows/tests.yml/badge.svg)](https://github.com/sathwikramaka/fasalalert/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -23,6 +23,17 @@ The last 30 days of weather in every district compared with the normal for the s
 </div>
 
 ---
+
+## 🧭 Two ways to use it
+
+| | Live dashboard | Streamlit app |
+|---|---|---|
+| **Where** | [sathwikramaka.github.io/fasalalert](https://sathwikramaka.github.io/fasalalert/), in any browser, nothing to install | On your own computer: `python main.py` (steps in [Run it yourself](#-run-it-yourself)) |
+| **What** | Every district and every crop in the field this month, on one map of India | Up to 20 districts of one state, for the crop and stage you pick |
+| **Weather** | A snapshot of the last 30 days, refreshed by running `scripts/build_dashboard.py` | Fetched from NASA POWER when you click *Fetch & Analyse* |
+| **Built with** | HTML and Leaflet, on GitHub Pages | Streamlit and Folium |
+
+Both use the same Python code for the weather, the normals and the score (`src/`). The live dashboard is a static page because GitHub Pages only serves files and cannot run Python, so `scripts/build_dashboard.py` scores every district in Python and writes the results into the page's data file, `docs/assets/data.js`. The Streamlit app needs Python running behind it, so it runs on your computer.
 
 ## 📊 Key results
 
@@ -43,10 +54,9 @@ Snapshot for **2 November – 1 December 2026**, all 594 districts. Rerun `scrip
 
 - **Every district at once** — 30 days of weather for all 594 districts in one run, from NASA POWER, no API key.
 - **Like for like** — the weather and its normal come from the same source at the same point: the 30-day mean temperature, total rain, mean humidity and the number of hot and humid days against the 2001–2025 normal for the same days.
-- **Crop- and stage-aware** — the crop calendar says which crops a district grows and what stage they are at; the Crop Stress Score (CSS, 0–10) uses per-crop, per-stage thresholds and weights, counts the days over each crop's heat and humidity limits, and separates excess rain from deficit, which does not count at harvest.
+- **Crop- and stage-aware** — the crop calendar says which crops a district grows and what stage they are at; the Crop Stress Score (CSS, 0–10) uses per-crop, per-stage thresholds and weights, counts the days over each crop's heat and humidity limits, and separates excess rain from a deficit (a deficit at harvest does not count).
 - **Advice from the main cause** — each score comes with advice driven by the part of the weather that contributes most to it.
 - **The whole of India** — the maps follow India's official boundary, with Pakistan-occupied Kashmir, Gilgit-Baltistan, Aksai Chin and the Shaksgam Valley. No tile layer draws other boundaries across it.
-- **Two ways to use it** — a zoomable dashboard for the whole country, and a Streamlit app for any district, crop and stage you pick.
 
 ## 🛰️ Data
 
@@ -77,8 +87,8 @@ pip install -r requirements.txt
 
 | Want to… | Do this |
 |---|---|
-| Use the app for any district, crop and stage | `python main.py` (opens Streamlit at http://localhost:8501) |
-| See the dashboard locally | `python -m http.server 8766 -d docs` → http://localhost:8766 |
+| Run the Streamlit app | `python main.py` (opens http://localhost:8501) |
+| Open the dashboard locally | `python -m http.server 8766 -d docs` → http://localhost:8766 |
 | Refresh the dashboard with the latest 30 days | `python scripts/build_dashboard.py` (about 5 minutes, writes `docs/assets/`) |
 | Check the scoring and the map data | `python tests/test_pipeline.py` and `python tests/test_geo.py` (run on every push) |
 | Remake the normals or the boundary files | `python scripts/make_normals.py`, `python scripts/make_boundaries.py` (once; the results are in `data/`) |
@@ -97,11 +107,11 @@ CSS = [ w1 × max(0, hot days − normal hot days) / days
 - **ΔRain** is the last 30 days' total rainfall against the 2001–2025 normal for the same days, at the same point and from the same source (NASA POWER).
 - **f(ΔRain)** is sign-aware: excess rain uses the threshold, a deficit half of it. At harvest a deficit scores nothing: every crop's harvest note names rain as the harm (lodging, shattering, mould, lost sucrose), not a dry month.
 - **Thresholds and weights** depend on crop and stage (`data/crop_thresholds.json`, from ICAR bulletins).
-- **Stage** comes from the crop calendar's sowing and harvest months: the first month is sowing, the last is harvest, and the months between are split into growing, flowering and grain filling.
+- **Stage** comes from the crop calendar's sowing and harvest months: the first month is sowing, the last is harvest, and the months between are split into vegetative (shown as "growing" on the dashboard), flowering and grain filling.
 
 | CSS | Level | Action |
 |---|---|---|
-| under 3 | Low | No advisory needed |
+| under 3 | Low | No action needed |
 | 3 to 6 | Moderate | Watch; the advice names what to check |
 | 6 and over | High | Act now; the advice names the main cause |
 
@@ -111,18 +121,18 @@ CSS = [ w1 × max(0, hot days − normal hot days) / days
 <summary><b>Folder layout</b></summary>
 
 ```
-src/gui/app.py               Streamlit app
+src/gui/app.py               the Streamlit app (runs on your computer)
 src/logic/stress.py          CSS formula and classification
 src/logic/spatial.py         districts with current names, weather points, Folium map
 src/utils/weather_api.py     30-day weather and normals from NASA POWER
 src/utils/helpers.py         anomalies, normals for a date window, crop stage, advisory
-scripts/build_dashboard.py   scores every district for the dashboard
+scripts/build_dashboard.py   scores every district and writes the live dashboard's data
 scripts/make_normals.py      monthly normals for every district (run once)
 scripts/make_boundaries.py   India's boundary, the regions GADM leaves out, base map (run once)
 tests/                       test_pipeline.py (scoring), test_geo.py (map data)
-docs/                        the dashboard (GitHub Pages): assets/ (data, CSV), figures/
+docs/                        the live dashboard (GitHub Pages): index.html, assets/ (data, CSV), figures/
 data/                        boundaries, normals, crop calendar and thresholds; sources in data/README.md
-main.py                      starts the app
+main.py                      starts the Streamlit app
 ```
 
 </details>
@@ -137,7 +147,7 @@ main.py                      starts the app
 - **Real normals, from the same source as the weather.** `imd_district_normals.csv` was not district data: its 593 districts shared 33 rounded profiles, about one per state, so a hill district got the plains' normal (Uttarkashi read 26 °C colder than "normal"). Weather and normals now both come from NASA POWER at each district's own point: daily values for the last 30 days, and the 2001–2025 monthly climatology. The 6 °C screen that hid 28 hill districts is no longer needed and is gone.
 - **Current names.** Odisha, Uttarakhand, Ladakh (Leh and Kargil), Budgam, Baramulla, Poonch, and Diu, which GADM labels "Junagadh". Diu was taking the crops of Junagadh in Gujarat; the calendar is now matched on district and state.
 - **No made-up numbers.** The app filled in 30 °C, 50 mm and 70 % for any district without a normal and scored it anyway; it now leaves the district out and says so.
-- **Smaller fixes.** The app and `main.py` work from any folder; the 20-district limit in the app is enforced; the Folium map uses the same colours as the dashboard; the old OpenWeatherMap output file, an unused CSV helper and empty README stubs are removed; `test_geo.py` now checks the map data; tests run on every push; MIT licence for the code.
+- **Smaller fixes.** The app and `main.py` work from any folder; the 20-district limit in the app is enforced; the Folium map uses the same colours as the dashboard; a Low score no longer says conditions are normal; the old OpenWeatherMap output file, an unused CSV helper and empty README stubs are removed; `test_geo.py` now checks the map data; tests run on every push; MIT licence for the code.
 
 </details>
 
@@ -156,7 +166,7 @@ main.py                      starts the app
 
 - **Heat and humidity only above their limits.** Cold and dry air are not scored, because the thresholds give no lower limits. The values come from a model grid about 50 km wide, which smooths peaks, so hot days read lower than a field thermometer would.
 - **Humid days mostly count in the monsoon season.** The humidity is a 24-hour average, and NASA POWER reads the irrigated north-west very dry in winter (Ludhiana averaged 26 % in November 2026), so the humidity part almost never scores for winter wheat there. Where a limit is passed on nearly every day of a normal month (Nagpur at 80 % in August), more humid days cannot show either.
-- **The rain deficit keeps an unsourced limit.** Cold, dry air and a rain deficit all used the same unsourced default, half the main threshold. Cold and dry air are gone; the rain deficit stays because it ranks known droughts correctly (the record-dry August 2023 scores 8.9 for soybean at flowering in Indore), while the dry-air branch got the wet and dry Augusts the wrong way round.
+- **The rain deficit keeps an unsourced limit.** Colder-than-normal weather, drier-than-normal air and a rain deficit all used the same unsourced default, half the main threshold. The first two are gone; the rain deficit stays because it ranks known droughts correctly (the record-dry August 2023 scores 8.9 for soybean at flowering in Indore), while the dry-air branch got the wet and dry Augusts the wrong way round.
 - **Coarse weather.** One point per district, on NASA POWER's grid of about 50 km; small or hilly districts share a cell with their neighbours.
 - **Calendar, not fields.** The crop calendar is mostly one per state, and the stage comes from the month, not from what is in the ground. A rain deficit counts as stress at every stage but harvest.
 - **Boundaries from about 2011.** GADM has 594 districts; districts made since then are inside their parent district. Names are brought up to date, the lines are not.
@@ -172,7 +182,7 @@ Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
 
 | Member | Built |
 |---|---|
-| **Sathwik Ramaka** | `app.py` — Streamlit app, dashboard · [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
+| **Sathwik Ramaka** | the Streamlit app (`app.py`) and the live dashboard (`docs/`, `build_dashboard.py`) · [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
 | **Swathi A Patil** | `stress.py`, `crop_thresholds.json`, `crop_calendar.json` |
 | **Kadiri Yaswanthi** | `weather_api.py` — weather data · [LinkedIn](https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/) · [GitHub](https://github.com/YASWANTHI2410) |
 | **Himanshu Bhanja** | `spatial.py`, `helpers.py`, repo setup · [LinkedIn](https://www.linkedin.com/in/himanshu-bhanja-70362a2bb/) |

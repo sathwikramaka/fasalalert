@@ -89,10 +89,10 @@ if __name__ == "__main__":
 
     # Test 1: Heat + drought: 20 of 30 days above 35 °C against 3 normally
     heat = {"over": 20, "usual": 3, "days": 30}
-    humid = {"over": 0, "usual": 0, "days": 30}
-    css1 = calculate_css(heat, -30, humid, "wheat", "grain_filling", thresholds)
+    none = {"over": 0, "usual": 0, "days": 30}
+    css1 = calculate_css(heat, -30, none, "wheat", "grain_filling", thresholds)
     print(f"Heat + Drought stress  → CSS: {css1} | {classify_css(css1)}")
 
     # Test 2: Normal conditions
-    css2 = calculate_css(humid, 1.0, humid, "rice", "vegetative", thresholds)
+    css2 = calculate_css(none, 1.0, none, "rice", "vegetative", thresholds)
     print(f"Near-normal conditions → CSS: {css2} | {classify_css(css2)}")
