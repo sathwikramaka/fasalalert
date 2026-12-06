@@ -13,7 +13,8 @@ def load_thresholds(path="data/crop_thresholds.json"):
 #   Temperature  → extra hot days: how much more often than a normal year the
 #                  day's maximum passed the crop's heat limit (temp_threshold)
 #   Rainfall     → sign-aware: excess threshold vs deficit threshold
-#                  (deficit defaults to 50% of the threshold if not defined)
+#                  (deficit defaults to 50% of the threshold if not defined);
+#                  a deficit at harvest is not stress
 #   Humidity     → extra humid days: the same, for the day's average humidity
 #                  and the crop's humidity limit (humidity_threshold)
 # -----------------------------
@@ -40,6 +41,10 @@ def stress_components(heat, delta_rain, humid, crop, stage, thresholds):
     if delta_rain >= 0:
         # Excess rainfall / waterlogging
         rain_score = delta_rain / crop_data["rain_threshold"]
+    elif stage == "harvest":
+        # At harvest rain is the harm (lodging, shattering, mould, sucrose loss:
+        # every crop's harvest note), not a dry month
+        rain_score = 0.0
     else:
         # Drought / deficit
         deficit_thresh = crop_data.get("rain_threshold_deficit",

@@ -33,6 +33,14 @@ none = {"over": 0, "usual": 0, "days": 30}
 wet = calculate_css(none, 20, none, "rice", "vegetative", thresholds)
 dry = calculate_css(none, -20, none, "rice", "vegetative", thresholds)
 assert abs(dry - 2 * wet) < 0.02, (wet, dry)
+#    At harvest rain is the harm, not a dry month: a deficit scores nothing there,
+#    an excess still does, and a deficit at sowing still does
+assert stress_components(none, -40, none, "sugarcane", "harvest", thresholds)["rain"] == 0
+assert stress_components(none, 40, none, "sugarcane", "harvest", thresholds)["rain"] > 0
+assert stress_components(none, -40, none, "sugarcane", "sowing", thresholds)["rain"] > 0
+dry_harvest = get_anomalies(25, 100, 70, 25, 200, 70)
+parts = stress_components(none, dry_harvest["delta_rain"], none, "sugarcane", "harvest", thresholds)
+assert "irrigation" not in generate_advisory(4, "Sugarcane", dry_harvest, parts, none, none)
 
 # 3. Advisory names the variable that drives the score: a heatwave (20 hot days
 #    against 2) outweighs a 30 mm rain deficit for wheat at grain filling

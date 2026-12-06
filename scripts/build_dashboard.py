@@ -58,7 +58,7 @@ for w in weather.itertuples():
         css, parts = calculate_css(*args), stress_components(*args)
         scored[crop] = {
             "stage": stage, "css": css, "cls": classify_css(css),
-            "driver": max(parts, key=parts.get),
+            "driver": max(parts, key=parts.get) if css else None,  # a zero score has no cause
             # days over the limit, the same in a normal year, the limit
             "hot": [heat["over"], round(heat["usual"]), heat["limit"]],
             "humid": [humid["over"], round(humid["usual"]), humid["limit"]],

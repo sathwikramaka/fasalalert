@@ -304,7 +304,7 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
       <li><b>Recent weather</b><span>Average temperature, total rainfall and average humidity over the last 30 days, and each day's highest temperature and average humidity, at the centre of every district, from NASA POWER.</span></li>
       <li><b>Compare with normal</b><span>Each is compared with the 2001–2025 normal for the same days at the same point, from the same source, giving how much warmer or colder, wetter or drier it has been.</span></li>
       <li><b>Find the crop's stage</b><span>The crop calendar gives which crops a district grows and when they are sown and harvested, so each crop's stage this month.</span></li>
-      <li><b>Score from 0 to 10</b><span>Heat counts the days whose highest temperature passed the crop's limit at its stage, such as 35 °C for wheat at grain filling, beyond the number in a normal year. Humid days count the same way against the crop's humidity limit, such as 75 % for wheat at grain filling. Rain is measured against the crop's rain thresholds. The three are weighted and added, and the biggest part decides the advice.</span></li>
+      <li><b>Score from 0 to 10</b><span>Heat counts the days whose highest temperature passed the crop's limit at its stage, such as 35 °C for wheat at grain filling, beyond the number in a normal year. Humid days count the same way against the crop's humidity limit, such as 75 % for wheat at grain filling. Rain is measured against the crop's rain thresholds; a dry month at harvest does not count, since rain is the harm then. The three are weighted and added, and the biggest part decides the advice.</span></li>
     </ol>
     <div class="panel">
       <h3>Stress levels</h3>
@@ -432,7 +432,7 @@ const drawWorst = () => {
   const top = F.crops.flatMap(c => pairs.filter(p => p.c === c).sort((a, b) => b.css - a.css).slice(0, 3));
   $('worst-rows').innerHTML = top.map(p =>
     `<tr><td>${p.d.name}<small>${p.d.state}</small></td><td>${CN[p.c]}<small>${SN[p.stage]}</small></td>
-     <td><span class="lvl">${sw(C[p.cls])}${p.cls}</span></td><td>${fmt(p.css, 1)}</td><td>${p.advice}<small>Main cause: ${DRV[p.driver]}</small></td></tr>`).join('');
+     <td><span class="lvl">${sw(C[p.cls])}${p.cls}</span></td><td>${fmt(p.css, 1)}</td><td>${p.advice}${p.driver ? `<small>Main cause: ${DRV[p.driver]}</small>` : ''}</td></tr>`).join('');
 };
 $('levels').innerHTML = LEVELS.map(([k, r, t], i) => `<li>${sw(RAMP.light[i * 2 + 1])}<b>${k}</b><span>Score ${r}. ${t}</span></li>`).join('');
 const drawLevels = () => { const C = clsColour(); $('levels').querySelectorAll('.sw').forEach((s, i) => s.style.background = C[LEVELS[i][0]]); };
