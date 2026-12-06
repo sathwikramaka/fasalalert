@@ -16,7 +16,7 @@ from src.logic.spatial import (
     build_choropleth_map
 )
 from src.logic.stress  import load_thresholds, stress_components, calculate_css, classify_css
-from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, heat_days
+from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, days_over
 
 # ---------------------------
 # PAGE SETUP
@@ -119,17 +119,18 @@ if fetch:
             n_temp, n_rain, n_hum
         )
 
-        # Hot days above the crop's heat limit, against a normal year
-        heat = heat_days(row["tmax"], normals_df, district, selected_state, days,
-                         thresholds[crop][stage]["temp_threshold"])
+        # Hot and humid days over the crop's limits, against a normal year
+        limits = thresholds[crop][stage]
+        heat  = days_over(row["tmax"], normals_df, district, selected_state, days, "tmax", limits["temp_threshold"])
+        humid = days_over(row["rh"], normals_df, district, selected_state, days, "rh", limits["humidity_threshold"])
 
-        # Compute CSS: extra hot days, sign-aware rain and humidity
-        args = (heat, anomalies["delta_rain"], anomalies["delta_humidity"], crop, stage, thresholds)
+        # Compute CSS: extra hot days, sign-aware rain, extra humid days
+        args = (heat, anomalies["delta_rain"], humid, crop, stage, thresholds)
         css_score  = calculate_css(*args)
         components = stress_components(*args)
 
         category = classify_css(css_score)
-        advisory = generate_advisory(css_score, crop.capitalize(), anomalies, components, heat)
+        advisory = generate_advisory(css_score, crop.capitalize(), anomalies, components, heat, humid)
 
         results.append({
             "District":      district,
@@ -138,11 +139,12 @@ if fetch:
             "Stage":         stage.replace("_", "-").capitalize(),
             "Temp (°C)":     row["temperature"],  # 30-day means and rain total
             "ΔTemp":         round(anomalies["delta_temp"],     2),
-            f"Days > {heat['limit']} °C": f"{heat['hot']} (normal {heat['usual']:.0f})",
+            f"Days > {heat['limit']} °C": f"{heat['over']} (normal {heat['usual']:.0f})",
             "Rainfall (mm)": row["rainfall"],
             "ΔRainfall":     round(anomalies["delta_rain"],     2),
             "Humidity (%)":  row["humidity"],
             "ΔRHI":          round(anomalies["delta_humidity"], 2),
+            f"Days > {humid['limit']} %": f"{humid['over']} (normal {humid['usual']:.0f})",
             "CSS":           css_score,
             "Category":      category,
             "Advisory":      advisory

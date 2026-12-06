@@ -39,7 +39,7 @@ def get_weather_batch(district_df, days=DAYS):
     """Weather over the last `days` days POWER has for each row of district_df
     (columns district, lat, lon, plus any others, which are passed through):
     mean temperature (°C), total rainfall (mm), mean relative humidity (%), and each
-    day's maximum temperature (°C) for counting hot days."""
+    day's maximum temperature (°C) and average humidity (%) for counting hot and humid days."""
     end = date.today() - timedelta(days=1)
     start = end - timedelta(days=days + LAG - 1)
     with ThreadPoolExecutor(4) as pool:  # POWER asks for few parallel requests
@@ -61,16 +61,18 @@ def get_weather_batch(district_df, days=DAYS):
             # mean x days, so a missing day does not read as a dry one
             "rainfall":    round(s["PRECTOTCORR"].mean() * days, 1),
             "tmax":        s["T2M_MAX"].round(1).tolist(),
+            "rh":          s["RH2M"].round(1).tolist(),
             "start": window[0].date(),
             "end":   window[-1].date(),
         })
     return pd.DataFrame(rows)
 
 
-def get_normals(lat, lon, limits=()):
+def get_normals(lat, lon, limits=(), humid_limits=()):
     """POWER's monthly climatology (2001–2025) at one point: mean temperature (°C),
-    rain (mm/day) and relative humidity (%) for each month, and for each heat limit
-    the share of the month's days whose maximum temperature passed it."""
+    rain (mm/day) and relative humidity (%) for each month, and the share of the
+    month's days whose maximum temperature passed each heat limit, and whose average
+    humidity passed each humidity limit."""
     p = _power(CLIM, lat, lon, "T2M,PRECTOTCORR,RH2M")
     n = pd.DataFrame({
         "month":        range(1, 13),
@@ -78,8 +80,10 @@ def get_normals(lat, lon, limits=()):
         "rain_mm_day":  [p["PRECTOTCORR"][m] for m in MONTHS],
         "humidity_pct": [p["RH2M"][m] for m in MONTHS],
     })
-    if limits:
-        tmax = _daily(lat, lon, *NORMAL, "T2M_MAX")["T2M_MAX"].dropna()
-        for limit in limits:
-            n[f"tmax_above_{limit}"] = (tmax > limit).groupby(tmax.index.month).mean().reindex(n.month).values
+    if limits or humid_limits:
+        daily = _daily(lat, lon, *NORMAL, "T2M_MAX,RH2M")
+        for var, col, lims in (("tmax", "T2M_MAX", limits), ("rh", "RH2M", humid_limits)):
+            x = daily[col].dropna()
+            for limit in lims:
+                n[f"{var}_above_{limit}"] = (x > limit).groupby(x.index.month).mean().reindex(n.month).values
     return n

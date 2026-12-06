@@ -301,10 +301,10 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
   <p class="dek">A crop is stressed when the weather is far from what is normal for its district at that time of year, and more so at sensitive stages such as flowering.</p>
   <div class="cols">
     <ol class="how">
-      <li><b>Recent weather</b><span>Average temperature, total rainfall, average humidity and each day's highest temperature over the last 30 days, at the centre of every district, from NASA POWER.</span></li>
+      <li><b>Recent weather</b><span>Average temperature, total rainfall and average humidity over the last 30 days, and each day's highest temperature and average humidity, at the centre of every district, from NASA POWER.</span></li>
       <li><b>Compare with normal</b><span>Each is compared with the 2001–2025 normal for the same days at the same point, from the same source, giving how much warmer or colder, wetter or drier it has been.</span></li>
       <li><b>Find the crop's stage</b><span>The crop calendar gives which crops a district grows and when they are sown and harvested, so each crop's stage this month.</span></li>
-      <li><b>Score from 0 to 10</b><span>Heat counts the days whose highest temperature passed the crop's limit at its stage, such as 35 °C for wheat at grain filling, beyond the number in a normal year. Rain and humidity are measured against the crop's thresholds. The three are weighted and added, and the biggest part decides the advice.</span></li>
+      <li><b>Score from 0 to 10</b><span>Heat counts the days whose highest temperature passed the crop's limit at its stage, such as 35 °C for wheat at grain filling, beyond the number in a normal year. Humid days count the same way against the crop's humidity limit, such as 75 % for wheat at grain filling. Rain is measured against the crop's rain thresholds. The three are weighted and added, and the biggest part decides the advice.</span></li>
     </ol>
     <div class="panel">
       <h3>Stress levels</h3>
@@ -352,7 +352,7 @@ const day = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', {day: 'numer
 const MONTH = new Date(F.end + 'T00:00').toLocaleDateString('en-GB', {month: 'long'});
 const CN = {wheat: 'Wheat', rice: 'Rice', maize: 'Maize', cotton: 'Cotton', soybean: 'Soybean', sugarcane: 'Sugarcane'};
 const SN = {sowing: 'sowing', vegetative: 'growing', flowering: 'flowering', grain_filling: 'grain filling', harvest: 'harvest'};
-const DRV = {temp: 'hot days', rain: 'rainfall', humidity: 'humidity'};
+const DRV = {temp: 'hot days', rain: 'rainfall', humidity: 'humid days'};
 const LEVELS = [['Low', 'under 3', 'No action needed.'], ['Moderate', '3 to 6', 'Watch the field; advice names what to check.'], ['High', '6 and over', 'Act now; advice names the main cause.']];
 const root = document.documentElement, dark = () => root.dataset.theme === 'dark';
 const sw = c => c ? `<i class="sw" style="background:${c}"></i>` : '<i class="sw none"></i>';

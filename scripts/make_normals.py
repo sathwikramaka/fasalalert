@@ -1,6 +1,7 @@
 """Climate normals for every district from NASA POWER, taken at the same point as the
 daily weather: the monthly climatology, and how often the day's maximum temperature
-passed each crop heat limit in data/crop_thresholds.json, 2001–2025. Run again when
+passed each crop heat limit in data/crop_thresholds.json, and the daily average
+humidity each humidity limit, 2001–2025. Run again when
 the limits change (about 10 minutes); writes data/normals_nasa_power.csv.
 
     python scripts/make_normals.py
@@ -20,12 +21,13 @@ from src.utils.weather_api import get_normals
 
 gdf = load_districts()
 pts = weather_points(gdf)
-limits = sorted({s["temp_threshold"] for name, crop in load_thresholds().items() if not name.startswith("_")
-                 for s in crop.values()})
+stages = [s for name, crop in load_thresholds().items() if not name.startswith("_") for s in crop.values()]
+limits = sorted({s["temp_threshold"] for s in stages})
+humid_limits = sorted({s["humidity_threshold"] for s in stages})
 
 
 def one(i):
-    n = get_normals(pts.iloc[i].y, pts.iloc[i].x, limits)
+    n = get_normals(pts.iloc[i].y, pts.iloc[i].x, limits, humid_limits)
     n.insert(0, "state", gdf["state"].iloc[i])
     n.insert(0, "district", gdf["district"].iloc[i])
     return n

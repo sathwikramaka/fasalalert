@@ -17,7 +17,7 @@ os.chdir(ROOT)
 
 from src.logic.spatial import BASE, load_districts, weather_points
 from src.logic.stress import load_thresholds, stress_components, calculate_css, classify_css
-from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage, heat_days
+from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage, days_over
 from src.utils.weather_api import get_weather_batch
 
 OUT = "docs/assets"
@@ -51,20 +51,25 @@ for w in weather.itertuples():
         stage = crop_stage(season["sowing"], season["harvest"], month)
         if crop not in thresholds or stage is None:
             continue
-        heat = heat_days(w.tmax, normals, w.district, w.state, days, thresholds[crop][stage]["temp_threshold"])
-        args = (heat, a["delta_rain"], a["delta_humidity"], crop, stage, thresholds)
+        lim = thresholds[crop][stage]
+        heat = days_over(w.tmax, normals, w.district, w.state, days, "tmax", lim["temp_threshold"])
+        humid = days_over(w.rh, normals, w.district, w.state, days, "rh", lim["humidity_threshold"])
+        args = (heat, a["delta_rain"], humid, crop, stage, thresholds)
         css, parts = calculate_css(*args), stress_components(*args)
         scored[crop] = {
             "stage": stage, "css": css, "cls": classify_css(css),
             "driver": max(parts, key=parts.get),
-            "hot": [heat["hot"], round(heat["usual"]), heat["limit"]],  # days above the limit, normally, limit
-            "advice": generate_advisory(css, crop.capitalize(), a, parts, heat).split(": ", 1)[1],
+            # days over the limit, the same in a normal year, the limit
+            "hot": [heat["over"], round(heat["usual"]), heat["limit"]],
+            "humid": [humid["over"], round(humid["usual"]), humid["limit"]],
+            "advice": generate_advisory(css, crop.capitalize(), a, parts, heat, humid).split(": ", 1)[1],
         }
         rows.append({"district": w.district, "state": w.state, "crop": crop, "stage": stage,
                      "temp_c": w.temperature, "normal_temp_c": round(n[0], 1),
-                     "heat_limit_c": heat["limit"], "hot_days": heat["hot"], "normal_hot_days": round(heat["usual"], 1),
+                     "heat_limit_c": heat["limit"], "hot_days": heat["over"], "normal_hot_days": round(heat["usual"], 1),
                      "rain_mm": w.rainfall, "normal_rain_mm": round(n[1], 1),
                      "humidity_pct": w.humidity, "normal_humidity_pct": round(n[2], 1),
+                     "humid_limit_pct": humid["limit"], "humid_days": humid["over"], "normal_humid_days": round(humid["usual"], 1),
                      "css": css, "category": classify_css(css), "advisory": scored[crop]["advice"]})
     districts.append({
         "id": int(w.id), "name": w.district, "state": w.state,

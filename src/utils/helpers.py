@@ -37,15 +37,16 @@ def normals_for_window(normals_df, district, state, days):
 
 
 # -----------------------------
-# HOT DAYS: days whose maximum temperature passed the crop's heat limit,
-# against the same days in a normal year (2001–2025 share for each month).
-# Missing days are skipped, not counted as cool ones.
+# DAYS OVER A LIMIT: days whose value passed the crop's limit (var "tmax":
+# maximum temperature; "rh": average humidity), against the same days in a
+# normal year (2001–2025 share for each month, column {var}_above_{limit}).
+# Missing days are skipped, not counted as days under the limit.
 # -----------------------------
-def heat_days(tmax, normals_df, district, state, days, limit):
-    t = [x for x in tmax if x == x]
+def days_over(values, normals_df, district, state, days, var, limit):
+    v = [x for x in values if x == x]
     rows = normals_df[(normals_df["district"] == district) & (normals_df["state"] == state)]
-    share = rows.set_index("month").loc[[d.month for d in days], f"tmax_above_{limit}"].mean()
-    return {"hot": sum(x > limit for x in t), "usual": share * len(t), "days": len(t), "limit": limit}
+    share = rows.set_index("month").loc[[d.month for d in days], f"{var}_above_{limit}"].mean()
+    return {"over": sum(x > limit for x in v), "usual": share * len(v), "days": len(v), "limit": limit}
 
 
 # -----------------------------
@@ -69,20 +70,27 @@ def crop_stage(sowing, harvest, month):
     return "vegetative" if f <= 0.5 else "flowering" if f < 0.8 else "grain_filling"
 
 
+def _over(c, what):
+    return f"{c['over']} of {c['days']} days {what}, against {c['usual']:.0f} in a normal year"
+
+
 def _hot(heat):
-    return (f"{heat['hot']} of {heat['days']} days above {heat['limit']} °C, "
-            f"against {heat['usual']:.0f} in a normal year")
+    return _over(heat, f"above {heat['limit']} °C")
+
+
+def _humid(humid):
+    return _over(humid, f"averaging above {humid['limit']} % humidity")
 
 
 # -----------------------------
 # DIRECTION-AWARE ADVISORY GENERATOR
-#   more hot days than normal → heat stress
+#   more hot days than normal   → heat stress
 #   ΔRain < 0  → drought         | ΔRain > 0  → waterlogging
-#   ΔHum > 0   → fungal risk     | ΔHum < 0   → dry stress
+#   more humid days than normal → fungal risk
 # -----------------------------
 # components (from stress.stress_components) picks the dominant driver by its
-# share of the score; heat is the dict from heat_days.
-def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
+# share of the score; heat and humid are the dicts from days_over.
+def generate_advisory(css, crop, anomalies=None, components=None, heat=None, humid=None):
 
     if css < 3:
         return f"{crop}: No stress. Conditions are normal."
@@ -90,18 +98,15 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
     elif css < 6:
         if anomalies:
             dr = anomalies["delta_rain"]
-            dh = anomalies["delta_humidity"]
             hints = []
-            if heat and heat["hot"] >= heat["usual"] + 3:
+            if heat and heat["over"] >= heat["usual"] + 3:
                 hints.append(f"{_hot(heat)} — monitor for heat stress")
             if dr < -10:
                 hints.append("rainfall deficit — consider supplemental irrigation")
             elif dr > 10:
                 hints.append("excess rainfall — check field drainage")
-            if dh > 10:
-                hints.append("high humidity — watch for fungal disease")
-            elif dh < -10:
-                hints.append("low humidity — increase irrigation frequency")
+            if humid and humid["over"] >= humid["usual"] + 3:
+                hints.append(f"{_humid(humid)} — watch for fungal disease")
             if hints:
                 h = "; ".join(hints)
                 return f"{crop}: Moderate stress. {h[0].upper() + h[1:]}."
@@ -111,7 +116,6 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
         # High stress — direction-specific urgent advisory
         if anomalies and components:
             dr = anomalies["delta_rain"]
-            dh = anomalies["delta_humidity"]
 
             # The dominant driver is the largest part of the score
             dominant = max(components, key=components.get)
@@ -131,14 +135,8 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
                             f"Ensure drainage channels are clear.")
 
             else:  # humidity dominant
-                if dh > 0:
-                    return (f"{crop}: HIGH humidity stress "
-                            f"(humidity {dh:.0f} points above normal). "
-                            f"Apply fungicide — disease outbreak risk.")
-                else:
-                    return (f"{crop}: HIGH dry stress "
-                            f"(humidity {-dh:.0f} points below normal). "
-                            f"Increase irrigation frequency.")
+                return (f"{crop}: HIGH humidity stress ({_humid(humid)}). "
+                        f"Apply fungicide — disease outbreak risk.")
 
         return f"{crop}: HIGH stress! Take immediate action (irrigation/spray)."
 
@@ -149,10 +147,11 @@ def generate_advisory(css, crop, anomalies=None, components=None, heat=None):
 if __name__ == "__main__":
 
     anomalies = get_anomalies(38, 5, 85, 29, 50, 68)
-    heat = {"hot": 18, "usual": 4, "days": 30, "limit": 35}
+    heat = {"over": 18, "usual": 4, "days": 30, "limit": 35}
+    humid = {"over": 12, "usual": 5, "days": 30, "limit": 75}
     parts = {"temp": 0.28, "rain": 0.1, "humidity": 0.05}
     print("Anomalies:", anomalies)
 
-    print(generate_advisory(8.5, "Wheat", anomalies, parts, heat))
-    print(generate_advisory(4.2, "Rice",  anomalies, parts, heat))
+    print(generate_advisory(8.5, "Wheat", anomalies, parts, heat, humid))
+    print(generate_advisory(4.2, "Rice",  anomalies, parts, heat, humid))
     print(generate_advisory(1.5, "Maize", anomalies))

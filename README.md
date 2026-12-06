@@ -33,17 +33,17 @@ Snapshot for **2 November – 1 December 2026**, all 594 districts. Rerun `scrip
 | 🌡️ **Warmer than normal** | **398 of 594** districts by more than 0.5 °C, 53 cooler; the typical district ran **+0.8 °C** |
 | 🌧️ **Rain** | **182** districts drier than normal by more than 5 mm, **223** wetter; typical district −2 mm |
 | 🌾 **Crops in the field** | **623** crop scores across 462 districts: wheat (growing) in 378, sugarcane in 188, rice (grain filling) in 34, cotton (harvest) in 23; maize and soybean are between seasons |
-| 🚨 **High stress** | **30** crop scores in 24 districts, all on the south-east coast and all driven by rain. Tamil Nadu and Puducherry were dry: about 147 mm against a 230 mm normal, mostly sugarcane at harvest. Andhra Pradesh and Telangana were wet at cotton and sugarcane harvest: about 139 mm against 50 |
-| 🔥 **Heat** | A warm November gave wheat in seven districts of Punjab and Haryana **16–23 days above its 28 °C limit**, against 7–12 in a normal year. Heat is the main cause of 57 of 623 crop scores (rain 438, humidity 128) |
-| ✅ **Wheat** | 359 of 378 districts Low, 19 Moderate (14 of them from heat), none High |
+| 🚨 **High stress** | **26** crop scores in 23 districts, all on the south-east coast and all driven by rain. Tamil Nadu and Puducherry were dry: about 149 mm against a 235 mm normal, all sugarcane at harvest. Andhra Pradesh and Telangana were wet at cotton and sugarcane harvest: about 139 mm against 50 |
+| 🔥 **Heat and humidity** | A warm November gave wheat in seven districts of Punjab and Haryana **16–23 days above its 28 °C limit**, against 7–12 in a normal year, worth about a point: Low for now. Hot days are the main cause of 61 crop scores and humid days of 65, all Low; rain drives every Moderate and High score |
+| ✅ **Wheat** | 375 of 378 districts Low, 3 Moderate (rain), none High |
 | 🗺️ **The whole of India** | 594 districts plus Pakistan-occupied Kashmir, Gilgit-Baltistan, Aksai Chin and the Shaksgam Valley, about 116,000 km² that the district file leaves out; their weather is on the map too |
 | ⏱️ **Runtime** | About 5 minutes for all districts, most of it waiting on NASA POWER |
 
 ## 🔍 What it does
 
 - **Every district at once** — 30 days of weather for all 594 districts in one run, from NASA POWER, no API key.
-- **Like for like** — the weather and its normal come from the same source at the same point: the 30-day mean temperature, total rain, mean humidity and number of hot days against the 2001–2025 normal for the same days.
-- **Crop- and stage-aware** — the crop calendar says which crops a district grows and what stage they are at; the Crop Stress Score (CSS, 0–10) uses per-crop, per-stage thresholds and weights, counts the days above each crop's heat limit, and separates excess rain from deficit, humid from dry.
+- **Like for like** — the weather and its normal come from the same source at the same point: the 30-day mean temperature, total rain, mean humidity and the number of hot and humid days against the 2001–2025 normal for the same days.
+- **Crop- and stage-aware** — the crop calendar says which crops a district grows and what stage they are at; the Crop Stress Score (CSS, 0–10) uses per-crop, per-stage thresholds and weights, counts the days over each crop's heat and humidity limits, and separates excess rain from deficit.
 - **Advice from the main cause** — each score comes with advice driven by the part of the weather that contributes most to it.
 - **The whole of India** — the maps follow India's official boundary, with Pakistan-occupied Kashmir, Gilgit-Baltistan, Aksai Chin and the Shaksgam Valley. No tile layer draws other boundaries across it.
 - **Two ways to use it** — a zoomable dashboard for the whole country, and a Streamlit app for any district, crop and stage you pick.
@@ -89,12 +89,13 @@ pip install -r requirements.txt
 ```
 CSS = [ w1 × max(0, hot days − normal hot days) / days
       + w2 × f(ΔRain) / Rain_threshold
-      + w3 × f(ΔHumidity) / Humidity_threshold ] × 10,   clamped to 0–10
+      + w3 × max(0, humid days − normal humid days) / days ] × 10,   clamped to 0–10
 ```
 
 - **Hot days** are the days in the last 30 whose maximum temperature passed the crop's heat limit at its stage (`temp_threshold`, such as 35 °C for wheat at grain filling). The normal count is the share of such days in the same months of 2001–2025 at the same point, so only heat beyond a normal year scores. Cold is not scored.
-- **Δ** is the last 30 days against the 2001–2025 normal for the same days, at the same point and from the same source (NASA POWER): total rainfall and mean humidity.
-- **f(Δ)** is sign-aware: excess rain and high humidity use the threshold; deficit and dry air use half of it.
+- **Humid days** count the same way: days whose average humidity passed the crop's humidity limit (`humidity_threshold`, such as 75 % for wheat at grain filling), beyond a normal year. Dry air is not scored.
+- **ΔRain** is the last 30 days' total rainfall against the 2001–2025 normal for the same days, at the same point and from the same source (NASA POWER).
+- **f(ΔRain)** is sign-aware: excess rain uses the threshold, a deficit half of it.
 - **Thresholds and weights** depend on crop and stage (`data/crop_thresholds.json`, from ICAR bulletins).
 - **Stage** comes from the crop calendar's sowing and harvest months: the first month is sowing, the last is harvest, and the months between are split into growing, flowering and grain filling.
 
@@ -131,6 +132,7 @@ main.py                      starts the app
 
 - **The whole of India on every map.** The district file (GADM) stops Jammu and Kashmir at the Line of Control, so Pakistan-occupied Kashmir, Gilgit-Baltistan, Aksai Chin and the Shaksgam Valley were missing, and the Esri and OpenStreetMap tiles drew other boundaries across India. These areas are now added from Natural Earth's India point of view (about 116,000 km²) and shown with their weather, and the tiles are replaced by land and India's boundary drawn from the same source. Satellite imagery, which draws no boundaries, stays as an option.
 - **Temperature that counts.** The heat thresholds are absolute temperatures (35 °C for wheat at grain filling), but the score divided the temperature *difference* from normal by them, so a district 3 °C warmer than usual added well under one point, and temperature drove 3 of 623 crop scores. The score now counts the days whose maximum temperature passed the crop's limit, beyond the number in a normal year (the share of such days in the same months of 2001–2025, at the same point). Counting days alone would flag normal weather: this November, wheat's 28 °C limit was passed on at least half the days in 184 districts, where a normal November passes it on about two days in three. In the March 2022 heatwave, Ludhiana, Karnal, Hisar, Ganganagar and Meerut had 16–18 days above 35 °C against 5–9 normally, worth 1.5–2.1 points for wheat at grain filling; the old formula gave 0.15–0.5. March 2023 scores 0.
+- **Humidity that counts.** Humidity had the same mix-up: an absolute limit (85 % for soybean at flowering) divided a difference from normal in percentage points, and drier-than-normal air scored against an unsourced half-size limit. So in Indore, Dewas and Bhopal the record-dry August 2023 scored higher for soybean than the wet August 2022. The score now counts the days whose average humidity passed the crop's limit, beyond a normal year, the same way as hot days: 25–29 humid days against 19–23 normally in August 2022 give 0.5–0.9 points, and 12–15 in August 2023 give 0. Dry air is no longer scored.
 - **Real normals, from the same source as the weather.** `imd_district_normals.csv` was not district data: its 593 districts shared 33 rounded profiles, about one per state, so a hill district got the plains' normal (Uttarkashi read 26 °C colder than "normal"). Weather and normals now both come from NASA POWER at each district's own point: daily values for the last 30 days, and the 2001–2025 monthly climatology. The 6 °C screen that hid 28 hill districts is no longer needed and is gone.
 - **Current names.** Odisha, Uttarakhand, Ladakh (Leh and Kargil), Budgam, Baramulla, Poonch, and Diu, which GADM labels "Junagadh". Diu was taking the crops of Junagadh in Gujarat; the calendar is now matched on district and state.
 - **No made-up numbers.** The app filled in 30 °C, 50 mm and 70 % for any district without a normal and scored it anyway; it now leaves the district out and says so.
@@ -151,8 +153,9 @@ main.py                      starts the app
 
 ## ⚠️ Limitations
 
-- **Heat only.** Cold is not scored, because the thresholds give no cold limits. The daily maximum comes from a model grid about 50 km wide, which smooths peaks, so hot days read lower than a field thermometer would.
-- **Humidity has the old temperature mix-up.** Its thresholds are absolute values (75 % for wheat at grain filling) but divide a difference from normal in percentage points.
+- **Heat and humidity only above their limits.** Cold and dry air are not scored, because the thresholds give no lower limits. The values come from a model grid about 50 km wide, which smooths peaks, so hot days read lower than a field thermometer would.
+- **Humid days mostly count in the monsoon season.** The humidity is a 24-hour average, and NASA POWER reads the irrigated north-west very dry in winter (Ludhiana averaged 26 % in November 2026), so the humidity part almost never scores for winter wheat there. Where a limit is passed on nearly every day of a normal month (Nagpur at 80 % in August), more humid days cannot show either.
+- **Rain has the same mix-up the temperature had.** The rain thresholds are limits in mm (the proposal has rice flood-stressed above 150 mm a week), but the score divides a 30-day difference from normal by them.
 - **Coarse weather.** One point per district, on NASA POWER's grid of about 50 km; small or hilly districts share a cell with their neighbours.
 - **Calendar, not fields.** The crop calendar is mostly one per state, and the stage comes from the month, not from what is in the ground. A rain deficit counts as stress at every stage, harvest included.
 - **Boundaries from about 2011.** GADM has 594 districts; districts made since then are inside their parent district. Names are brought up to date, the lines are not.
