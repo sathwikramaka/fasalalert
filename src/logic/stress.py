@@ -17,7 +17,8 @@ def load_thresholds(path="data/crop_thresholds.json"):
 # Cold/deficit/low thresholds default to 50% of the heat threshold
 # if not separately defined in crop_thresholds.json
 # -----------------------------
-def calculate_css(delta_temp, delta_rain, delta_humidity, crop, stage, thresholds):
+def stress_components(delta_temp, delta_rain, delta_humidity, crop, stage, thresholds):
+    """Weighted stress from each variable; CSS is their sum x 10."""
 
     crop_data = thresholds[crop][stage]
     weights   = crop_data["weights"]
@@ -52,12 +53,18 @@ def calculate_css(delta_temp, delta_rain, delta_humidity, crop, stage, threshold
                                    crop_data["humidity_threshold"] * 0.5)
         hum_score  = abs(delta_humidity) / low_thresh
 
+    return {
+        "temp":     weights["temp"]     * temp_score,
+        "rain":     weights["rain"]     * rain_score,
+        "humidity": weights["humidity"] * hum_score,
+    }
+
+
+def calculate_css(delta_temp, delta_rain, delta_humidity, crop, stage, thresholds):
+
     # --- CSS FORMULA ---
-    css = (
-        weights["temp"]     * temp_score +
-        weights["rain"]     * rain_score +
-        weights["humidity"] * hum_score
-    ) * 10
+    css = sum(stress_components(delta_temp, delta_rain, delta_humidity,
+                                crop, stage, thresholds).values()) * 10
 
     # Clamp to valid 0–10 range
     return round(max(0.0, min(10.0, css)), 2)

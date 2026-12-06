@@ -2,7 +2,6 @@ import streamlit as st
 import pandas as pd
 import sys
 import os
-from datetime import datetime
 
 # Add project root to path so internal imports work
 sys.path.append(os.path.abspath("."))
@@ -14,8 +13,8 @@ from src.logic.spatial import (
     join_weather_to_districts,
     build_choropleth_map
 )
-from src.logic.stress  import load_thresholds, calculate_css, classify_css
-from src.utils.helpers import get_anomalies, generate_advisory
+from src.logic.stress  import load_thresholds, stress_components, calculate_css, classify_css
+from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window
 
 # ---------------------------
 # PAGE SETUP
@@ -78,8 +77,6 @@ if fetch:
         st.warning("Please select at least one district.")
         st.stop()
 
-    month = datetime.now().month
-
     # STEP 1 — GET COORDINATES FROM GEOJSON
     district_coords = []
     for d in selected_districts:
@@ -99,7 +96,7 @@ if fetch:
         weather_df = get_weather_batch(district_df)
 
     if weather_df.empty:
-        st.error("No weather data received. Check API key or internet connection.")
+        st.error("No weather data received. Check the internet connection.")
         st.stop()
 
     # STEP 3 — COMPUTE ANOMALIES, CSS, AND ADVISORY PER DISTRICT
@@ -107,16 +104,11 @@ if fetch:
     for _, row in weather_df.iterrows():
         district = row["district"]
 
-        # Get IMD historical normals for this district and month
-        normal_row = normals_df[
-            (normals_df["district"].str.lower() == district.lower()) &
-            (normals_df["month"] == month)
-        ]
-
-        if not normal_row.empty:
-            n_temp = float(normal_row["normal_temp_c"].values[0])
-            n_rain = float(normal_row["normal_rainfall_mm"].values[0])
-            n_hum  = float(normal_row["normal_humidity_pct"].values[0])
+        # IMD normals for the same 30 days as the observed weather
+        days    = pd.date_range(row["start"], row["end"])
+        normals = normals_for_window(normals_df, district, selected_state, days)
+        if normals:
+            n_temp, n_rain, n_hum = normals
         else:
             # Fallback defaults if district not found in IMD normals
             n_temp, n_rain, n_hum = 30.0, 50.0, 70.0
@@ -128,24 +120,19 @@ if fetch:
         )
 
         # Compute CSS using sign-aware delta formula
-        css_score = calculate_css(
-            anomalies["delta_temp"],
-            anomalies["delta_rain"],
-            anomalies["delta_humidity"],
-            crop,
-            stage,
-            thresholds
-        )
+        deltas = (anomalies["delta_temp"], anomalies["delta_rain"], anomalies["delta_humidity"])
+        css_score  = calculate_css(*deltas, crop, stage, thresholds)
+        components = stress_components(*deltas, crop, stage, thresholds)
 
         category = classify_css(css_score)
-        advisory = generate_advisory(css_score, crop.capitalize(), anomalies)
+        advisory = generate_advisory(css_score, crop.capitalize(), anomalies, components)
 
         results.append({
             "District":      district,
             "State":         selected_state,
             "Crop":          crop.capitalize(),
             "Stage":         stage.replace("_", "-").capitalize(),
-            "Temp (°C)":     row["temperature"],
+            "Temp (°C)":     row["temperature"],  # 30-day means and rain total
             "ΔTemp":         round(anomalies["delta_temp"],     2),
             "Rainfall (mm)": row["rainfall"],
             "ΔRainfall":     round(anomalies["delta_rain"],     2),
@@ -162,6 +149,8 @@ if fetch:
     # OUTPUT 1 — 4 SUMMARY METRIC CARDS
     # ---------------------------
     st.subheader("📊 Summary")
+    st.caption(f"Weather for {weather_df['start'].iloc[0]:%d %b} to {weather_df['end'].iloc[0]:%d %b %Y} "
+               "(Open-Meteo daily values), compared with IMD normals for the same days.")
 
     avg_css       = round(results_df["CSS"].mean(), 2)
     hottest       = results_df.loc[results_df["Temp (°C)"].idxmax(),    "District"]
@@ -180,7 +169,7 @@ if fetch:
     # OUTPUT 2 — DISTRICT DETAIL TABLE + CSV DOWNLOAD
     # ---------------------------
     st.subheader("📋 District Details")
-    st.dataframe(results_df, use_container_width=True)
+    st.dataframe(results_df, width="stretch")
 
     csv = results_df.to_csv(index=False).encode("utf-8")
     st.download_button(
@@ -207,7 +196,7 @@ if fetch:
 
     if not merged.empty:
         map_obj = build_choropleth_map(merged)
-        st.components.v1.html(map_obj._repr_html_(), height=600)
+        st.iframe(map_obj._repr_html_(), height=600)
     else:
         st.warning("Map could not render — district names may not match GeoJSON. "
                    "Results table above is still valid.")

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FasalAlert, crop weather stress across India</title>
+<meta name="description" content="Which Indian districts' crops are under weather stress: the last 30 days of weather in every district compared with IMD normals and scored for each crop at its current growth stage.">
+<meta property="og:title" content="FasalAlert, crop weather stress across India">
+<meta property="og:description" content="Zoomable map of crop weather stress in every Indian district, from the last 30 days of weather.">
+<meta property="og:image" content="https://sathwikramaka.github.io/fasalalert/figures/dashboard.jpg">
+<meta name="theme-color" content="#1b2620">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2620'/%3E%3Cpath d='M16 27V9' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 13c-3-.6-4.5-2.6-4.5-5 3 .4 4.5 2.2 4.5 5zm0 0c3-.6 4.5-2.6 4.5-5-3 .4-4.5 2.2-4.5 5zm0 6c-3-.6-4.5-2.6-4.5-5 3 .4 4.5 2.2 4.5 5zm0 0c3-.6 4.5-2.6 4.5-5-3 .4-4.5 2.2-4.5 5z' fill='%23fff'/%3E%3C/svg%3E">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f3f4f1;      /* field haze */
+  --paper: #ffffff;
+  --ink: #1b2620;       /* leaf black */
+  --ink-2: #3b4a40;
+  --muted: #5b6960;
+  --rule: #d8ddd7;
+  --rule-strong: #b5beb6;
+  --accent: #2d6a4f;    /* field green */
+  --accent-soft: #e6f0ea;
+  --on-ink: #ffffff;
+  --map-bg: #e9ebe7;
+  --edge: rgb(0 0 0 / .12);
+  --shadow: 0 1px 2px rgb(27 38 32 / .12), 0 0 0 1px rgb(27 38 32 / .1);
+  --font: "Anek Latin", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --bar-h: 56px;
+}
+:root[data-theme="dark"] {  /* night field, its own steps rather than the light palette flipped */
+  color-scheme: dark;
+  --page: #0f1511;
+  --paper: #161e19;
+  --ink: #e6ece7;
+  --ink-2: #bcc8bf;
+  --muted: #92a197;
+  --rule: #29342d;
+  --rule-strong: #435047;
+  --accent: #82c2a0;
+  --accent-soft: #1d2c23;
+  --on-ink: #161e19;
+  --map-bg: #1a211c;
+  --edge: rgb(255 255 255 / .14);
+  --shadow: 0 1px 3px rgb(0 0 0 / .5), 0 0 0 1px rgb(255 255 255 / .08);
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.55 var(--font); }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: from-font; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-stretch: 87.5%; font-weight: 650; color: var(--ink); text-wrap: balance; }
+.num, td, .stat b { font-variant-numeric: tabular-nums; }
+#map, .report section { scroll-margin-top: var(--bar-h); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 10px; z-index: 1200; background: var(--paper); padding: 8px 12px; border-radius: var(--r-sm); }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 1100; height: var(--bar-h); display: flex; align-items: center; gap: 16px; padding: 0 20px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand b { font-weight: 650; font-stretch: 87.5%; font-size: 1.0625rem; }
+.brand span { color: var(--muted); }
+.bar nav { margin-left: auto; }
+.bar ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.bar nav a { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; color: var(--ink-2); text-decoration: none; border-radius: var(--r-sm); }
+.mode { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--r-md); background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+.mode svg { flex: none; }
+.mode[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+@media (hover: hover) { .bar nav a:hover, .mode:hover { background: var(--page); color: var(--ink); } }
+
+/* viewer: panel + map */
+.viewer { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); grid-template-areas: "intro map" "ctrl map"; grid-template-rows: auto 1fr; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.intro { grid-area: intro; padding: 24px 28px 4px; }
+.ctrl { grid-area: ctrl; padding: 16px 28px 24px; }
+#map { grid-area: map; min-height: max(560px, calc(100dvh - var(--bar-h) - 64px)); border-left: 1px solid var(--rule); background: var(--map-bg); }
+h1 { font-size: clamp(1.75rem, 1.3rem + 1vw, 2.125rem); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 12px; }
+.lede { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.hint { margin: 12px 0 0; color: var(--muted); font-size: .875rem; }
+
+.group { margin: 0 0 18px; padding: 0; border: 0; }
+.group > legend { display: block; margin: 0 0 8px; padding: 0; font-size: .9375rem; font-weight: 600; }
+.sub { margin: 10px 0 6px; color: var(--muted); font-size: .8125rem; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--r-md); cursor: pointer; font-size: .9375rem; line-height: 1.25; }
+.opt.wide { grid-column: 1 / -1; }
+.opt small { color: var(--muted); font-size: .8125rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+.opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt:has(input:disabled) { cursor: default; color: var(--muted); border-style: dashed; }
+@media (hover: hover) { .opt:not(:has(input:disabled)):hover { border-color: var(--rule-strong); } }
+
+.key { padding: 14px 0 4px; border-top: 1px solid var(--rule); }
+.key h3 { margin: 0 0 8px; font-size: .9375rem; font-stretch: 100%; font-weight: 600; }
+.sw { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--edge); }
+.sw.none { background: none; box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.steps { display: flex; gap: 2px; height: 14px; }
+.steps i { flex: 1; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--edge); }
+.bands { display: flex; gap: 2px; margin-top: 4px; color: var(--ink-2); font-size: .8125rem; }
+.bands span { text-align: center; border-top: 1px solid var(--rule-strong); padding-top: 2px; }
+.ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--ink-2); font-size: .8125rem; }
+.ends span:nth-child(2) { color: var(--muted); }
+.nofill { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .875rem; color: var(--ink-2); }
+.key p { margin: 8px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+
+.mapctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; padding: 6px 10px 6px 6px; background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow); }
+.seg { display: inline-flex; padding: 2px; border: 1px solid var(--rule); border-radius: var(--r-md); }
+.seg button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font: inherit; font-size: .875rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.range { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: .875rem; }
+.range input { width: 110px; accent-color: var(--accent); }
+
+/* leaflet bits */
+.leaflet-container { font: inherit; }
+.leaflet-touch .leaflet-bar { border-color: var(--rule-strong); }
+.leaflet-bar a, .leaflet-bar a:hover { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+@media (hover: hover) { .leaflet-bar a:hover { background: var(--page); } }
+.leaflet-bar a.leaflet-disabled { background: var(--page); color: var(--muted); }
+.leaflet-container .leaflet-control-attribution, .leaflet-control-scale-line { background: color-mix(in srgb, var(--paper) 85%, transparent); color: var(--ink-2); }
+.leaflet-container .leaflet-control-attribution a { color: var(--accent); }
+.leaflet-control-scale-line { border-color: var(--ink-2); }
+.leaflet-bar a svg { display: block; margin: 7px auto 0; }
+.leaflet-tooltip.tip { padding: 6px 10px; border: 0; border-radius: var(--r-sm); background: var(--paper); color: var(--ink); box-shadow: var(--shadow); font-size: .875rem; line-height: 1.35; }
+.leaflet-tooltip.tip::before { display: none; }
+.tip b { font-weight: 600; }
+.tip span { color: var(--muted); }
+.leaflet-popup-content-wrapper { border-radius: var(--r-md); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+.leaflet-popup-content { margin: 12px 14px; min-width: 240px; font-size: .875rem; line-height: 1.4; color: var(--ink); }
+.pop h3 { margin: 0; font-size: 1rem; font-stretch: 100%; }
+.pop .at { display: block; margin-bottom: 8px; color: var(--muted); font-size: .8125rem; }
+.pop h4 { margin: 10px 0 2px; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+.pop .r { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; border-top: 1px solid var(--rule); }
+.pop .r span:first-child { color: var(--ink-2); }
+.pop .r span:last-child { display: inline-flex; align-items: center; gap: 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.pop .r em { font-style: normal; color: var(--muted); }
+.pop .adv { margin: 8px 0 0; padding: 8px 10px; background: var(--page); border-radius: var(--r-sm); color: var(--ink); }
+.pop small { display: block; margin-top: 6px; color: var(--muted); font-size: .75rem; }
+
+/* report sections */
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.report section { padding: 72px 0 64px; border-bottom: 1px solid var(--rule); }
+h2 { font-size: clamp(1.5rem, 1.2rem + .9vw, 2rem); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 8px; }
+.dek { max-width: 62ch; margin: 0 0 32px; color: var(--ink-2); text-wrap: pretty; }
+.cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: start; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 24px; }
+.panel h3 { margin: 0 0 4px; font-size: 1.125rem; line-height: 1.25; }
+.panel > p { margin: 0 0 16px; color: var(--muted); font-size: .9375rem; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 40px; padding: 0; list-style: none; }
+.stat { padding: 20px 22px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.stat b { display: block; font-size: 2rem; line-height: 1.1; font-weight: 650; font-stretch: 87.5%; }
+.stat span { display: block; margin-top: 6px; color: var(--ink-2); text-wrap: pretty; }
+.stat small { display: block; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+
+.cls-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; font-size: .875rem; color: var(--ink-2); }
+.cls-key span { display: inline-flex; align-items: center; gap: 6px; }
+.crop { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 6px 20px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); }
+.crop b { display: block; font-weight: 600; }
+.crop small { color: var(--muted); font-size: .8125rem; }
+.stack { display: flex; gap: 2px; height: 22px; }
+.stack i { display: grid; place-items: center; min-width: 2px; border-radius: 2px; font-style: normal; font-size: .8125rem; font-variant-numeric: tabular-nums; overflow: hidden; }
+.off { margin: 14px 0 0; color: var(--muted); font-size: .875rem; }
+
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+th { text-align: left; font-weight: 600; font-size: .8125rem; color: var(--muted); padding: 0 10px 8px 0; }
+td { padding: 9px 10px 9px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+td:nth-child(4), th:nth-child(4) { text-align: right; }
+td small { display: block; color: var(--muted); font-size: .8125rem; }
+td .lvl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+.how { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.how li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.how li::before { content: counter(s); grid-row: span 2; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border: 1px solid var(--rule-strong); border-radius: 50%; font-size: .875rem; color: var(--ink-2); }
+.how b { font-weight: 600; }
+.how span { color: var(--ink-2); }
+.levels { margin: 0; padding: 0; list-style: none; }
+.levels li { display: grid; grid-template-columns: auto 6.5em 1fr; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--rule); }
+.levels b { font-weight: 600; }
+.levels span { color: var(--ink-2); }
+.levels + p { margin: 16px 0 0; color: var(--muted); font-size: .875rem; }
+
+footer { padding: 48px 0 56px; background: var(--paper); }
+footer .cols { grid-template-columns: 1.3fr 1fr; gap: 40px; }
+footer h2 { font-size: 1.0625rem; margin: 0 0 10px; }
+footer p, footer li { color: var(--ink-2); font-size: .9375rem; }
+footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+footer li small { color: var(--muted); }
+footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8125rem; }
+
+@media (max-width: 1060px) {
+  .cols { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 900px) {
+  .bar nav li:not(:last-child) { display: none; }
+  .viewer { grid-template-columns: 1fr; grid-template-areas: "intro" "map" "ctrl"; }
+  .intro { padding: 24px 20px 20px; }
+  .ctrl { padding: 16px 20px 24px; }
+  #map { min-height: 0; height: 62vh; border-left: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stats { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .brand span, .mapctl .range, .mode span { display: none; }
+  .bar { gap: 8px; padding: 0 12px; }
+  .gh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .crop { grid-template-columns: 1fr; }
+  .report section { padding: 56px 0 48px; }
+  .wrap { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#map">Skip to the map</a>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="FasalAlert, back to the map">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M16 27V9" stroke-width="2" stroke-linecap="round" style="stroke:var(--paper)"/><path d="M16 13c-3-.6-4.5-2.6-4.5-5 3 .4 4.5 2.2 4.5 5zm0 0c3-.6 4.5-2.6 4.5-5-3 .4-4.5 2.2-4.5 5zm0 6c-3-.6-4.5-2.6-4.5-5 3 .4 4.5 2.2 4.5 5zm0 0c3-.6 4.5-2.6 4.5-5-3 .4-4.5 2.2-4.5 5z" style="fill:var(--paper)"/></svg>
+    <b>FasalAlert</b><span>India</span>
+  </a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#results">This month</a></li>
+      <li><a href="#worst">Most stressed</a></li>
+      <li><a href="#how">How the score works</a></li>
+      <li><a href="https://github.com/sathwikramaka/fasalalert">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+        <span class="gh">GitHub</span></a></li>
+    </ul>
+  </nav>
+  <button class="mode" id="mode" type="button" aria-pressed="false" aria-label="Dark mode">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+    <span>Dark mode</span></button>
+</header>
+
+<main id="top">
+<div class="viewer">
+  <div class="intro">
+    <h1>Where crops in India are under weather stress</h1>
+    <p class="lede" id="lede"></p>
+    <p class="hint">Hover over a district for its score, and click it for the weather and advice.</p>
+  </div>
+
+  <div class="ctrl">
+    <fieldset class="group" id="layers">
+      <legend>Show on the map</legend>
+    </fieldset>
+    <div class="key" id="key" aria-live="polite"></div>
+  </div>
+
+  <div id="map" role="region" aria-label="Zoomable map of Indian districts"></div>
+</div>
+
+<div class="report">
+<section id="results"><div class="wrap">
+  <h2 id="month-h">This month</h2>
+  <p class="dek" id="month-dek"></p>
+  <ul class="stats" id="stats"></ul>
+  <div class="panel">
+    <h3>Crops in the field and their stress</h3>
+    <p>Districts where each crop is growing now, by stress level.</p>
+    <div class="cls-key" id="cls-key"></div>
+    <div id="crops"></div>
+    <p class="off" id="off"></p>
+  </div>
+</div></section>
+
+<section id="worst"><div class="wrap">
+  <h2>Most stressed districts</h2>
+  <p class="dek">The three highest scores for each crop in the field, with what is driving them and what farmers can do.</p>
+  <div class="panel tablewrap">
+    <table>
+      <thead><tr><th scope="col">District</th><th scope="col">Crop and stage</th><th scope="col">Level</th><th scope="col">Score</th><th scope="col">Advice</th></tr></thead>
+      <tbody id="worst-rows"></tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How the score works</h2>
+  <p class="dek">A crop is stressed when the weather is far from what is normal for its district at that time of year, and more so at sensitive stages such as flowering.</p>
+  <div class="cols">
+    <ol class="how">
+      <li><b>Recent weather</b><span>Average temperature, total rainfall and average humidity over the last 30 days, at the centre of every district.</span></li>
+      <li><b>Compare with normal</b><span>Each is compared with the IMD climate normal for the same days, giving how much warmer or colder, wetter or drier it has been.</span></li>
+      <li><b>Find the crop's stage</b><span>The ICAR crop calendar gives which crops a district grows and when they are sown and harvested, so each crop's stage this month.</span></li>
+      <li><b>Score from 0 to 10</b><span>Each difference is measured against ICAR stress thresholds for that crop and stage, weighted, and added. The biggest part of the score decides the advice.</span></li>
+    </ol>
+    <div class="panel">
+      <h3>Stress levels</h3>
+      <p>The same levels and advice as the FasalAlert app.</p>
+      <ul class="levels" id="levels"></ul>
+      <p>The <a href="https://github.com/sathwikramaka/fasalalert#run-it-yourself">FasalAlert app</a> runs the same score for any district, crop and stage you choose. Normals are monthly and often shared across a state, so treat the map as a first look, not a field forecast.</p>
+    </div>
+  </div>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>SpatioFarm team</h2>
+      <p>Python project, M.Sc. Agriculture Analytics (DAU, AAU and IIRS-ISRO), 2026.</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/sathwikramaka/">Sathwik Ramaka</a> <small>dashboard and app</small></li>
+        <li>Swathi A Patil <small>stress score and crop data</small></li>
+        <li><a href="https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/">Kadiri Yaswanthi</a> <small>weather data</small></li>
+        <li><a href="https://www.linkedin.com/in/himanshu-bhanja-70362a2bb/">Himanshu Bhanja</a> <small>maps and advice</small></li>
+      </ul>
+    </div>
+    <div>
+      <h2>More from the project</h2>
+      <ul>
+        <li><a href="assets/fasalalert_snapshot.csv" download>Every district and crop as a CSV</a></li>
+        <li><a href="https://github.com/sathwikramaka/fasalalert">Source code and the FasalAlert app on GitHub</a></li>
+        <li><a href="https://github.com/SpatioFarm/fasalalert">SpatioFarm team repository</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="credit">Data: weather by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), IMD district climate normals, ICAR crop calendar and stress thresholds, GADM district boundaries. Base maps © Esri and © OpenStreetMap contributors.</p>
+</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/data.js"></script>
+<script>
+(() => {
+const F = window.FA, $ = id => document.getElementById(id);
+const fmt = (x, d = 0) => x.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sgn = (x, d = 1) => (Math.abs(x) < .5 * 10 ** -d ? '±' : x > 0 ? '+' : '−') + fmt(Math.abs(x), d);
+const day = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long'});
+const MONTH = new Date(F.end + 'T00:00').toLocaleDateString('en-GB', {month: 'long'});
+const CN = {wheat: 'Wheat', rice: 'Rice', maize: 'Maize', cotton: 'Cotton', soybean: 'Soybean', sugarcane: 'Sugarcane'};
+const SN = {sowing: 'sowing', vegetative: 'growing', flowering: 'flowering', grain_filling: 'grain filling', harvest: 'harvest'};
+const DRV = {temp: 'temperature', rain: 'rainfall', humidity: 'humidity'};
+const LEVELS = [['Low', 'under 3', 'No action needed.'], ['Moderate', '3 to 6', 'Watch the field; advice names what to check.'], ['High', '6 and over', 'Act now; advice names the main cause.']];
+const root = document.documentElement, dark = () => root.dataset.theme === 'dark';
+const sw = c => c ? `<i class="sw" style="background:${c}"></i>` : '<i class="sw none"></i>';
+
+// ---------- colours (one hue for stress; two-armed scales for weather against normal) ----------
+const RAMP = {  // 0-1.5, 1.5-3 | 3-4.5, 4.5-6 | 6-8, 8-10 ; dark flips the anchor so high stress stays brightest
+  light: ['#fbe7cf', '#f6c793', '#ee9f5c', '#d9743a', '#b04c20', '#7a3014'],
+  dark:  ['#3d2416', '#64351c', '#9a4a22', '#cc6a30', '#ec9457', '#f8c494'],
+};
+const CSS_EDGES = [1.5, 3, 4.5, 6, 8];
+const DIV = {
+  temp: {light: ['#2b62a3', '#6f9fd2', '#b5cfe9', '#e9e9e6', '#f2bea4', '#dc7d57', '#a83c22'], dark: ['#7fb0ea', '#4d80bf', '#2c4b72', '#3a3a38', '#7a3b26', '#c0613d', '#f09b74']},
+  rain: {light: ['#8a5a1f', '#c59a5b', '#e8d2aa', '#e9e9e6', '#acdad2', '#4fa79e', '#1d6c67'], dark: ['#d9a865', '#a77738', '#6b4a24', '#3a3a38', '#1f5550', '#3c8c84', '#7fd0c6']},
+};
+DIV.hum = DIV.rain;
+const bin = (v, edges) => edges.filter(e => v >= e).length;
+
+// ---------- per-district values ----------
+const D = new Map(F.districts.map(d => [d.id, d]));
+const worstCrop = d => Object.entries(d.crops).sort((a, b) => b[1].css - a[1].css)[0];
+const LAYERS = {
+  css: {edges: CSS_EDGES},
+  temp: {name: 'Temperature', i: 0, unit: '°C', d: 1, edges: [-3, -1.5, -.5, .5, 1.5, 3], lo: 'Colder', hi: 'Warmer', note: '30-day average against the normal for the same days.'},
+  rain: {name: 'Rainfall', i: 1, unit: 'mm', d: 0, edges: [-50, -15, -5, 5, 15, 50], lo: 'Drier', hi: 'Wetter', note: '30-day total against the normal for the same days.'},
+  hum: {name: 'Humidity', i: 2, unit: 'points', d: 0, edges: [-15, -7, -2, 2, 7, 15], lo: 'Drier air', hi: 'More humid', note: 'Average relative humidity against the normal, in percentage points.'},
+};
+let cur = 'css', crop = 'all';
+const score = d => {  // [css, crop] for the current crop choice, or null when not in the field
+  if (crop === 'all') { const w = worstCrop(d); return w ? [w[1].css, w[0]] : null; }
+  return d.crops[crop] ? [d.crops[crop].css, crop] : null;
+};
+const delta = (d, i) => d.obs[i] - d.norm[i];
+const colour = d => {
+  if (!d) return null;
+  if (d.fit === false) return NOFIT();
+  if (cur === 'css') { const s = score(d); return s ? RAMP[dark() ? 'dark' : 'light'][bin(s[0], CSS_EDGES)] : null; }
+  const L = LAYERS[cur];
+  return DIV[cur][dark() ? 'dark' : 'light'][bin(delta(d, L.i), L.edges)];
+};
+
+// ---------- intro and results ----------
+const all = F.districts, ok = all.filter(d => d.fit !== false), inField = all.filter(d => Object.keys(d.crops).length);
+const NOFIT = () => dark() ? '#5f6761' : '#a3aaa4';  // normal is for another altitude: neutral, on every layer
+for (const d of all) for (const s of Object.values(d.crops)) s.advice = s.advice.replace(/^HIGH /, 'High ');  // the app's advice shouts
+const pairs = all.flatMap(d => Object.entries(d.crops).map(([c, s]) => ({d, c, ...s})));
+const nCls = k => pairs.filter(p => p.cls === k).length;
+$('lede').innerHTML = `We compared the last 30 days of weather in all <strong class="num">${fmt(all.length)}</strong> districts with what is normal, and scored each crop at its current stage. Weather from ${day(F.start)} to ${day(F.end)}.`;
+$('month-h').textContent = `${MONTH} at a glance`;
+const share = f => ok.filter(f).length;
+const warm = share(d => delta(d, 0) > .5), dry = share(d => delta(d, 1) < -5), humid = share(d => delta(d, 2) > 2);
+const med = i => { const v = ok.map(d => delta(d, i)).sort((a, b) => a - b); return v[v.length >> 1]; };
+$('month-dek').textContent = `Across ${fmt(inField.length)} districts, ${fmt(pairs.length)} crops are in the field this ${MONTH}. ${fmt(nCls('High'))} of them are under high stress and ${fmt(nCls('Moderate'))} under moderate stress. ${fmt(all.length - ok.length)} districts, all in hill states, are left out because their normal is for a different altitude.`;
+$('stats').innerHTML = [
+  [warm, 'districts were warmer than normal', `By more than half a degree. Typical district: ${sgn(med(0))} °C.`],
+  [dry, 'districts had less rain than normal', `By more than 5 mm. Typical district: ${sgn(med(1), 0)} mm.`],
+  [humid, 'districts had more humid air than normal', `By more than 2 points. Typical district: ${sgn(med(2), 0)} points.`],
+].map(([n, t, s]) => `<li class="stat"><b>${fmt(n)} <span style="display:inline;font-size:1rem;color:var(--muted)">of ${fmt(ok.length)}</span></b><span>${t}</span><small>${s}</small></li>`).join('');
+
+const clsColour = () => { const r = RAMP[dark() ? 'dark' : 'light']; return {Low: r[1], Moderate: r[3], High: r[5]}; };
+const drawCrops = () => {
+  const C = clsColour(), txt = {Low: 'var(--ink)', Moderate: 'var(--ink)', High: '#fff'};  // white on Moderate is 3.2:1
+  if (dark()) Object.assign(txt, {Low: 'var(--ink)', Moderate: '#161e19', High: '#161e19'});
+  $('cls-key').innerHTML = LEVELS.map(([k]) => `<span>${sw(C[k])}${k}</span>`).join('');
+  const rows = F.crops.map(c => {
+    const ps = pairs.filter(p => p.c === c);
+    if (!ps.length) return '';
+    const st = Object.entries(ps.reduce((a, p) => (a[p.stage] = (a[p.stage] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1])[0][0];
+    const seg = LEVELS.map(([k]) => [k, ps.filter(p => p.cls === k).length]).filter(x => x[1]);
+    return `<div class="crop"><div><b>${CN[c]}</b><small>${fmt(ps.length)} districts, mostly ${SN[st]}</small></div>
+      <div class="stack" role="img" aria-label="${seg.map(([k, n]) => `${n} ${k}`).join(', ')}">${seg.map(([k, n]) => `<i style="flex:${n};background:${C[k]};color:${txt[k]}" title="${k}: ${n} districts">${n / ps.length > .07 ? fmt(n) : ''}</i>`).join('')}</div></div>`;
+  });
+  $('crops').innerHTML = rows.join('');
+  const off = F.crops.filter(c => !pairs.some(p => p.c === c)).map(c => CN[c]);
+  $('off').textContent = off.length ? `Not in the field in ${MONTH}, between harvest and the next sowing: ${off.join(', ')}.` : '';
+};
+const drawWorst = () => {
+  const C = clsColour();
+  const top = F.crops.flatMap(c => pairs.filter(p => p.c === c).sort((a, b) => b.css - a.css).slice(0, 3));
+  $('worst-rows').innerHTML = top.map(p =>
+    `<tr><td>${p.d.name}<small>${p.d.state}</small></td><td>${CN[p.c]}<small>${SN[p.stage]}</small></td>
+     <td><span class="lvl">${sw(C[p.cls])}${p.cls}</span></td><td>${fmt(p.css, 1)}</td><td>${p.advice}<small>Main cause: ${DRV[p.driver]}</small></td></tr>`).join('');
+};
+$('levels').innerHTML = LEVELS.map(([k, r, t], i) => `<li>${sw(RAMP.light[i * 2 + 1])}<b>${k}</b><span>Score ${r}. ${t}</span></li>`).join('');
+const drawLevels = () => { const C = clsColour(); $('levels').querySelectorAll('.sw').forEach((s, i) => s.style.background = C[LEVELS[i][0]]); };
+
+// ---------- controls ----------
+const count = c => all.filter(d => d.crops[c]).length;
+const opts = [['css:all', 'All crops in the field', inField.length, true],
+  ...F.crops.map(c => [`css:${c}`, CN[c], count(c)])];
+$('layers').insertAdjacentHTML('beforeend',
+  `<p class="sub">Crop stress score</p><div class="opts">` +
+  opts.map(([v, n, k, wide]) => `<label class="opt${wide ? ' wide' : ''}"><input type="radio" name="layer" value="${v}"${v === 'css:all' ? ' checked' : ''}${k ? '' : ' disabled'}>${n}<small>${k ? fmt(k) : 'not in field'}</small></label>`).join('') +
+  `</div><p class="sub">Weather against normal</p><div class="opts">` +
+  ['temp', 'rain', 'hum'].map(k => `<label class="opt${k === 'hum' ? ' wide' : ''}"><input type="radio" name="layer" value="${k}">${LAYERS[k].name}</label>`).join('') + '</div>');
+const nofitKey = () => `<div class="nofill">${sw(NOFIT())}Normal is for a different altitude, left out</div>`;
+const drawKey = () => {
+  if (cur === 'css') {
+    const r = RAMP[dark() ? 'dark' : 'light'];
+    $('key').innerHTML = `<h3>${crop === 'all' ? 'Highest score of any crop in the field' : `${CN[crop]} stress score`}</h3>
+      <div class="steps">${r.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="bands">${LEVELS.map(([k]) => `<span style="flex:2">${k}</span>`).join('')}</div>
+      <div class="ends"><span>0</span><span>3</span><span>6</span><span>10</span></div>
+      <div class="nofill">${sw(null)}${crop === 'all' ? 'No listed crop in the field this month' : `${CN[crop]} not in the field this month, or not grown`}</div>${nofitKey()}`;
+  } else {
+    const L = LAYERS[cur], r = DIV[cur][dark() ? 'dark' : 'light'], e = L.edges, u = L.unit === 'points' ? '' : ` ${L.unit}`;
+    $('key').innerHTML = `<h3>${L.name} against normal</h3><div class="steps">${r.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+      <div class="ends"><span>${L.lo}, ${fmt(-e[0])}${u}+</span><span>near normal</span><span>${L.hi}, ${fmt(e[5])}${u}+</span></div>${nofitKey()}<p>${L.note}</p>`;
+  }
+};
+
+// ---------- light / dark ----------
+let onTheme = () => {};
+$('mode').setAttribute('aria-pressed', dark());
+$('mode').addEventListener('click', () => {
+  root.dataset.theme = dark() ? 'light' : 'dark';
+  $('mode').setAttribute('aria-pressed', dark());
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  onTheme();
+});
+const redraw = () => { drawCrops(); drawWorst(); drawLevels(); drawKey(); };
+redraw();
+
+// ---------- map ----------
+if (!window.L) { $('map').innerHTML = '<p style="padding:20px">The map could not load. Check the internet connection and reload the page.</p>'; onTheme = redraw; return; }
+let opacity = .85;
+const map = L.map('map', {zoomSnap: .25, minZoom: 4, maxZoom: 12, preferCanvas: true});
+const geo = L.geoJSON(window.FA_GEO, {style: f => style(D.get(f.properties.id))});
+const IB = geo.getBounds();
+const fit = () => map.fitBounds(IB, {padding: [12, 12]});
+fit();
+map.setMaxBounds(IB.pad(.6));
+L.control.scale({imperial: false}).addTo(map);
+const Home = L.Control.extend({options: {position: 'topleft'}, onAdd() {
+  const d = L.DomUtil.create('div', 'leaflet-bar');
+  d.innerHTML = '<a href="#" role="button" title="Show all of India" aria-label="Show all of India"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg></a>';
+  L.DomEvent.on(d, 'click', e => { L.DomEvent.preventDefault(e); fit(); });
+  return d;
+}});
+new Home().addTo(map);
+
+const GRAY = kind => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark() ? 'Dark' : 'Light'}_Gray_${kind}/MapServer/tile/{z}/{y}/{x}`;
+const BASES = {
+  Plain: L.tileLayer(GRAY('Base'), {maxNativeZoom: 16, attribution: 'Tiles © Esri'}),
+  Satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics'}),
+  Streets: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxNativeZoom: 19, attribution: '© OpenStreetMap contributors'}),
+};
+map.createPane('names').style.zIndex = 450;
+map.getPane('names').style.pointerEvents = 'none';
+const names = L.tileLayer(GRAY('Reference'), {pane: 'names', maxNativeZoom: 16});
+let base = BASES.Plain.addTo(map);
+names.addTo(map);
+function style(d) {
+  const c = colour(d);
+  return {color: dark() ? '#0f1511' : '#ffffff', weight: .6, opacity: .9, fillColor: c || '#000', fillOpacity: c ? opacity : 0};
+}
+geo.addTo(map);
+const restyle = () => geo.setStyle(f => style(D.get(f.properties.id)));
+onTheme = () => { BASES.Plain.setUrl(GRAY('Base')); names.setUrl(GRAY('Reference')); restyle(); redraw(); };
+
+// hover
+const tipText = d => {
+  if (!d) return '';
+  let v;
+  if (d.fit === false) return `<b>${d.name}</b> <span>${d.state}</span><br><span>Normal is for a different altitude, left out</span>`;
+  if (cur === 'css') { const s = score(d); v = s ? `${CN[s[1]]}, score <b>${fmt(s[0], 1)}</b>` : '<span>No crop scored this month</span>'; }
+  else { const L = LAYERS[cur]; v = `${L.name} <b>${sgn(delta(d, L.i), L.d)} ${L.unit === 'points' ? 'points' : L.unit}</b>`; }
+  return `<b>${d.name}</b> <span>${d.state}</span><br>${v}`;
+};
+geo.eachLayer(l => {
+  const d = D.get(l.feature.properties.id);
+  l.bindTooltip(() => tipText(d), {sticky: true, direction: 'top', offset: [0, -8], className: 'tip'});
+  l.on('mouseover', () => l.setStyle({weight: 2, color: dark() ? '#e6ece7' : '#1b2620'}));
+  l.on('mouseout', () => l.setStyle(style(d)));
+  l.on('click', e => popup(d, e.latlng));
+});
+
+// click
+const row = (a, b) => `<div class="r"><span>${a}</span><span>${b}</span></div>`;
+function popup(d, at) {
+  if (!d) return;
+  const C = clsColour(), u = ['°C', 'mm', '%'], dd = [1, 0, 0];
+  let h = `<div class="pop"><h3>${d.name}</h3><span class="at">${d.state}</span><h4>Last 30 days${d.fit === false ? '' : ' against normal'}</h4>`;
+  ['Temperature', 'Rainfall', 'Humidity'].forEach((n, i) => {
+    h += row(n, `${fmt(d.obs[i], dd[i])} ${u[i]}` + (d.fit === false ? '' : ` <em>${sgn(delta(d, i), dd[i])}</em>`));
+  });
+  const cs = Object.entries(d.crops).sort((a, b) => b[1].css - a[1].css);
+  if (d.fit === false) h += '<small>The normal on file is for a different altitude than this district, so its crops are not scored.</small>';
+  else if (cs.length) {
+    h += '<h4>Crops in the field</h4>' + cs.map(([c, s]) => row(`${CN[c]}, ${SN[s.stage]}`, `${sw(C[s.cls])}${s.cls} ${fmt(s.css, 1)}`)).join('');
+    const [c, s] = crop !== 'all' && d.crops[crop] ? [crop, d.crops[crop]] : cs[0];
+    h += `<p class="adv"><b>${CN[c]}:</b> ${s.advice}</p>`;
+  } else h += '<small>None of the six crops is in the field here this month.</small>';
+  L.popup({maxWidth: 320}).setLatLng(at).setContent(h + '</div>').openOn(map);
+}
+
+// layer switch, base map, opacity
+$('layers').addEventListener('change', e => {
+  [cur, crop = crop] = e.target.value.split(':');  // weather layers keep the last crop for the popup
+  restyle(); drawKey();
+});
+const Ctl = L.Control.extend({options: {position: 'topright'}, onAdd() {
+  const d = L.DomUtil.create('div', 'mapctl');
+  d.innerHTML = '<div class="seg" id="bases" role="group" aria-label="Base map"></div><label class="range">Opacity <input type="range" id="op" min="0.2" max="1" step="0.05" value="0.85"></label>';
+  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  return d;
+}});
+new Ctl().addTo(map);
+$('bases').innerHTML = Object.keys(BASES).map(k => `<button type="button" aria-pressed="${k === 'Plain'}">${k}</button>`).join('');
+$('bases').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  for (const x of $('bases').children) x.setAttribute('aria-pressed', x === b);
+  map.removeLayer(base); base = BASES[b.textContent].addTo(map); base.bringToBack();
+  if (b.textContent === 'Plain') names.addTo(map); else map.removeLayer(names);
+});
+$('op').addEventListener('input', e => { opacity = +e.target.value; restyle(); });
+window.__fa = {map, D, score, colour, popup};
+})();
+</script>
+</body>
+</html>
