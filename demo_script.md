@@ -20,8 +20,9 @@ Action: In the sidebar, select the following:
 - State → Punjab
 - Districts → Ludhiana, Amritsar, Patiala, Bathinda, Gurdaspur
 - Crop → Wheat
-- Growth Stage → the stage wheat is at now: Vegetative from December to
-  January, Grain filling in March
+- Growth Stage → the stage wheat is at now in Punjab: Sowing in October,
+  Vegetative November to January, Flowering in February, Grain filling in
+  March, Harvest in April
 
 Say:
 "I've picked five wheat districts in Punjab. The growth stage matters:

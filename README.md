@@ -28,7 +28,7 @@ The last 30 days of weather in every district compared with the normal for the s
 
 | | Live dashboard | Streamlit app |
 |---|---|---|
-| **Where** | [sathwikramaka.github.io/fasalalert](https://sathwikramaka.github.io/fasalalert/), in any browser, nothing to install | On your own computer: `python main.py` ([how](#-run-it-yourself)) |
+| **Where** | [sathwikramaka.github.io/fasalalert](https://sathwikramaka.github.io/fasalalert/), in any browser, nothing to install | On your own computer: `python main.py` (steps in [Run it yourself](#-run-it-yourself)) |
 | **What** | Every district and every crop in the field this month, on one map of India | Up to 20 districts of one state, for the crop and stage you pick |
 | **Weather** | A snapshot of the last 30 days, refreshed by running `scripts/build_dashboard.py` | Fetched from NASA POWER when you click *Fetch & Analyse* |
 | **Built with** | HTML and Leaflet, on GitHub Pages | Streamlit and Folium |

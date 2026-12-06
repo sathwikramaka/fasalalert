@@ -22,7 +22,7 @@ from src.utils.helpers import get_anomalies, generate_advisory, normals_for_wind
 # PAGE SETUP
 # ---------------------------
 st.set_page_config(page_title="FasalAlert", layout="wide")
-st.title("🌾 FasalAlert — Crop Stress & Weather Advisory")
+st.title("🌾 FasalAlert — Crop Stress & Weather Risk Advisory")
 st.caption("Scores the districts you pick with the last 30 days of NASA POWER weather. "
            "For every district at once, see the [live dashboard](https://sathwikramaka.github.io/fasalalert/).")
 
