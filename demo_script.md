@@ -1,7 +1,7 @@
 # FasalAlert — Live Demo Script
 **Presenter:** Sathvik (Member 2 — GUI)
 **Target Duration:** 4–5 minutes
-**Setup:** App running at localhost:8501, browser open, API key active
+**Setup:** App running at localhost:8501, browser open, internet on (no API key needed)
 
 ---
 
@@ -33,10 +33,10 @@ select up to 20 districts at once for state-level monitoring."
 Action: Click the "Fetch & Analyse" button.
 
 Say:
-"When I click Fetch & Analyse, the app calls the OpenWeatherMap API
-for each district's coordinates, computes anomalies against IMD
-historical normals, and scores each district using our CSS formula.
-All of this happens in under 3 seconds."
+"When I click Fetch & Analyse, the app gets the last 30 days of
+weather from Open-Meteo for each district's coordinates, computes
+anomalies against the IMD normals for the same days, and scores each
+district using our CSS formula. All of this takes a few seconds."
 
 ---
 
