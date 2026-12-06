@@ -1,7 +1,5 @@
 # PROPOSAL.md
 
-**Group Name:** SpatioFarm
-
 **Members:** Swathi A Patil, K. Yaswanthi , Sathvik , Himanshu
 
 **Project Working Title:** FasalAlert: Real-Time Crop Stress & Weather Risk Advisory Dashboard
@@ -142,7 +140,7 @@ When **"Fetch & Analyse"** is clicked:
 
 ## 4. GitHub Repository Setup
 
-**Repo URL:** `https://github.com/spatiofarm/fasalalert` *(to be created)*
+**Repo URL:** `https://github.com/sathwikramaka/fasalalert`
 
 **Initial Folder Structure:**
 ```
@@ -168,5 +166,5 @@ fasalalert/
 | **Himanshu** | `src/logic/spatial.py` — GeoPandas district GeoJSON loading, centroid extraction, Folium choropleth builder | Git lead: repo setup, `README.md`, `requirements.txt`, `main.py`, final module integration |
 
 ---
-*Proposal submitted by: SpatioFarm | Date: March 16, 2026*
+*Proposal submitted by: Swathi A Patil, K. Yaswanthi, Sathvik, Himanshu | Date: March 16, 2026*
 

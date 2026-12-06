@@ -5,8 +5,6 @@
 **Which Indian districts' crops are under weather stress right now, and what should farmers do?**
 Live weather compared against IMD climate normals and the ICAR crop calendar, scored per crop and growth stage, mapped across India.
 
-[![Upstream](https://img.shields.io/badge/Team_repo-SpatioFarm-00d4ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SpatioFarm/fasalalert)
-
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![GeoPandas](https://img.shields.io/badge/GeoPandas-139C5A?logo=pandas&logoColor=white)
@@ -32,7 +30,7 @@ Live weather compared against IMD climate normals and the ICAR crop calendar, sc
 ## 🚀 Run it yourself
 
 ```bash
-git clone https://github.com/SpatioFarm/fasalalert.git
+git clone https://github.com/sathwikramaka/fasalalert.git
 cd fasalalert
 pip install -r requirements.txt
 python main.py
@@ -56,7 +54,7 @@ main.py                   entry point
 
 ## 👥 Team
 
-SpatioFarm · Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
+Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-ISRO), 2026
 
 | Member | Built |
 |---|---|
@@ -65,4 +63,3 @@ SpatioFarm · Python project, M.Sc. Agriculture Analytics (DAU · AAU · IIRS-IS
 | **Kadiri Yaswanthi** | `weather_api.py` — OpenWeatherMap API |
 | **Himanshu Bhanja** | `spatial.py`, `helpers.py`, repo setup |
 
-<sub>This is a fork of the team repository [SpatioFarm/fasalalert](https://github.com/SpatioFarm/fasalalert).</sub>
