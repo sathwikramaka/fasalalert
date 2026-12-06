@@ -23,6 +23,8 @@ from src.utils.helpers import get_anomalies, generate_advisory, normals_for_wind
 # ---------------------------
 st.set_page_config(page_title="FasalAlert", layout="wide")
 st.title("🌾 FasalAlert — Crop Stress & Weather Advisory")
+st.caption("Scores the districts you pick with the last 30 days of NASA POWER weather. "
+           "For every district at once, see the [live dashboard](https://sathwikramaka.github.io/fasalalert/).")
 
 # ---------------------------
 # LOAD STATIC DATA (cached)
@@ -60,12 +62,14 @@ selected_districts = st.sidebar.multiselect(
 
 crop = st.sidebar.selectbox(
     "Select Crop",
-    ["wheat", "rice", "maize", "cotton", "soybean", "sugarcane"]
+    ["wheat", "rice", "maize", "cotton", "soybean", "sugarcane"],
+    format_func=str.capitalize,
 )
 
 stage = st.sidebar.radio(
     "Growth Stage",
-    ["sowing", "vegetative", "flowering", "grain_filling", "harvest"]
+    ["sowing", "vegetative", "flowering", "grain_filling", "harvest"],
+    format_func=lambda s: s.replace("_", " ").capitalize(),
 )
 
 fetch = st.sidebar.button("🚀 Fetch & Analyse")
@@ -136,14 +140,14 @@ if fetch:
             "District":      district,
             "State":         selected_state,
             "Crop":          crop.capitalize(),
-            "Stage":         stage.replace("_", "-").capitalize(),
+            "Stage":         stage.replace("_", " ").capitalize(),
             "Temp (°C)":     row["temperature"],  # 30-day means and rain total
             "ΔTemp":         round(anomalies["delta_temp"],     2),
             f"Days > {heat['limit']} °C": f"{heat['over']} (normal {heat['usual']:.0f})",
             "Rainfall (mm)": row["rainfall"],
             "ΔRainfall":     round(anomalies["delta_rain"],     2),
             "Humidity (%)":  row["humidity"],
-            "ΔRHI":          round(anomalies["delta_humidity"], 2),
+            "ΔHumidity":     round(anomalies["delta_humidity"], 2),
             f"Days > {humid['limit']} %": f"{humid['over']} (normal {humid['usual']:.0f})",
             "CSS":           css_score,
             "Category":      category,

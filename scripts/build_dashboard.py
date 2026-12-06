@@ -1,7 +1,7 @@
 """Build the dashboard data: fetch 30 days of weather for every district, score
 each crop at its current growth stage, and write docs/assets/data.js plus a CSV.
 
-    python scripts/build_dashboard.py     (about 4 minutes, most of it waiting on NASA POWER)
+    python scripts/build_dashboard.py     (about 5 minutes, most of it waiting on NASA POWER)
 """
 import json
 import os

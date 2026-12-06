@@ -1,4 +1,4 @@
-> *The original project proposal, kept as written. The project has since moved from OpenWeatherMap readings and IMD normals to NASA POWER daily weather and climatology; see the README.*
+> *The original project proposal, kept as written. The project has since moved from OpenWeatherMap readings and IMD normals to NASA POWER daily weather and climatology, and a live web dashboard on GitHub Pages now sits beside the Streamlit app; see the README.*
 
 # PROPOSAL.md
 

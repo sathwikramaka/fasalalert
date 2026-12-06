@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "FasalAlert: Crop Stress and Weather Risk Advisory for India"
-abstract: "District-level crop weather stress for India: the last 30 days of NASA POWER weather compared with the 2001-2025 normal for the same days at the same point, scored for each crop at its growth stage from a crop calendar, with advisories, a Streamlit app and an interactive map of India within its official boundary."
+abstract: "District-level crop weather stress for India: the last 30 days of NASA POWER weather compared with the 2001-2025 normal for the same days at the same point, scored for each crop at its growth stage from a crop calendar, with advisories, a live web dashboard of India within its official boundary and a Streamlit app to run locally."
 authors:
   - family-names: "Ramaka"
     given-names: "Sathwik"
