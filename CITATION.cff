@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
 title: "FasalAlert: Crop Stress and Weather Risk Advisory for India"
-abstract: "District-level crop weather stress for India: the last 30 days of weather compared with IMD climate normals, scored for each crop at its growth stage from the ICAR crop calendar, with advisories, a Streamlit app and an interactive map dashboard."
+abstract: "District-level crop weather stress for India: the last 30 days of NASA POWER weather compared with the 2001-2025 normal for the same days at the same point, scored for each crop at its growth stage from a crop calendar, with advisories, a Streamlit app and an interactive map of India within its official boundary."
 authors:
   - family-names: "Ramaka"
     given-names: "Sathwik"
@@ -12,6 +12,7 @@ authors:
     given-names: "Kadiri"
   - family-names: "Bhanja"
     given-names: "Himanshu"
+license: MIT
 repository-code: "https://github.com/sathwikramaka/fasalalert"
 url: "https://sathwikramaka.github.io/fasalalert/"
 keywords:

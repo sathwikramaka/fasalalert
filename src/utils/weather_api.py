@@ -1,57 +1,76 @@
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
 import pandas as pd
 import requests
 
-# Open-Meteo: free for non-commercial use, no API key.
-URL = "https://api.open-meteo.com/v1/forecast"
-DAYS = 30    # trailing window, about one month, to match the monthly IMD normals
-BATCH = 100  # locations per request
+# NASA POWER: daily weather and its long-term climatology from the same source
+# (MERRA-2 / GEOS), so the last 30 days are compared like for like. No API key.
+DAILY  = "https://power.larc.nasa.gov/api/temporal/daily/point"
+CLIM   = "https://power.larc.nasa.gov/api/temporal/climatology/point"
+PARAMS = "T2M,PRECTOTCORR,RH2M"  # mean temperature (°C), rain (mm/day), relative humidity (%)
+DAYS   = 30   # trailing window, about one month
+LAG    = 14   # POWER daily runs a few days behind; ask for this many days more
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def _power(url, lat, lon, **extra):
+    params = {"parameters": PARAMS, "community": "AG", "format": "JSON",
+              "latitude": round(lat, 4), "longitude": round(lon, 4), **extra}
+    for wait in (10, 30, 60, None):
+        r = requests.get(url, params=params, timeout=120)
+        if r.ok or wait is None or r.status_code not in (429, 500, 502, 503, 504):
+            r.raise_for_status()
+            return r.json()["properties"]["parameter"]
+        print(f"POWER answered {r.status_code}, waiting {wait} s...")
+        time.sleep(wait)
+
+
+def _daily(lat, lon, start, end):
+    p = _power(DAILY, lat, lon, start=f"{start:%Y%m%d}", end=f"{end:%Y%m%d}")
+    df = pd.DataFrame(p).replace(-999.0, float("nan"))
+    df.index = pd.to_datetime(df.index)
+    return df
 
 
 def get_weather_batch(district_df, days=DAYS):
-    """Weather over the last `days` complete days for each row of district_df
+    """Weather over the last `days` days POWER has for each row of district_df
     (columns district, lat, lon, plus any others, which are passed through):
     mean temperature (°C), total rainfall (mm) and mean relative humidity (%)."""
     end = date.today() - timedelta(days=1)
-    start = end - timedelta(days=days - 1)
-    rows = []
-    for i in range(0, len(district_df), BATCH):
-        part = district_df.iloc[i:i + BATCH]
-        params = {
-            "latitude":  ",".join(f"{v:.4f}" for v in part["lat"]),
-            "longitude": ",".join(f"{v:.4f}" for v in part["lon"]),
-            "daily": "temperature_2m_mean,relative_humidity_2m_mean,precipitation_sum",
-            "timezone": "Asia/Kolkata",
-            "start_date": start.isoformat(),
-            "end_date": end.isoformat(),
-        }
-        for _ in range(3):
-            response = requests.get(URL, params=params, timeout=60)
-            if response.status_code != 429:
-                break
-            print("Rate limit hit, waiting 60 seconds...")
-            time.sleep(60)
-        response.raise_for_status()
-        data = response.json()
-        if isinstance(data, dict):  # a single location comes back as one object
-            data = [data]
+    start = end - timedelta(days=days + LAG - 1)
+    with ThreadPoolExecutor(4) as pool:  # POWER asks for few parallel requests
+        series = list(pool.map(lambda r: _daily(r.lat, r.lon, start, end), district_df.itertuples()))
 
-        for (_, row), loc in zip(part.iterrows(), data):
-            d = pd.DataFrame(loc["daily"])
-            if d["temperature_2m_mean"].isna().all():
-                print(f"No weather data for {row['district']}")
-                continue
-            rows.append({
-                **{k: row[k] for k in part.columns if k not in ("lat", "lon")},
-                "temperature": round(d["temperature_2m_mean"].mean(), 2),
-                "humidity":    round(d["relative_humidity_2m_mean"].mean(), 1),
-                # mean x days, so a missing day does not read as a dry one
-                "rainfall":    round(d["precipitation_sum"].mean() * days, 1),
-                "start": start,
-                "end":   end,
-            })
-        if i + BATCH < len(district_df):
-            time.sleep(30)  # each location costs about two calls; stay under 600 a minute
+    # One window for every place: it ends on the last day all of them have data for
+    last = min(s.dropna().index.max() for s in series if s.notna().all(axis=1).any())
+    window = pd.date_range(last - pd.Timedelta(days=days - 1), last)
+    rows = []
+    for (_, row), s in zip(district_df.iterrows(), series):
+        s = s.reindex(window)
+        if s.isna().all().any():
+            print(f"No weather data for {row['district']}")
+            continue
+        rows.append({
+            **{k: row[k] for k in district_df.columns if k not in ("lat", "lon")},
+            "temperature": round(s["T2M"].mean(), 2),
+            "humidity":    round(s["RH2M"].mean(), 1),
+            # mean x days, so a missing day does not read as a dry one
+            "rainfall":    round(s["PRECTOTCORR"].mean() * days, 1),
+            "start": window[0].date(),
+            "end":   window[-1].date(),
+        })
     return pd.DataFrame(rows)
+
+
+def get_normals(lat, lon):
+    """POWER's monthly climatology (2001 onwards) at one point: mean temperature (°C),
+    rain (mm/day) and relative humidity (%) for each month."""
+    p = _power(CLIM, lat, lon)
+    return pd.DataFrame({
+        "month":        range(1, 13),
+        "temp_c":       [p["T2M"][m] for m in MONTHS],
+        "rain_mm_day":  [p["PRECTOTCORR"][m] for m in MONTHS],
+        "humidity_pct": [p["RH2M"][m] for m in MONTHS],
+    })

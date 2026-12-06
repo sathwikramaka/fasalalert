@@ -12,7 +12,7 @@ from src.logic.stress import load_thresholds, stress_components, calculate_css, 
 from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage
 
 thresholds = load_thresholds()
-normals = pd.read_csv("data/imd_district_normals.csv")
+normals = pd.read_csv("data/normals_nasa_power.csv")
 
 # 1. Sample run: wheat at grain filling, observed vs normal
 anomalies = get_anomalies(36, 70, 80, 28, 50, 65)
@@ -36,15 +36,17 @@ assert parts["temp"] > parts["rain"]
 assert "heat" in generate_advisory(7, "Wheat", a, parts)
 assert "drought" in generate_advisory(7, "Wheat", a)  # old raw-|delta| comparison picks rain
 
-# 4. Normals over a window: two districts share a name, and rain is summed per day
+# 4. Normals over a window: two districts share a name, and rain is mm/day summed per day
 nov_dec = pd.date_range("2026-11-16", "2026-12-15")  # 15 days of each month
 bihar = normals_for_window(normals, "Aurangabad", "Bihar", nov_dec)
 maha = normals_for_window(normals, "Aurangabad", "Maharashtra", nov_dec)
 assert bihar != maha
+assert normals_for_window(normals, "Aurangabad", "Gujarat", nov_dec) is None
 nov, dec = (normals[(normals.district == "Delhi") & (normals.month == m)].iloc[0] for m in (11, 12))
 t, r, h = normals_for_window(normals, "Delhi", "Delhi", nov_dec)
-assert abs(t - (nov.normal_temp_c + dec.normal_temp_c) / 2) < 1e-9
-assert abs(r - (nov.normal_rainfall_mm * 15 / 30 + dec.normal_rainfall_mm * 15 / 31)) < 1e-9
+assert abs(t - (nov.temp_c + dec.temp_c) / 2) < 1e-9
+assert abs(r - (nov.rain_mm_day + dec.rain_mm_day) * 15) < 1e-9
+assert len(normals) == 598 * 12 and normals[["district", "state"]].drop_duplicates().shape[0] == 598
 
 # 5. Growth stage from the crop calendar
 assert crop_stage("November", "March – April", 12) == "vegetative"

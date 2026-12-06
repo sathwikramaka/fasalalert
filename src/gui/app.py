@@ -3,8 +3,10 @@ import pandas as pd
 import sys
 import os
 
-# Add project root to path so internal imports work
-sys.path.append(os.path.abspath("."))
+# Run from the project root, wherever streamlit was started
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 
 from src.utils.weather_api import get_weather_batch
 from src.logic.spatial import (
@@ -27,18 +29,16 @@ st.title("🌾 FasalAlert — Crop Stress & Weather Advisory")
 # ---------------------------
 @st.cache_data
 def load_geo():
-    return load_districts("data/india_districts.geojson")
+    return load_districts()
 
 @st.cache_data
 def load_normals():
-    df = pd.read_csv("data/imd_district_normals.csv")
-    df.columns = df.columns.str.lower().str.strip()
-    return df
+    return pd.read_csv("data/normals_nasa_power.csv")
 
 gdf        = load_geo()
 normals_df = load_normals()
 thresholds = load_thresholds()
-states     = sorted(gdf["NAME_1"].unique())
+states     = sorted(gdf["state"].unique())
 
 # ---------------------------
 # SIDEBAR
@@ -48,13 +48,14 @@ st.sidebar.header("🔍 User Inputs")
 selected_state = st.sidebar.selectbox("Select State", states)
 
 districts_in_state = sorted(
-    gdf[gdf["NAME_1"] == selected_state]["NAME_2"].unique()
+    gdf[gdf["state"] == selected_state]["district"].unique()
 )
 
 selected_districts = st.sidebar.multiselect(
     "Select Districts (1–20)",
     districts_in_state,
-    default=districts_in_state[:3] if len(districts_in_state) >= 3 else districts_in_state
+    default=districts_in_state[:3],
+    max_selections=20,
 )
 
 crop = st.sidebar.selectbox(
@@ -91,8 +92,8 @@ if fetch:
 
     district_df = pd.DataFrame(district_coords)
 
-    # STEP 2 — FETCH LIVE WEATHER FROM API
-    with st.spinner("Fetching live weather data..."):
+    # STEP 2 — FETCH THE LAST 30 DAYS OF WEATHER
+    with st.spinner("Fetching the last 30 days of weather from NASA POWER..."):
         weather_df = get_weather_batch(district_df)
 
     if weather_df.empty:
@@ -104,14 +105,13 @@ if fetch:
     for _, row in weather_df.iterrows():
         district = row["district"]
 
-        # IMD normals for the same 30 days as the observed weather
+        # Normals for the same 30 days as the observed weather
         days    = pd.date_range(row["start"], row["end"])
         normals = normals_for_window(normals_df, district, selected_state, days)
-        if normals:
-            n_temp, n_rain, n_hum = normals
-        else:
-            # Fallback defaults if district not found in IMD normals
-            n_temp, n_rain, n_hum = 30.0, 50.0, 70.0
+        if normals is None:
+            st.warning(f"No climate normal for {district}; left out.")
+            continue
+        n_temp, n_rain, n_hum = normals
 
         # Compute anomalies (observed minus historical normal)
         anomalies = get_anomalies(
@@ -143,6 +143,8 @@ if fetch:
             "Advisory":      advisory
         })
 
+    if not results:
+        st.stop()
     results_df = pd.DataFrame(results)
 
     # ---------------------------
@@ -150,7 +152,7 @@ if fetch:
     # ---------------------------
     st.subheader("📊 Summary")
     st.caption(f"Weather for {weather_df['start'].iloc[0]:%d %b} to {weather_df['end'].iloc[0]:%d %b %Y} "
-               "(Open-Meteo daily values), compared with IMD normals for the same days.")
+               "(NASA POWER daily values), compared with the 2001–2025 normal for the same days.")
 
     avg_css       = round(results_df["CSS"].mean(), 2)
     hottest       = results_df.loc[results_df["Temp (°C)"].idxmax(),    "District"]

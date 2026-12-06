@@ -1,7 +1,7 @@
 """Build the dashboard data: fetch 30 days of weather for every district, score
 each crop at its current growth stage, and write docs/assets/data.js plus a CSV.
 
-    python scripts/build_dashboard.py     (about 3 minutes, most of it waiting on the weather API)
+    python scripts/build_dashboard.py     (about 4 minutes, most of it waiting on NASA POWER)
 """
 import json
 import os
@@ -9,39 +9,31 @@ import sys
 
 import geopandas as gpd
 import pandas as pd
+import shapely
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 
+from src.logic.spatial import BASE, load_districts, weather_points
 from src.logic.stress import load_thresholds, stress_components, calculate_css, classify_css
 from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, crop_stage
 from src.utils.weather_api import get_weather_batch
 
 OUT = "docs/assets"
 CROPS = ["wheat", "rice", "maize", "cotton", "soybean", "sugarcane"]
-# A 30-day mean this far from the normal means the normal does not fit the place: the
-# normals file shares one profile across most of a state, so hill districts get plains
-# values and the reverse (Uttarkashi -26 °C, Jammu +9 °C). Those districts are not scored.
-MAX_TEMP_GAP = 6
 
-gdf = gpd.read_file("data/india_districts.geojson").to_crs(4326)
+gdf = load_districts()
 gdf["id"] = range(len(gdf))
-normals = pd.read_csv("data/imd_district_normals.csv")
+normals = pd.read_csv("data/normals_nasa_power.csv")
 thresholds = load_thresholds()
-calendar = [v for v in json.load(open("data/crop_calendar.json", encoding="utf-8")).values() if isinstance(v, dict)]
+calendar = {(v["district"], v["state"]): v["crops"]
+            for v in json.load(open("data/crop_calendar.json", encoding="utf-8")).values() if isinstance(v, dict)}
 
-
-def crops_grown(district, state):
-    hits = [v for v in calendar if v["district"].lower() == district.lower()]
-    if len(hits) > 1:  # name shared by two states
-        hits = [v for v in hits if v["state"] == state]
-    return hits[0]["crops"] if hits else {}
-
-
-# 1. Weather at each district's centroid, the same point the Streamlit app uses
-pts = gdf.geometry.centroid
-places = pd.DataFrame({"id": gdf["id"], "district": gdf["NAME_2"], "state": gdf["NAME_1"], "lat": pts.y, "lon": pts.x})
+# 1. Weather at each district's weather point, the same point the Streamlit app uses
+pts = weather_points(gdf)
+places = pd.DataFrame({"id": gdf["id"], "district": gdf["district"], "state": gdf["state"],
+                       "gadm": gdf["NAME_2"], "held_by": gdf["held_by"], "lat": pts.y, "lon": pts.x})
 weather = get_weather_batch(places)
 start, end = weather["start"].iloc[0], weather["end"].iloc[0]
 days = pd.date_range(start, end)
@@ -55,9 +47,8 @@ for w in weather.itertuples():
         continue
     a = get_anomalies(w.temperature, w.rainfall, w.humidity, *n)
     deltas = (a["delta_temp"], a["delta_rain"], a["delta_humidity"])
-    fits = abs(a["delta_temp"]) <= MAX_TEMP_GAP
     scored = {}
-    for crop, season in crops_grown(w.district, w.state).items() if fits else ():
+    for crop, season in calendar.get((w.gadm, w.state), {}).items():
         stage = crop_stage(season["sowing"], season["harvest"], month)
         if crop not in thresholds or stage is None:
             continue
@@ -78,37 +69,53 @@ for w in weather.itertuples():
         "obs": [w.temperature, w.rainfall, w.humidity],
         "norm": [round(n[0], 1), round(n[1], 1), round(n[2], 1)],
         "crops": scored,
-        **({} if fits else {"fit": False}),
+        **({"held_by": w.held_by} if isinstance(w.held_by, str) else {}),
     })
 
-# 3. Light district outlines: simplify shared edges together so neighbours still meet
-geo = gdf[["id", "geometry"]].copy()
+
+# 3. Light outlines: simplify shared edges together so neighbours still meet
+def rounded(gs):  # GeoJSON with 3 decimals, about 100 m
+    def rnd(c):
+        return [round(c[0], 3), round(c[1], 3)] if isinstance(c[0], float) else [rnd(x) for x in c]
+    out = json.loads(gs.to_json(drop_id=True))
+    for f in out["features"]:
+        f["geometry"]["coordinates"] = rnd(f["geometry"]["coordinates"])
+    return out
+
+
+geo = gdf[["id", "state", "geometry"]].copy()
 try:
     geo["geometry"] = geo.geometry.simplify_coverage(0.01)
 except Exception as e:  # not a clean coverage: fall back to per-polygon simplify
     print("simplify_coverage failed, using simplify:", e)
     geo["geometry"] = geo.geometry.simplify(0.01, preserve_topology=True)
 assert not geo.geometry.is_empty.any(), "a district vanished when simplified"
-geojson = json.loads(geo.to_json(drop_id=True))
-for f in geojson["features"]:  # 3 decimals, about 100 m
-    def rnd(c):
-        return [round(c[0], 3), round(c[1], 3)] if isinstance(c[0], float) else [rnd(x) for x in c]
-    f["geometry"]["coordinates"] = rnd(f["geometry"]["coordinates"])
+states = geo.dissolve(by="state")
+# India's boundary: outer rings only, so gaps between GADM districts are not drawn as border;
+# parts under about 1 km² are slivers, not islands
+parts = [shapely.Polygon(p.exterior) for p in shapely.get_parts(states.geometry.union_all())]
+outline = gpd.GeoDataFrame(geometry=[shapely.union_all([p for p in parts if p.area > 1e-4]).boundary], crs=4326)
+labels = [{"name": s, "at": [round(p.y, 2), round(p.x, 2)]}
+          for s, p in zip(states.index, states.geometry.representative_point())]
+base = gpd.read_file(BASE)
 
 # 4. Write
 os.makedirs(OUT, exist_ok=True)
 data = {
     "start": start.isoformat(), "end": end.isoformat(), "month": month,
-    "crops": CROPS, "districts": districts,
+    "crops": CROPS, "districts": districts, "states": labels,
     "weights": {c: {s: v["weights"] for s, v in thresholds[c].items()} for c in CROPS},
 }
 with open(f"{OUT}/data.js", "w", encoding="utf-8") as f:
     f.write("window.FA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    f.write("window.FA_GEO = " + json.dumps(geojson, separators=(",", ":")) + ";\n")
-pd.DataFrame(rows).to_csv(f"{OUT}/fasalalert_snapshot.csv", index=False)
-
+    for name, gs in (("FA_GEO", geo[["id", "geometry"]]), ("FA_OUTLINE", outline), ("FA_BASE", base)):
+        f.write(f"window.{name} = " + json.dumps(rounded(gs), ensure_ascii=False, separators=(",", ":")) + ";\n")
 df = pd.DataFrame(rows)
+df.to_csv(f"{OUT}/fasalalert_snapshot.csv", index=False)
+
+gaps = pd.Series({d["name"]: d["obs"][0] - d["norm"][0] for d in districts})
 print(f"Weather {start} to {end}: {len(weather)} of {len(gdf)} districts, {len(df)} crop scores")
-print("Not scored, normal does not fit:", ", ".join(f"{d['name']} ({d['state']}, {d['obs'][0] - d['norm'][0]:+.1f} °C)" for d in districts if "fit" in d))
+print("Temperature against normal, °C:", gaps.describe().round(2).to_dict())
+print("Furthest from normal:", gaps.abs().sort_values().tail(8).round(1).to_dict())
 print(df.groupby(["crop", "category"]).size().unstack(fill_value=0))
 print(f"data.js {os.path.getsize(f'{OUT}/data.js') / 1e6:.1f} MB")

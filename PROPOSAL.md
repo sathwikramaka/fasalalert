@@ -1,3 +1,5 @@
+> *The original project proposal, kept as written. The project has since moved from OpenWeatherMap readings and IMD normals to NASA POWER daily weather and climatology; see the README.*
+
 # PROPOSAL.md
 
 **Members:** Swathi A Patil, K. Yaswanthi , Sathvik , Himanshu

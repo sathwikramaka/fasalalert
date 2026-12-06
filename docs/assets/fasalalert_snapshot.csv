@@ -1,607 +1,624 @@
 district,state,crop,stage,temp_c,normal_temp_c,rain_mm,normal_rain_mm,humidity_pct,normal_humidity_pct,css,category,advisory
-Adilabad,Telangana,cotton,harvest,22.41,23.7,1.8,34.9,57.8,67.5,7.6,High,HIGH drought stress (-33.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Adilabad,Telangana,sugarcane,harvest,22.41,23.7,1.8,34.9,57.8,67.5,6.46,High,HIGH drought stress (-33.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Anantapur,Andhra Pradesh,cotton,harvest,25.4,23.7,15.0,34.9,60.8,67.5,4.66,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Anantapur,Andhra Pradesh,sugarcane,harvest,25.4,23.7,15.0,34.9,60.8,67.5,3.97,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Chittoor,Andhra Pradesh,cotton,harvest,24.05,23.7,77.5,34.9,75.9,67.5,4.64,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Chittoor,Andhra Pradesh,sugarcane,harvest,24.05,23.7,77.5,34.9,75.9,67.5,3.91,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Cuddapah,Andhra Pradesh,cotton,harvest,26.9,23.7,32.9,34.9,64.7,67.5,0.83,Low,No stress. Conditions are normal.
-Cuddapah,Andhra Pradesh,sugarcane,harvest,26.9,23.7,32.9,34.9,64.7,67.5,0.77,Low,No stress. Conditions are normal.
-East Godavari,Andhra Pradesh,cotton,harvest,25.5,23.7,20.3,34.9,77.0,67.5,3.44,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-East Godavari,Andhra Pradesh,sugarcane,harvest,25.5,23.7,20.3,34.9,77.0,67.5,2.94,Low,No stress. Conditions are normal.
-Guntur,Andhra Pradesh,cotton,harvest,25.16,23.7,34.3,34.9,75.7,67.5,0.56,Low,No stress. Conditions are normal.
-Guntur,Andhra Pradesh,sugarcane,harvest,25.16,23.7,34.3,34.9,75.7,67.5,0.53,Low,No stress. Conditions are normal.
-Hyderabad,Telangana,cotton,harvest,24.66,23.7,7.4,34.9,54.5,67.5,6.68,High,HIGH drought stress (-27.5mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Hyderabad,Telangana,sugarcane,harvest,24.66,23.7,7.4,34.9,54.5,67.5,5.69,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Karimnagar,Telangana,cotton,harvest,24.37,23.7,2.7,34.9,58.9,67.5,7.23,High,HIGH drought stress (-32.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Karimnagar,Telangana,sugarcane,harvest,24.37,23.7,2.7,34.9,58.9,67.5,6.11,High,HIGH drought stress (-32.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Khammam,Telangana,cotton,harvest,24.78,23.7,10.9,34.9,72.3,67.5,5.08,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Khammam,Telangana,sugarcane,harvest,24.78,23.7,10.9,34.9,72.3,67.5,4.27,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Krishna,Andhra Pradesh,cotton,harvest,25.96,23.7,24.8,34.9,73.3,67.5,2.41,Low,No stress. Conditions are normal.
-Krishna,Andhra Pradesh,sugarcane,harvest,25.96,23.7,24.8,34.9,73.3,67.5,2.07,Low,No stress. Conditions are normal.
-Kurnool,Andhra Pradesh,cotton,harvest,25.64,23.7,12.3,34.9,57.6,67.5,5.49,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Kurnool,Andhra Pradesh,sugarcane,harvest,25.64,23.7,12.3,34.9,57.6,67.5,4.69,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Mahbubnagar,Telangana,cotton,harvest,24.48,23.7,6.9,34.9,58.7,67.5,6.41,High,HIGH drought stress (-28.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Mahbubnagar,Telangana,sugarcane,harvest,24.48,23.7,6.9,34.9,58.7,67.5,5.43,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Medak,Telangana,cotton,harvest,23.0,23.7,8.3,34.9,61.9,67.5,5.88,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Medak,Telangana,sugarcane,harvest,23.0,23.7,8.3,34.9,61.9,67.5,4.97,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Nalgonda,Telangana,cotton,harvest,25.41,23.7,13.9,34.9,61.8,67.5,4.79,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Nalgonda,Telangana,sugarcane,harvest,25.41,23.7,13.9,34.9,61.8,67.5,4.07,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Nellore,Andhra Pradesh,cotton,harvest,25.81,23.7,118.2,34.9,77.6,67.5,8.88,High,HIGH waterlogging risk (+83.3mm excess rainfall). Ensure drainage channels are clear.
-Nellore,Andhra Pradesh,sugarcane,harvest,25.81,23.7,118.2,34.9,77.6,67.5,7.48,High,HIGH waterlogging risk (+83.3mm excess rainfall). Ensure drainage channels are clear.
-Nizamabad,Telangana,cotton,harvest,23.3,23.7,3.8,34.9,57.7,67.5,7.11,High,HIGH drought stress (-31.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Nizamabad,Telangana,sugarcane,harvest,23.3,23.7,3.8,34.9,57.7,67.5,6.02,High,HIGH drought stress (-31.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Prakasam,Andhra Pradesh,cotton,harvest,25.59,23.7,66.7,34.9,70.2,67.5,3.4,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Prakasam,Andhra Pradesh,sugarcane,harvest,25.59,23.7,66.7,34.9,70.2,67.5,2.87,Low,No stress. Conditions are normal.
-Rangareddi,Telangana,cotton,harvest,23.22,23.7,4.9,34.9,59.3,67.5,6.76,High,HIGH drought stress (-30.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Rangareddi,Telangana,sugarcane,harvest,23.22,23.7,4.9,34.9,59.3,67.5,5.72,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Srikakulam,Andhra Pradesh,cotton,harvest,24.41,23.7,123.8,34.9,79.1,67.5,9.42,High,HIGH waterlogging risk (+88.9mm excess rainfall). Ensure drainage channels are clear.
-Srikakulam,Andhra Pradesh,sugarcane,harvest,24.41,23.7,123.8,34.9,79.1,67.5,7.91,High,HIGH waterlogging risk (+88.9mm excess rainfall). Ensure drainage channels are clear.
-Vishakhapatnam,Andhra Pradesh,cotton,harvest,22.96,23.7,48.4,34.9,79.8,67.5,1.95,Low,No stress. Conditions are normal.
-Vishakhapatnam,Andhra Pradesh,sugarcane,harvest,22.96,23.7,48.4,34.9,79.8,67.5,1.7,Low,No stress. Conditions are normal.
-Vizianagaram,Andhra Pradesh,cotton,harvest,24.33,23.7,90.6,34.9,76.6,67.5,5.99,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Vizianagaram,Andhra Pradesh,sugarcane,harvest,24.33,23.7,90.6,34.9,76.6,67.5,5.04,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Warangal,Telangana,cotton,harvest,23.81,23.7,4.5,34.9,66.7,67.5,6.17,High,HIGH drought stress (-30.4mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Warangal,Telangana,sugarcane,harvest,23.81,23.7,4.5,34.9,66.7,67.5,5.15,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-West Godavari,Andhra Pradesh,cotton,harvest,25.84,23.7,28.6,34.9,73.5,67.5,1.65,Low,No stress. Conditions are normal.
-West Godavari,Andhra Pradesh,sugarcane,harvest,25.84,23.7,28.6,34.9,73.5,67.5,1.43,Low,No stress. Conditions are normal.
-Araria,Bihar,wheat,vegetative,21.86,20.2,3.2,9.1,71.6,62.5,1.23,Low,No stress. Conditions are normal.
-Aurangabad,Bihar,wheat,vegetative,20.52,20.2,26.8,9.1,76.7,62.5,1.55,Low,No stress. Conditions are normal.
-Banka,Bihar,wheat,vegetative,21.7,20.2,23.2,9.1,71.7,62.5,1.33,Low,No stress. Conditions are normal.
-Begusarai,Bihar,wheat,vegetative,21.41,20.2,19.5,9.1,74.3,62.5,1.19,Low,No stress. Conditions are normal.
-Bhabua,Bihar,wheat,vegetative,20.71,20.2,12.9,9.1,70.9,62.5,0.6,Low,No stress. Conditions are normal.
-Bhagalpur,Bihar,wheat,vegetative,22.23,20.2,15.8,9.1,74.6,62.5,1.11,Low,No stress. Conditions are normal.
-Bhojpur,Bihar,wheat,vegetative,20.71,20.2,3.7,9.1,74.2,62.5,1.11,Low,No stress. Conditions are normal.
-Buxar,Bihar,wheat,vegetative,20.62,20.2,3.2,9.1,74.2,62.5,1.15,Low,No stress. Conditions are normal.
-Darbhanga,Bihar,wheat,vegetative,21.18,20.2,1.0,9.1,72.9,62.5,1.42,Low,No stress. Conditions are normal.
-Gaya,Bihar,wheat,vegetative,20.9,20.2,52.5,9.1,74.2,62.5,2.91,Low,No stress. Conditions are normal.
-Gopalganj,Bihar,wheat,vegetative,20.87,20.2,0.4,9.1,69.7,62.5,1.32,Low,No stress. Conditions are normal.
-Jamui,Bihar,wheat,vegetative,21.35,20.2,32.4,9.1,72.2,62.5,1.8,Low,No stress. Conditions are normal.
-Jehanabad,Bihar,wheat,vegetative,20.81,20.2,10.8,9.1,75.3,62.5,0.66,Low,No stress. Conditions are normal.
-Katihar,Bihar,wheat,vegetative,22.09,20.2,22.3,9.1,73.7,62.5,1.41,Low,No stress. Conditions are normal.
-Khagaria,Bihar,wheat,vegetative,22.02,20.2,14.7,9.1,71.9,62.5,0.92,Low,No stress. Conditions are normal.
-Kishanganj,Bihar,wheat,vegetative,22.09,20.2,4.1,9.1,70.6,62.5,1.13,Low,No stress. Conditions are normal.
-Lakhisarai,Bihar,wheat,vegetative,21.27,20.2,10.1,9.1,75.0,62.5,0.68,Low,No stress. Conditions are normal.
-Madhepura,Bihar,wheat,vegetative,21.63,20.2,5.9,9.1,73.7,62.5,0.98,Low,No stress. Conditions are normal.
-Madhubani,Bihar,wheat,vegetative,21.47,20.2,1.2,9.1,71.2,62.5,1.38,Low,No stress. Conditions are normal.
-Munger,Bihar,wheat,vegetative,20.03,20.2,16.6,9.1,72.0,62.5,0.8,Low,No stress. Conditions are normal.
-Muzaffarpur,Bihar,wheat,vegetative,21.06,20.2,1.4,9.1,71.7,62.5,1.32,Low,No stress. Conditions are normal.
-Nalanda,Bihar,wheat,vegetative,21.08,20.2,16.6,9.1,74.3,62.5,0.98,Low,No stress. Conditions are normal.
-Nawada,Bihar,wheat,vegetative,21.25,20.2,19.4,9.1,72.4,62.5,1.09,Low,No stress. Conditions are normal.
-Pashchim Champaran,Bihar,wheat,vegetative,20.37,20.2,0.7,9.1,73.4,62.5,1.36,Low,No stress. Conditions are normal.
-Patna,Bihar,wheat,vegetative,21.07,20.2,2.1,9.1,73.9,62.5,1.32,Low,No stress. Conditions are normal.
-Purba Champaran,Bihar,wheat,vegetative,20.75,20.2,1.1,9.1,71.7,62.5,1.31,Low,No stress. Conditions are normal.
-Purnia,Bihar,wheat,vegetative,22.07,20.2,17.4,9.1,72.2,62.5,1.09,Low,No stress. Conditions are normal.
-Rohtas,Bihar,wheat,vegetative,20.83,20.2,6.4,9.1,71.8,62.5,0.74,Low,No stress. Conditions are normal.
-Saharsa,Bihar,wheat,vegetative,21.77,20.2,5.0,9.1,72.4,62.5,1.05,Low,No stress. Conditions are normal.
-Samastipur,Bihar,wheat,vegetative,21.07,20.2,2.1,9.1,74.9,62.5,1.36,Low,No stress. Conditions are normal.
-Saran,Bihar,wheat,vegetative,21.01,20.2,0.4,9.1,72.6,62.5,1.45,Low,No stress. Conditions are normal.
-Sheikhpura,Bihar,wheat,vegetative,21.32,20.2,12.5,9.1,73.8,62.5,0.77,Low,No stress. Conditions are normal.
-Sheohar,Bihar,wheat,vegetative,21.1,20.2,0.5,9.1,70.1,62.5,1.36,Low,No stress. Conditions are normal.
-Sitamarhi,Bihar,wheat,vegetative,20.89,20.2,0.8,9.1,72.8,62.5,1.4,Low,No stress. Conditions are normal.
-Siwan,Bihar,wheat,vegetative,21.01,20.2,0.0,9.1,70.3,62.5,1.41,Low,No stress. Conditions are normal.
-Supaul,Bihar,wheat,vegetative,21.78,20.2,1.4,9.1,71.0,62.5,1.39,Low,No stress. Conditions are normal.
-Vaishali,Bihar,wheat,vegetative,21.27,20.2,0.6,9.1,73.2,62.5,1.49,Low,No stress. Conditions are normal.
-Chandigarh,Chandigarh,wheat,vegetative,18.51,16.2,3.5,11.6,67.0,65.8,1.26,Low,No stress. Conditions are normal.
-Bastar,Chhattisgarh,wheat,vegetative,21.52,20.3,7.5,13.3,65.2,58.3,1.06,Low,No stress. Conditions are normal.
-Bilaspur,Chhattisgarh,wheat,vegetative,20.83,20.3,19.9,13.3,68.0,58.3,0.79,Low,No stress. Conditions are normal.
-Dantewada,Chhattisgarh,wheat,vegetative,22.75,20.3,5.4,13.3,65.1,58.3,1.46,Low,No stress. Conditions are normal.
-Dhamtari,Chhattisgarh,wheat,vegetative,21.39,20.3,9.1,13.3,68.0,58.3,0.97,Low,No stress. Conditions are normal.
-Durg,Chhattisgarh,wheat,vegetative,22.12,20.3,5.1,13.3,69.9,58.3,1.58,Low,No stress. Conditions are normal.
-Janjgir-Champa,Chhattisgarh,wheat,vegetative,21.5,20.3,25.8,13.3,70.9,58.3,1.32,Low,No stress. Conditions are normal.
-Jashpur,Chhattisgarh,wheat,vegetative,19.01,20.3,51.3,13.3,72.1,58.3,2.97,Low,No stress. Conditions are normal.
-Kanker,Chhattisgarh,wheat,vegetative,22.15,20.3,2.9,13.3,62.1,58.3,1.54,Low,No stress. Conditions are normal.
-Kawardha,Chhattisgarh,wheat,vegetative,21.11,20.3,13.2,13.3,63.0,58.3,0.3,Low,No stress. Conditions are normal.
-Korba,Chhattisgarh,wheat,vegetative,20.74,20.3,43.4,13.3,75.8,58.3,2.35,Low,No stress. Conditions are normal.
-Koriya,Chhattisgarh,wheat,vegetative,17.65,20.3,14.1,13.3,67.2,58.3,1.14,Low,No stress. Conditions are normal.
-Mahasamund,Chhattisgarh,wheat,vegetative,21.81,20.3,14.3,13.3,69.5,58.3,0.68,Low,No stress. Conditions are normal.
-Raigarh,Chhattisgarh,wheat,vegetative,21.43,20.3,54.2,13.3,68.4,58.3,2.76,Low,No stress. Conditions are normal.
-Raipur,Chhattisgarh,wheat,vegetative,21.85,20.3,10.3,13.3,68.4,58.3,0.92,Low,No stress. Conditions are normal.
-Raj Nandgaon,Chhattisgarh,wheat,vegetative,21.79,20.3,2.8,13.3,65.3,58.3,1.62,Low,No stress. Conditions are normal.
-Surguja,Chhattisgarh,wheat,vegetative,18.8,20.3,32.7,13.3,72.3,58.3,2.02,Low,No stress. Conditions are normal.
-Junagadh,Daman and Diu,wheat,vegetative,26.44,23.3,0.0,4.5,46.8,52.7,1.37,Low,No stress. Conditions are normal.
-Delhi,Delhi,wheat,vegetative,20.37,17.2,0.3,6.6,66.5,57.2,1.49,Low,No stress. Conditions are normal.
-Ahmadabad,Gujarat,wheat,vegetative,25.65,23.3,0.0,4.5,41.5,52.7,1.66,Low,No stress. Conditions are normal.
-Amreli,Gujarat,wheat,vegetative,25.15,23.3,0.0,4.5,47.4,52.7,1.14,Low,No stress. Conditions are normal.
-Anand,Gujarat,wheat,vegetative,26.51,23.3,0.0,4.5,38.3,52.7,2.02,Low,No stress. Conditions are normal.
-Banas Kantha,Gujarat,wheat,vegetative,24.87,23.3,0.0,4.5,36.8,52.7,1.9,Low,No stress. Conditions are normal.
-Bharuch,Gujarat,wheat,vegetative,25.74,23.3,0.0,4.5,47.6,52.7,1.21,Low,No stress. Conditions are normal.
-Bhavnagar,Gujarat,wheat,vegetative,24.92,23.3,0.0,4.5,48.6,52.7,1.02,Low,No stress. Conditions are normal.
-Dahod,Gujarat,wheat,vegetative,24.88,23.3,0.0,4.5,40.6,52.7,1.62,Low,No stress. Conditions are normal.
-Gandhinagar,Gujarat,wheat,vegetative,24.78,23.3,0.0,4.5,42.2,52.7,1.48,Low,No stress. Conditions are normal.
-Jamnagar,Gujarat,wheat,vegetative,26.25,23.3,0.0,4.5,44.8,52.7,1.5,Low,No stress. Conditions are normal.
-Junagadh,Gujarat,wheat,vegetative,25.74,23.3,0.0,4.5,43.7,52.7,1.51,Low,No stress. Conditions are normal.
-Kachchh,Gujarat,wheat,vegetative,23.9,23.3,0.0,4.5,52.0,52.7,0.62,Low,No stress. Conditions are normal.
-Kheda,Gujarat,wheat,vegetative,25.27,23.3,0.0,4.5,42.3,52.7,1.54,Low,No stress. Conditions are normal.
-Mahesana,Gujarat,wheat,vegetative,25.23,23.3,0.0,4.5,38.2,52.7,1.85,Low,No stress. Conditions are normal.
-Narmada,Gujarat,wheat,vegetative,23.97,23.3,0.0,4.5,47.4,52.7,0.98,Low,No stress. Conditions are normal.
-Navsari,Gujarat,wheat,vegetative,25.59,23.3,0.0,4.5,51.8,52.7,0.88,Low,No stress. Conditions are normal.
-Panch Mahals,Gujarat,wheat,vegetative,25.1,23.3,0.0,4.5,43.0,52.7,1.47,Low,No stress. Conditions are normal.
-Patan,Gujarat,wheat,vegetative,24.54,23.3,0.0,4.5,41.9,52.7,1.47,Low,No stress. Conditions are normal.
-Porbandar,Gujarat,wheat,vegetative,26.96,23.3,0.0,4.5,43.0,52.7,1.73,Low,No stress. Conditions are normal.
-Rajkot,Gujarat,wheat,vegetative,26.25,23.3,0.0,4.5,39.9,52.7,1.86,Low,No stress. Conditions are normal.
-Sabar Kantha,Gujarat,wheat,vegetative,23.54,23.3,0.0,4.5,45.8,52.7,1.03,Low,No stress. Conditions are normal.
-Surat,Gujarat,wheat,vegetative,25.4,23.3,0.0,4.5,53.0,52.7,0.8,Low,No stress. Conditions are normal.
-Surendranagar,Gujarat,wheat,vegetative,24.66,23.3,0.0,4.5,45.0,52.7,1.25,Low,No stress. Conditions are normal.
-The Dangs,Gujarat,wheat,vegetative,24.35,23.3,0.0,4.5,45.7,52.7,1.16,Low,No stress. Conditions are normal.
-Vadodara,Gujarat,wheat,vegetative,25.11,23.3,0.0,4.5,46.2,52.7,1.23,Low,No stress. Conditions are normal.
-Valsad,Gujarat,wheat,vegetative,26.37,23.3,0.0,4.5,46.0,52.7,1.42,Low,No stress. Conditions are normal.
-Ambala,Haryana,wheat,vegetative,18.63,16.2,0.4,7.1,68.7,61.3,1.36,Low,No stress. Conditions are normal.
-Bhiwani,Haryana,wheat,vegetative,20.24,16.2,1.9,7.1,59.4,61.3,1.29,Low,No stress. Conditions are normal.
-Faridabad,Haryana,wheat,vegetative,20.21,16.2,0.0,7.1,64.3,61.3,1.46,Low,No stress. Conditions are normal.
-Fatehabad,Haryana,wheat,vegetative,20.22,16.2,0.7,7.1,62.9,61.3,1.33,Low,No stress. Conditions are normal.
-Gurgaon,Haryana,wheat,vegetative,20.49,16.2,0.0,7.1,58.9,61.3,1.57,Low,No stress. Conditions are normal.
-Hisar,Haryana,wheat,vegetative,20.16,16.2,0.4,7.1,62.9,61.3,1.36,Low,No stress. Conditions are normal.
-Jhajjar,Haryana,wheat,vegetative,20.01,16.2,0.0,7.1,62.9,61.3,1.38,Low,No stress. Conditions are normal.
-Jind,Haryana,wheat,vegetative,19.44,16.2,0.0,7.1,66.8,61.3,1.44,Low,No stress. Conditions are normal.
-Kaithal,Haryana,wheat,vegetative,19.42,16.2,1.4,7.1,67.4,61.3,1.31,Low,No stress. Conditions are normal.
-Karnal,Haryana,wheat,vegetative,19.29,16.2,0.4,7.1,67.1,61.3,1.39,Low,No stress. Conditions are normal.
-Kurukshetra,Haryana,wheat,vegetative,18.95,16.2,1.7,7.1,68.2,61.3,1.24,Low,No stress. Conditions are normal.
-Mahendragarh,Haryana,wheat,vegetative,20.32,16.2,0.0,7.1,58.8,61.3,1.55,Low,No stress. Conditions are normal.
-Panchkula,Haryana,wheat,vegetative,16.43,16.2,2.4,7.1,65.4,61.3,0.7,Low,No stress. Conditions are normal.
-Panipat,Haryana,wheat,vegetative,19.36,16.2,0.7,7.1,67.8,61.3,1.39,Low,No stress. Conditions are normal.
-Rewari,Haryana,wheat,vegetative,20.05,16.2,0.1,7.1,61.5,61.3,1.32,Low,No stress. Conditions are normal.
-Rohtak,Haryana,wheat,vegetative,20.02,16.2,0.3,7.1,64.0,61.3,1.39,Low,No stress. Conditions are normal.
-Sirsa,Haryana,wheat,vegetative,20.59,16.2,0.1,7.1,60.4,61.3,1.46,Low,No stress. Conditions are normal.
-Sonepat,Haryana,wheat,vegetative,19.58,16.2,0.6,7.1,66.2,61.3,1.38,Low,No stress. Conditions are normal.
-Yamuna Nagar,Haryana,wheat,vegetative,17.61,16.2,0.6,7.1,74.7,61.3,1.41,Low,No stress. Conditions are normal.
-Bilaspur,Himachal Pradesh,wheat,vegetative,15.66,10.3,4.2,23.1,70.5,69.0,2.88,Low,No stress. Conditions are normal.
-Kangra,Himachal Pradesh,wheat,vegetative,16.03,10.3,12.5,23.1,62.0,69.0,2.5,Low,No stress. Conditions are normal.
-Mandi,Himachal Pradesh,wheat,vegetative,12.57,10.3,11.9,23.1,66.0,69.0,1.77,Low,No stress. Conditions are normal.
-Shimla,Himachal Pradesh,wheat,vegetative,8.49,10.3,6.9,23.1,59.3,69.0,3.02,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Sirmaur,Himachal Pradesh,wheat,vegetative,15.23,10.3,1.9,23.1,64.7,69.0,3.34,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation.
-Solan,Himachal Pradesh,wheat,vegetative,12.38,10.3,4.0,23.1,69.5,69.0,2.4,Low,No stress. Conditions are normal.
-Anantnag (Kashmir South),Jammu and Kashmir,wheat,vegetative,4.91,7.3,14.3,28.1,45.5,63.3,3.53,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Bagdam,Jammu and Kashmir,wheat,vegetative,7.74,7.3,35.8,28.1,58.1,63.3,0.87,Low,No stress. Conditions are normal.
-Baramula (Kashmir North),Jammu and Kashmir,wheat,vegetative,7.61,7.3,130.1,28.1,49.4,63.3,6.65,High,HIGH waterlogging risk (+102.0mm excess rainfall). Ensure drainage channels are clear.
-Kupwara (Muzaffarabad),Jammu and Kashmir,wheat,vegetative,7.11,7.3,100.0,28.1,51.0,63.3,4.91,Moderate,Moderate stress. Excess rainfall — check field drainage; low humidity — increase irrigation frequency.
-Pulwama,Jammu and Kashmir,wheat,vegetative,7.18,7.3,34.2,28.1,61.8,63.3,0.49,Low,No stress. Conditions are normal.
-Srinagar,Jammu and Kashmir,wheat,vegetative,2.56,7.3,57.1,28.1,53.6,63.3,3.68,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; excess rainfall — check field drainage.
-Udhampur,Jammu and Kashmir,wheat,vegetative,5.03,7.3,36.6,28.1,62.1,63.3,1.21,Low,No stress. Conditions are normal.
-Bokaro,Jharkhand,wheat,vegetative,21.21,19.3,13.7,13.3,73.8,62.3,0.72,Low,No stress. Conditions are normal.
-Chatra,Jharkhand,wheat,vegetative,19.58,19.3,16.2,13.3,73.7,62.3,0.62,Low,No stress. Conditions are normal.
-Deoghar,Jharkhand,wheat,vegetative,21.31,19.3,18.0,13.3,71.1,62.3,0.87,Low,No stress. Conditions are normal.
-Dhanbad,Jharkhand,wheat,vegetative,21.75,19.3,16.2,13.3,70.8,62.3,0.82,Low,No stress. Conditions are normal.
-Dumka,Jharkhand,wheat,vegetative,21.74,19.3,14.9,13.3,72.3,62.3,0.8,Low,No stress. Conditions are normal.
-Garhwa,Jharkhand,wheat,vegetative,20.15,19.3,22.2,13.3,71.6,62.3,0.95,Low,No stress. Conditions are normal.
-Giridih,Jharkhand,wheat,vegetative,20.58,19.3,21.4,13.3,71.9,62.3,0.98,Low,No stress. Conditions are normal.
-Godda,Jharkhand,wheat,vegetative,22.03,19.3,22.5,13.3,70.7,62.3,1.2,Low,No stress. Conditions are normal.
-Gumla,Jharkhand,wheat,vegetative,18.88,19.3,35.9,13.3,71.3,62.3,1.7,Low,No stress. Conditions are normal.
-Hazaribag,Jharkhand,wheat,vegetative,18.85,19.3,13.7,13.3,73.6,62.3,0.58,Low,No stress. Conditions are normal.
-Jamtara,Jharkhand,wheat,vegetative,22.01,19.3,14.5,13.3,69.6,62.3,0.72,Low,No stress. Conditions are normal.
-Koderma,Jharkhand,wheat,vegetative,19.97,19.3,24.6,13.3,72.7,62.3,1.1,Low,No stress. Conditions are normal.
-Latehar,Jharkhand,wheat,vegetative,19.35,19.3,20.1,13.3,74.4,62.3,0.83,Low,No stress. Conditions are normal.
-Lohardaga,Jharkhand,wheat,vegetative,18.53,19.3,42.6,13.3,70.9,62.3,2.15,Low,No stress. Conditions are normal.
-Pakur,Jharkhand,wheat,vegetative,22.68,19.3,16.2,13.3,69.6,62.3,0.91,Low,No stress. Conditions are normal.
-Palamu,Jharkhand,wheat,vegetative,20.2,19.3,9.6,13.3,74.3,62.3,0.98,Low,No stress. Conditions are normal.
-Pashchim Singhbhum,Jharkhand,wheat,vegetative,20.79,19.3,46.6,13.3,75.3,62.3,2.51,Low,No stress. Conditions are normal.
-Purba Singhbhum,Jharkhand,wheat,vegetative,22.36,19.3,84.9,13.3,74.6,62.3,4.8,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage; high humidity — watch for fungal disease.
-Ranchi,Jharkhand,wheat,vegetative,19.32,19.3,49.6,13.3,73.2,62.3,2.39,Low,No stress. Conditions are normal.
-Sahibganj,Jharkhand,wheat,vegetative,21.79,19.3,28.2,13.3,73.9,62.3,1.6,Low,No stress. Conditions are normal.
-Saraikela Kharsawan,Jharkhand,wheat,vegetative,21.04,19.3,60.7,13.3,71.4,62.3,3.17,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Simdega,Jharkhand,wheat,vegetative,20.85,19.3,31.2,13.3,67.6,62.3,1.39,Low,No stress. Conditions are normal.
-Bagalkot,Karnataka,sugarcane,grain_filling,25.45,22.7,3.8,44.1,50.4,64.2,3.29,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Bangalore Rural,Karnataka,sugarcane,grain_filling,23.21,22.7,29.8,44.1,66.8,64.2,0.87,Low,No stress. Conditions are normal.
-Bangalore Urban,Karnataka,sugarcane,grain_filling,22.98,22.7,29.3,44.1,65.0,64.2,0.8,Low,No stress. Conditions are normal.
-Belgaum,Karnataka,sugarcane,grain_filling,24.05,22.7,4.1,44.1,50.4,64.2,3.12,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Bellary,Karnataka,sugarcane,grain_filling,24.5,22.7,9.8,44.1,58.0,64.2,2.35,Low,No stress. Conditions are normal.
-Bidar,Karnataka,sugarcane,grain_filling,24.01,22.7,10.2,44.1,53.2,64.2,2.61,Low,No stress. Conditions are normal.
-Bijapur,Karnataka,sugarcane,grain_filling,24.8,22.7,3.3,44.1,50.3,64.2,3.25,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Chamrajnagar,Karnataka,sugarcane,grain_filling,23.67,22.7,27.5,44.1,70.1,64.2,1.15,Low,No stress. Conditions are normal.
-Chikmagalur,Karnataka,sugarcane,grain_filling,21.59,22.7,11.5,44.1,71.5,64.2,2.12,Low,No stress. Conditions are normal.
-Chitradurga,Karnataka,sugarcane,grain_filling,24.08,22.7,13.5,44.1,59.6,64.2,2.0,Low,No stress. Conditions are normal.
-Dakshin Kannad,Karnataka,sugarcane,grain_filling,27.25,22.7,28.2,44.1,68.1,64.2,1.43,Low,No stress. Conditions are normal.
-Davanagere,Karnataka,sugarcane,grain_filling,25.18,22.7,5.4,44.1,54.4,64.2,2.9,Low,No stress. Conditions are normal.
-Dharwad,Karnataka,sugarcane,grain_filling,25.35,22.7,3.6,44.1,49.6,64.2,3.34,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Gadag,Karnataka,sugarcane,grain_filling,24.69,22.7,4.3,44.1,51.4,64.2,3.11,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Gulbarga,Karnataka,sugarcane,grain_filling,26.12,22.7,3.1,44.1,48.1,64.2,3.56,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Hassan,Karnataka,sugarcane,grain_filling,21.87,22.7,22.2,44.1,69.3,64.2,1.45,Low,No stress. Conditions are normal.
-Haveri,Karnataka,sugarcane,grain_filling,24.82,22.7,6.4,44.1,54.8,64.2,2.78,Low,No stress. Conditions are normal.
-Kodagu,Karnataka,sugarcane,grain_filling,21.52,22.7,19.9,44.1,74.1,64.2,1.81,Low,No stress. Conditions are normal.
-Kolar,Karnataka,sugarcane,grain_filling,20.81,22.7,52.0,44.1,72.4,64.2,0.89,Low,No stress. Conditions are normal.
-Koppal,Karnataka,sugarcane,grain_filling,24.44,22.7,2.9,44.1,54.0,64.2,2.97,Low,No stress. Conditions are normal.
-Mandya,Karnataka,sugarcane,grain_filling,23.12,22.7,22.7,44.1,68.6,64.2,1.27,Low,No stress. Conditions are normal.
-Mysore,Karnataka,sugarcane,grain_filling,24.13,22.7,12.7,44.1,65.9,64.2,1.79,Low,No stress. Conditions are normal.
-Raichur,Karnataka,sugarcane,grain_filling,26.01,22.7,5.0,44.1,50.5,64.2,3.28,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Shimoga,Karnataka,sugarcane,grain_filling,24.16,22.7,4.8,44.1,61.3,64.2,2.33,Low,No stress. Conditions are normal.
-Tumkur,Karnataka,sugarcane,grain_filling,23.12,22.7,23.8,44.1,63.6,64.2,1.1,Low,No stress. Conditions are normal.
-Udupi,Karnataka,sugarcane,grain_filling,27.22,22.7,27.4,44.1,69.9,64.2,1.53,Low,No stress. Conditions are normal.
-Uttar Kannand,Karnataka,sugarcane,grain_filling,26.34,22.7,9.3,44.1,63.6,64.2,2.18,Low,No stress. Conditions are normal.
-Anuppur,Madhya Pradesh,wheat,vegetative,19.48,19.3,31.3,9.1,67.6,53.0,1.78,Low,No stress. Conditions are normal.
-Ashoknagar,Madhya Pradesh,wheat,vegetative,20.95,19.3,0.0,9.1,56.4,53.0,1.36,Low,No stress. Conditions are normal.
-Balaghat,Madhya Pradesh,wheat,vegetative,20.33,19.3,12.5,9.1,63.1,53.0,0.7,Low,No stress. Conditions are normal.
-Barwani,Madhya Pradesh,wheat,vegetative,24.47,19.3,0.0,9.1,44.5,53.0,2.37,Low,No stress. Conditions are normal.
-Betul,Madhya Pradesh,wheat,vegetative,20.72,19.3,0.0,9.1,58.0,53.0,1.38,Low,No stress. Conditions are normal.
-Bhind,Madhya Pradesh,wheat,vegetative,20.55,19.3,0.0,9.1,65.6,53.0,1.64,Low,No stress. Conditions are normal.
-Bhopal,Madhya Pradesh,wheat,vegetative,20.98,19.3,0.0,9.1,58.2,53.0,1.43,Low,No stress. Conditions are normal.
-Burhanpur,Madhya Pradesh,wheat,vegetative,23.58,19.3,0.0,9.1,51.7,53.0,1.7,Low,No stress. Conditions are normal.
-Chhatarpur,Madhya Pradesh,wheat,vegetative,21.33,19.3,0.3,9.1,59.7,53.0,1.5,Low,No stress. Conditions are normal.
-Chhindwara,Madhya Pradesh,wheat,vegetative,20.32,19.3,0.6,9.1,58.4,53.0,1.28,Low,No stress. Conditions are normal.
-Damoh,Madhya Pradesh,wheat,vegetative,21.09,19.3,0.0,9.1,60.8,53.0,1.54,Low,No stress. Conditions are normal.
-Datia,Madhya Pradesh,wheat,vegetative,20.79,19.3,0.0,9.1,63.4,53.0,1.6,Low,No stress. Conditions are normal.
-Dewas,Madhya Pradesh,wheat,vegetative,21.86,19.3,0.0,9.1,50.3,53.0,1.56,Low,No stress. Conditions are normal.
-Dhar,Madhya Pradesh,wheat,vegetative,22.52,19.3,0.0,9.1,52.0,53.0,1.53,Low,No stress. Conditions are normal.
-Dindori,Madhya Pradesh,wheat,vegetative,18.62,19.3,8.5,9.1,64.9,53.0,0.72,Low,No stress. Conditions are normal.
-East Nimar,Madhya Pradesh,wheat,vegetative,23.41,19.3,0.0,9.1,53.7,53.0,1.61,Low,No stress. Conditions are normal.
-Guna,Madhya Pradesh,wheat,vegetative,21.05,19.3,0.0,9.1,54.4,53.0,1.29,Low,No stress. Conditions are normal.
-Gwalior,Madhya Pradesh,wheat,vegetative,21.13,19.3,0.0,9.1,59.3,53.0,1.49,Low,No stress. Conditions are normal.
-Harda,Madhya Pradesh,wheat,vegetative,22.39,19.3,0.0,9.1,57.1,53.0,1.59,Low,No stress. Conditions are normal.
-Hoshangabad,Madhya Pradesh,wheat,vegetative,21.83,19.3,0.0,9.1,61.5,53.0,1.67,Low,No stress. Conditions are normal.
-Indore,Madhya Pradesh,wheat,vegetative,22.28,19.3,0.0,9.1,48.5,53.0,1.76,Low,No stress. Conditions are normal.
-Jabalpur,Madhya Pradesh,wheat,vegetative,21.59,19.3,1.2,9.1,60.0,53.0,1.45,Low,No stress. Conditions are normal.
-Jhabua,Madhya Pradesh,wheat,vegetative,23.39,19.3,0.0,9.1,46.6,53.0,2.06,Low,No stress. Conditions are normal.
-Katni,Madhya Pradesh,wheat,vegetative,20.66,19.3,1.0,9.1,63.1,53.0,1.46,Low,No stress. Conditions are normal.
-Mandla,Madhya Pradesh,wheat,vegetative,19.9,19.3,5.6,9.1,68.2,53.0,1.04,Low,No stress. Conditions are normal.
-Mandsaur,Madhya Pradesh,wheat,vegetative,20.81,19.3,0.0,9.1,58.0,53.0,1.4,Low,No stress. Conditions are normal.
-Morena,Madhya Pradesh,wheat,vegetative,20.43,19.3,0.1,9.1,65.9,53.0,1.63,Low,No stress. Conditions are normal.
-Narsinghpur,Madhya Pradesh,wheat,vegetative,20.9,19.3,0.1,9.1,66.0,53.0,1.7,Low,No stress. Conditions are normal.
-Neemuch,Madhya Pradesh,wheat,vegetative,20.99,19.3,0.2,9.1,53.7,53.0,1.24,Low,No stress. Conditions are normal.
-Panna,Madhya Pradesh,wheat,vegetative,20.64,19.3,0.0,9.1,64.1,53.0,1.6,Low,No stress. Conditions are normal.
-Raisen,Madhya Pradesh,wheat,vegetative,21.24,19.3,0.0,9.1,57.2,53.0,1.43,Low,No stress. Conditions are normal.
-Rajgarh,Madhya Pradesh,wheat,vegetative,21.01,19.3,0.0,9.1,57.2,53.0,1.39,Low,No stress. Conditions are normal.
-Ratlam,Madhya Pradesh,wheat,vegetative,20.96,19.3,0.0,9.1,55.3,53.0,1.32,Low,No stress. Conditions are normal.
-Rewa,Madhya Pradesh,wheat,vegetative,20.53,19.3,1.2,9.1,65.0,53.0,1.49,Low,No stress. Conditions are normal.
-Sagar,Madhya Pradesh,wheat,vegetative,21.39,19.3,0.3,9.1,52.7,53.0,1.28,Low,No stress. Conditions are normal.
-Satna,Madhya Pradesh,wheat,vegetative,20.53,19.3,0.1,9.1,67.4,53.0,1.7,Low,No stress. Conditions are normal.
-Sehore,Madhya Pradesh,wheat,vegetative,21.16,19.3,0.0,9.1,56.0,53.0,1.37,Low,No stress. Conditions are normal.
-Seoni,Madhya Pradesh,wheat,vegetative,20.99,19.3,2.6,9.1,62.9,53.0,1.32,Low,No stress. Conditions are normal.
-Shahdol,Madhya Pradesh,wheat,vegetative,19.94,19.3,13.1,9.1,67.9,53.0,0.86,Low,No stress. Conditions are normal.
-Shajapur,Madhya Pradesh,wheat,vegetative,20.59,19.3,0.0,9.1,60.4,53.0,1.45,Low,No stress. Conditions are normal.
-Sheopur,Madhya Pradesh,wheat,vegetative,21.79,19.3,0.0,9.1,49.9,53.0,1.58,Low,No stress. Conditions are normal.
-Shivpuri,Madhya Pradesh,wheat,vegetative,20.79,19.3,0.0,9.1,57.0,53.0,1.36,Low,No stress. Conditions are normal.
-Sidhi,Madhya Pradesh,wheat,vegetative,19.8,19.3,11.4,9.1,69.0,53.0,0.79,Low,No stress. Conditions are normal.
-Tikamgarh,Madhya Pradesh,wheat,vegetative,21.05,19.3,0.0,9.1,60.2,53.0,1.51,Low,No stress. Conditions are normal.
-Ujjain,Madhya Pradesh,wheat,vegetative,20.79,19.3,0.0,9.1,57.2,53.0,1.36,Low,No stress. Conditions are normal.
-Umaria,Madhya Pradesh,wheat,vegetative,20.3,19.3,8.4,9.1,65.2,53.0,0.68,Low,No stress. Conditions are normal.
-Vidisha,Madhya Pradesh,wheat,vegetative,20.62,19.3,0.0,9.1,60.4,53.0,1.46,Low,No stress. Conditions are normal.
-West Nimar,Madhya Pradesh,wheat,vegetative,23.77,19.3,0.0,9.1,51.5,53.0,1.74,Low,No stress. Conditions are normal.
-Ahmednagar,Maharashtra,wheat,vegetative,23.81,23.7,1.0,17.5,47.9,62.0,2.88,Low,No stress. Conditions are normal.
-Ahmednagar,Maharashtra,sugarcane,grain_filling,23.81,23.7,1.0,17.5,47.9,62.0,1.83,Low,No stress. Conditions are normal.
-Akola,Maharashtra,wheat,vegetative,24.97,23.7,0.0,17.5,48.7,62.0,3.09,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Akola,Maharashtra,sugarcane,grain_filling,24.97,23.7,0.0,17.5,48.7,62.0,1.95,Low,No stress. Conditions are normal.
-Amravati,Maharashtra,wheat,vegetative,22.51,23.7,0.2,17.5,59.6,62.0,2.39,Low,No stress. Conditions are normal.
-Amravati,Maharashtra,sugarcane,grain_filling,22.51,23.7,0.2,17.5,59.6,62.0,1.28,Low,No stress. Conditions are normal.
-Aurangabad,Maharashtra,wheat,vegetative,23.04,23.7,0.0,17.5,49.2,62.0,3.05,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Aurangabad,Maharashtra,sugarcane,grain_filling,23.04,23.7,0.0,17.5,49.2,62.0,1.91,Low,No stress. Conditions are normal.
-Bhandara,Maharashtra,wheat,vegetative,21.98,23.7,3.8,17.5,65.7,62.0,2.11,Low,No stress. Conditions are normal.
-Bhandara,Maharashtra,sugarcane,grain_filling,21.98,23.7,3.8,17.5,65.7,62.0,1.18,Low,No stress. Conditions are normal.
-Bid,Maharashtra,wheat,vegetative,24.3,23.7,0.9,17.5,49.0,62.0,2.87,Low,No stress. Conditions are normal.
-Bid,Maharashtra,sugarcane,grain_filling,24.3,23.7,0.9,17.5,49.0,62.0,1.81,Low,No stress. Conditions are normal.
-Buldana,Maharashtra,wheat,vegetative,23.88,23.7,0.5,17.5,47.4,62.0,2.98,Low,No stress. Conditions are normal.
-Buldana,Maharashtra,sugarcane,grain_filling,23.88,23.7,0.5,17.5,47.4,62.0,1.9,Low,No stress. Conditions are normal.
-Chandrapur,Maharashtra,wheat,vegetative,22.97,23.7,10.2,17.5,62.8,62.0,1.02,Low,No stress. Conditions are normal.
-Chandrapur,Maharashtra,sugarcane,grain_filling,22.97,23.7,10.2,17.5,62.8,62.0,0.54,Low,No stress. Conditions are normal.
-Dhule,Maharashtra,wheat,vegetative,25.13,23.7,0.0,17.5,44.6,62.0,3.42,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Dhule,Maharashtra,sugarcane,grain_filling,25.13,23.7,0.0,17.5,44.6,62.0,2.26,Low,No stress. Conditions are normal.
-Garhchiroli,Maharashtra,wheat,vegetative,22.77,23.7,0.8,17.5,65.3,62.0,2.2,Low,No stress. Conditions are normal.
-Garhchiroli,Maharashtra,sugarcane,grain_filling,22.77,23.7,0.8,17.5,65.3,62.0,1.14,Low,No stress. Conditions are normal.
-Gondiya,Maharashtra,wheat,vegetative,22.0,23.7,3.1,17.5,66.3,62.0,2.21,Low,No stress. Conditions are normal.
-Gondiya,Maharashtra,sugarcane,grain_filling,22.0,23.7,3.1,17.5,66.3,62.0,1.23,Low,No stress. Conditions are normal.
-Greater Bombay,Maharashtra,wheat,vegetative,27.6,23.7,0.1,17.5,52.7,62.0,3.15,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation.
-Greater Bombay,Maharashtra,sugarcane,grain_filling,27.6,23.7,0.1,17.5,52.7,62.0,1.95,Low,No stress. Conditions are normal.
-Hingoli,Maharashtra,wheat,vegetative,24.36,23.7,0.8,17.5,51.0,62.0,2.74,Low,No stress. Conditions are normal.
-Hingoli,Maharashtra,sugarcane,grain_filling,24.36,23.7,0.8,17.5,51.0,62.0,1.69,Low,No stress. Conditions are normal.
-Jalgaon,Maharashtra,wheat,vegetative,24.76,23.7,0.0,17.5,49.3,62.0,3.01,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Jalgaon,Maharashtra,sugarcane,grain_filling,24.76,23.7,0.0,17.5,49.3,62.0,1.89,Low,No stress. Conditions are normal.
-Jalna,Maharashtra,wheat,vegetative,25.02,23.7,0.6,17.5,46.0,62.0,3.23,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Jalna,Maharashtra,sugarcane,grain_filling,25.02,23.7,0.6,17.5,46.0,62.0,2.12,Low,No stress. Conditions are normal.
-Kolhapur,Maharashtra,wheat,vegetative,24.07,23.7,2.1,17.5,56.2,62.0,2.17,Low,No stress. Conditions are normal.
-Kolhapur,Maharashtra,sugarcane,grain_filling,24.07,23.7,2.1,17.5,56.2,62.0,1.22,Low,No stress. Conditions are normal.
-Latur,Maharashtra,wheat,vegetative,24.07,23.7,4.0,17.5,52.1,62.0,2.27,Low,No stress. Conditions are normal.
-Latur,Maharashtra,sugarcane,grain_filling,24.07,23.7,4.0,17.5,52.1,62.0,1.42,Low,No stress. Conditions are normal.
-Nagpur,Maharashtra,wheat,vegetative,24.19,23.7,0.3,17.5,51.2,62.0,2.76,Low,No stress. Conditions are normal.
-Nagpur,Maharashtra,sugarcane,grain_filling,24.19,23.7,0.3,17.5,51.2,62.0,1.68,Low,No stress. Conditions are normal.
-Nanded,Maharashtra,wheat,vegetative,24.34,23.7,3.5,17.5,53.6,62.0,2.25,Low,No stress. Conditions are normal.
-Nanded,Maharashtra,sugarcane,grain_filling,24.34,23.7,3.5,17.5,53.6,62.0,1.36,Low,No stress. Conditions are normal.
-Nandurbar,Maharashtra,wheat,vegetative,24.83,23.7,0.0,17.5,49.3,62.0,3.02,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Nandurbar,Maharashtra,sugarcane,grain_filling,24.83,23.7,0.0,17.5,49.3,62.0,1.9,Low,No stress. Conditions are normal.
-Nashik,Maharashtra,wheat,vegetative,23.4,23.7,0.0,17.5,44.4,62.0,3.3,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Nashik,Maharashtra,sugarcane,grain_filling,23.4,23.7,0.0,17.5,44.4,62.0,2.17,Low,No stress. Conditions are normal.
-Osmanabad,Maharashtra,wheat,vegetative,24.37,23.7,2.2,17.5,48.5,62.0,2.78,Low,No stress. Conditions are normal.
-Osmanabad,Maharashtra,sugarcane,grain_filling,24.37,23.7,2.2,17.5,48.5,62.0,1.79,Low,No stress. Conditions are normal.
-Parbhani,Maharashtra,wheat,vegetative,25.33,23.7,0.6,17.5,47.8,62.0,3.14,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Parbhani,Maharashtra,sugarcane,grain_filling,25.33,23.7,0.6,17.5,47.8,62.0,2.03,Low,No stress. Conditions are normal.
-Pune,Maharashtra,wheat,vegetative,24.36,23.7,0.1,17.5,48.6,62.0,3.0,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Pune,Maharashtra,sugarcane,grain_filling,24.36,23.7,0.1,17.5,48.6,62.0,1.89,Low,No stress. Conditions are normal.
-Raigarh,Maharashtra,wheat,vegetative,25.34,23.7,0.0,17.5,61.5,62.0,2.18,Low,No stress. Conditions are normal.
-Raigarh,Maharashtra,sugarcane,grain_filling,25.34,23.7,0.0,17.5,61.5,62.0,1.09,Low,No stress. Conditions are normal.
-Ratnagiri,Maharashtra,wheat,vegetative,24.29,23.7,0.0,17.5,66.2,62.0,2.15,Low,No stress. Conditions are normal.
-Ratnagiri,Maharashtra,sugarcane,grain_filling,24.29,23.7,0.0,17.5,66.2,62.0,1.09,Low,No stress. Conditions are normal.
-Sangli,Maharashtra,wheat,vegetative,23.78,23.7,4.1,17.5,48.9,62.0,2.46,Low,No stress. Conditions are normal.
-Sangli,Maharashtra,sugarcane,grain_filling,23.78,23.7,4.1,17.5,48.9,62.0,1.61,Low,No stress. Conditions are normal.
-Satara,Maharashtra,wheat,vegetative,23.43,23.7,1.2,17.5,51.4,62.0,2.64,Low,No stress. Conditions are normal.
-Satara,Maharashtra,sugarcane,grain_filling,23.43,23.7,1.2,17.5,51.4,62.0,1.61,Low,No stress. Conditions are normal.
-Sindhudurg,Maharashtra,wheat,vegetative,26.72,23.7,12.2,17.5,60.2,62.0,1.15,Low,No stress. Conditions are normal.
-Sindhudurg,Maharashtra,sugarcane,grain_filling,26.72,23.7,12.2,17.5,60.2,62.0,0.72,Low,No stress. Conditions are normal.
-Solapur,Maharashtra,wheat,vegetative,24.88,23.7,1.8,17.5,50.9,62.0,2.72,Low,No stress. Conditions are normal.
-Solapur,Maharashtra,sugarcane,grain_filling,24.88,23.7,1.8,17.5,50.9,62.0,1.7,Low,No stress. Conditions are normal.
-Thane,Maharashtra,wheat,vegetative,26.7,23.7,0.2,17.5,47.5,62.0,3.41,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
-Thane,Maharashtra,sugarcane,grain_filling,26.7,23.7,0.2,17.5,47.5,62.0,2.22,Low,No stress. Conditions are normal.
-Wardha,Maharashtra,wheat,vegetative,23.55,23.7,0.1,17.5,57.9,62.0,2.24,Low,No stress. Conditions are normal.
-Wardha,Maharashtra,sugarcane,grain_filling,23.55,23.7,0.1,17.5,57.9,62.0,1.18,Low,No stress. Conditions are normal.
-Washim,Maharashtra,wheat,vegetative,24.19,23.7,0.3,17.5,48.4,62.0,2.97,Low,No stress. Conditions are normal.
-Washim,Maharashtra,sugarcane,grain_filling,24.19,23.7,0.3,17.5,48.4,62.0,1.88,Low,No stress. Conditions are normal.
-Yavatmal,Maharashtra,wheat,vegetative,24.07,23.7,0.7,17.5,56.2,62.0,2.32,Low,No stress. Conditions are normal.
-Yavatmal,Maharashtra,sugarcane,grain_filling,24.07,23.7,0.7,17.5,56.2,62.0,1.29,Low,No stress. Conditions are normal.
-Karaikal,Puducherry,rice,grain_filling,27.11,25.8,160.1,249.5,79.1,77.3,3.79,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Karaikal,Puducherry,sugarcane,harvest,27.11,25.8,160.1,249.5,79.1,77.3,10.0,High,HIGH drought stress (-89.4mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Mahe,Puducherry,rice,grain_filling,27.3,25.8,44.5,249.5,75.7,77.3,8.48,High,HIGH drought stress (-205.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Mahe,Puducherry,sugarcane,harvest,27.3,25.8,44.5,249.5,75.7,77.3,10.0,High,HIGH drought stress (-205.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Puducherry,Puducherry,rice,grain_filling,26.54,25.8,115.8,249.5,80.0,77.3,5.51,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Puducherry,Puducherry,sugarcane,harvest,26.54,25.8,115.8,249.5,80.0,77.3,10.0,High,HIGH drought stress (-133.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Yanam,Puducherry,rice,grain_filling,26.37,25.8,40.3,249.5,76.2,77.3,8.49,High,HIGH drought stress (-209.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Yanam,Puducherry,sugarcane,harvest,26.37,25.8,40.3,249.5,76.2,77.3,10.0,High,HIGH drought stress (-209.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Amritsar,Punjab,wheat,vegetative,18.81,15.2,1.6,7.4,69.4,63.7,1.37,Low,No stress. Conditions are normal.
-Bathinda,Punjab,wheat,vegetative,20.19,15.2,0.5,7.4,64.4,63.7,1.5,Low,No stress. Conditions are normal.
-Faridkot,Punjab,wheat,vegetative,19.8,15.2,0.7,7.4,66.4,63.7,1.49,Low,No stress. Conditions are normal.
-Fatehgarh Sahib,Punjab,wheat,vegetative,18.82,15.2,1.4,7.4,68.2,63.7,1.35,Low,No stress. Conditions are normal.
-Firozpur,Punjab,wheat,vegetative,20.03,15.2,1.0,7.4,65.1,63.7,1.45,Low,No stress. Conditions are normal.
-Gurdaspur,Punjab,wheat,vegetative,18.02,15.2,1.0,7.4,69.9,63.7,1.34,Low,No stress. Conditions are normal.
-Hoshiarpur,Punjab,wheat,vegetative,18.59,15.2,5.4,7.4,64.4,63.7,0.73,Low,No stress. Conditions are normal.
-Jalandhar,Punjab,wheat,vegetative,19.05,15.2,2.2,7.4,68.0,63.7,1.28,Low,No stress. Conditions are normal.
-Kapurthala,Punjab,wheat,vegetative,18.73,15.2,3.3,7.4,70.0,63.7,1.19,Low,No stress. Conditions are normal.
-Ludhiana,Punjab,wheat,vegetative,19.18,15.2,1.7,7.4,66.9,63.7,1.32,Low,No stress. Conditions are normal.
-Mansa,Punjab,wheat,vegetative,20.14,15.2,1.0,7.4,64.1,63.7,1.42,Low,No stress. Conditions are normal.
-Moga,Punjab,wheat,vegetative,19.7,15.2,1.5,7.4,66.3,63.7,1.39,Low,No stress. Conditions are normal.
-Muktsar,Punjab,wheat,vegetative,20.17,15.2,0.4,7.4,64.7,63.7,1.52,Low,No stress. Conditions are normal.
-Nawan Shehar,Punjab,wheat,vegetative,18.41,15.2,2.0,7.4,69.4,63.7,1.27,Low,No stress. Conditions are normal.
-Patiala,Punjab,wheat,vegetative,19.39,15.2,0.8,7.4,66.5,63.7,1.43,Low,No stress. Conditions are normal.
-Rupnagar,Punjab,wheat,vegetative,17.73,15.2,2.6,7.4,72.4,63.7,1.22,Low,No stress. Conditions are normal.
-Sangrur,Punjab,wheat,vegetative,19.4,15.2,3.4,7.4,67.3,63.7,1.18,Low,No stress. Conditions are normal.
-Ajmer,Rajasthan,wheat,vegetative,20.71,19.2,0.0,5.0,51.7,43.7,1.06,Low,No stress. Conditions are normal.
-Alwar,Rajasthan,wheat,vegetative,19.36,19.2,0.0,5.0,56.0,43.7,1.03,Low,No stress. Conditions are normal.
-Banswara,Rajasthan,wheat,vegetative,23.94,19.2,0.0,5.0,46.5,43.7,1.33,Low,No stress. Conditions are normal.
-Baran,Rajasthan,wheat,vegetative,21.51,19.2,0.0,5.0,56.3,43.7,1.35,Low,No stress. Conditions are normal.
-Barmer,Rajasthan,wheat,vegetative,22.96,19.2,0.0,5.0,39.0,43.7,1.43,Low,No stress. Conditions are normal.
-Bharatpur,Rajasthan,wheat,vegetative,20.09,19.2,0.0,5.0,64.6,43.7,1.46,Low,No stress. Conditions are normal.
-Bhilwara,Rajasthan,wheat,vegetative,20.75,19.2,0.0,5.0,54.7,43.7,1.18,Low,No stress. Conditions are normal.
-Bikaner,Rajasthan,wheat,vegetative,21.86,19.2,0.2,5.0,43.7,43.7,0.91,Low,No stress. Conditions are normal.
-Bundi,Rajasthan,wheat,vegetative,20.81,19.2,0.0,5.0,58.8,43.7,1.34,Low,No stress. Conditions are normal.
-Chittaurgarh,Rajasthan,wheat,vegetative,20.89,19.2,0.0,5.0,54.0,43.7,1.18,Low,No stress. Conditions are normal.
-Churu,Rajasthan,wheat,vegetative,20.76,19.2,0.2,5.0,50.9,43.7,1.02,Low,No stress. Conditions are normal.
-Dausa,Rajasthan,wheat,vegetative,20.53,19.2,0.0,5.0,56.8,43.7,1.23,Low,No stress. Conditions are normal.
-Dhaulpur,Rajasthan,wheat,vegetative,20.89,19.2,0.0,5.0,60.0,43.7,1.4,Low,No stress. Conditions are normal.
-Dungarpur,Rajasthan,wheat,vegetative,22.52,19.2,0.0,5.0,49.6,43.7,1.24,Low,No stress. Conditions are normal.
-Ganganagar,Rajasthan,wheat,vegetative,20.31,19.2,0.4,5.0,58.2,43.7,1.21,Low,No stress. Conditions are normal.
-Hanumangarh,Rajasthan,wheat,vegetative,20.47,19.2,0.0,5.0,56.0,43.7,1.19,Low,No stress. Conditions are normal.
-Jaipur,Rajasthan,wheat,vegetative,20.8,19.2,0.1,5.0,51.9,43.7,1.07,Low,No stress. Conditions are normal.
-Jaisalmer,Rajasthan,wheat,vegetative,21.94,19.2,1.1,5.0,48.1,43.7,0.98,Low,No stress. Conditions are normal.
-Jalor,Rajasthan,wheat,vegetative,24.8,19.2,0.9,5.0,33.0,43.7,2.05,Low,No stress. Conditions are normal.
-Jhalawar,Rajasthan,wheat,vegetative,20.94,19.2,0.0,5.0,59.7,43.7,1.4,Low,No stress. Conditions are normal.
-Jhunjhunun,Rajasthan,wheat,vegetative,20.3,19.2,0.0,5.0,53.8,43.7,1.08,Low,No stress. Conditions are normal.
-Jodhpur,Rajasthan,wheat,vegetative,22.36,19.2,0.9,5.0,40.8,43.7,1.12,Low,No stress. Conditions are normal.
-Karauli,Rajasthan,wheat,vegetative,20.67,19.2,0.1,5.0,59.7,43.7,1.35,Low,No stress. Conditions are normal.
-Kota,Rajasthan,wheat,vegetative,20.64,19.2,0.0,5.0,63.8,43.7,1.51,Low,No stress. Conditions are normal.
-Nagaur,Rajasthan,wheat,vegetative,21.44,19.2,0.7,5.0,46.3,43.7,0.89,Low,No stress. Conditions are normal.
-Pali,Rajasthan,wheat,vegetative,22.51,19.2,1.0,5.0,45.8,43.7,0.99,Low,No stress. Conditions are normal.
-Rajsamand,Rajasthan,wheat,vegetative,21.03,19.2,0.0,5.0,45.4,43.7,0.87,Low,No stress. Conditions are normal.
-Sawai Madhopur,Rajasthan,wheat,vegetative,20.75,19.2,0.0,5.0,59.1,43.7,1.35,Low,No stress. Conditions are normal.
-Sikar,Rajasthan,wheat,vegetative,20.58,19.2,1.1,5.0,48.1,43.7,0.79,Low,No stress. Conditions are normal.
-Sirohi,Rajasthan,wheat,vegetative,24.36,19.2,0.0,5.0,32.0,43.7,2.16,Low,No stress. Conditions are normal.
-Tonk,Rajasthan,wheat,vegetative,20.12,19.2,0.0,5.0,61.7,43.7,1.35,Low,No stress. Conditions are normal.
-Udaipur,Rajasthan,wheat,vegetative,21.88,19.2,0.0,5.0,44.6,43.7,0.97,Low,No stress. Conditions are normal.
-Ariyalur,Tamil Nadu,rice,grain_filling,26.51,25.8,100.3,249.5,78.6,77.3,6.09,High,HIGH drought stress (-149.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Ariyalur,Tamil Nadu,sugarcane,harvest,26.51,25.8,100.3,249.5,78.6,77.3,10.0,High,HIGH drought stress (-149.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Chennai,Tamil Nadu,rice,grain_filling,27.52,25.8,83.2,249.5,73.1,77.3,7.08,High,HIGH drought stress (-166.3mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Chennai,Tamil Nadu,sugarcane,harvest,27.52,25.8,83.2,249.5,73.1,77.3,10.0,High,HIGH drought stress (-166.3mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Coimbatore,Tamil Nadu,rice,grain_filling,25.78,25.8,43.3,249.5,70.5,77.3,8.57,High,HIGH drought stress (-206.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Coimbatore,Tamil Nadu,sugarcane,harvest,25.78,25.8,43.3,249.5,70.5,77.3,10.0,High,HIGH drought stress (-206.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Cuddalore,Tamil Nadu,rice,grain_filling,26.63,25.8,96.9,249.5,78.3,77.3,6.24,High,HIGH drought stress (-152.6mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Cuddalore,Tamil Nadu,sugarcane,harvest,26.63,25.8,96.9,249.5,78.3,77.3,10.0,High,HIGH drought stress (-152.6mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Dharmapuri,Tamil Nadu,rice,grain_filling,24.79,25.8,60.4,249.5,71.5,77.3,8.12,High,HIGH drought stress (-189.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Dharmapuri,Tamil Nadu,sugarcane,harvest,24.79,25.8,60.4,249.5,71.5,77.3,10.0,High,HIGH drought stress (-189.1mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Dindigul,Tamil Nadu,rice,grain_filling,24.03,25.8,124.6,249.5,78.0,77.3,5.51,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Dindigul,Tamil Nadu,sugarcane,harvest,24.03,25.8,124.6,249.5,78.0,77.3,10.0,High,HIGH drought stress (-124.9mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Erode,Tamil Nadu,rice,grain_filling,26.07,25.8,109.3,249.5,71.5,77.3,5.9,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Erode,Tamil Nadu,sugarcane,harvest,26.07,25.8,109.3,249.5,71.5,77.3,10.0,High,HIGH drought stress (-140.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Kancheepuram,Tamil Nadu,rice,grain_filling,26.4,25.8,100.8,249.5,79.0,77.3,6.06,High,HIGH drought stress (-148.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Kancheepuram,Tamil Nadu,sugarcane,harvest,26.4,25.8,100.8,249.5,79.0,77.3,10.0,High,HIGH drought stress (-148.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Kanniyakumari,Tamil Nadu,rice,grain_filling,26.84,25.8,169.5,249.5,80.9,77.3,3.42,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Kanniyakumari,Tamil Nadu,sugarcane,harvest,26.84,25.8,169.5,249.5,80.9,77.3,10.0,High,HIGH drought stress (-80.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Karur,Tamil Nadu,rice,grain_filling,27.29,25.8,46.8,249.5,70.0,77.3,8.64,High,HIGH drought stress (-202.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Karur,Tamil Nadu,sugarcane,harvest,27.29,25.8,46.8,249.5,70.0,77.3,10.0,High,HIGH drought stress (-202.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Madurai,Tamil Nadu,rice,grain_filling,27.44,25.8,131.7,249.5,72.7,77.3,5.14,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Madurai,Tamil Nadu,sugarcane,harvest,27.44,25.8,131.7,249.5,72.7,77.3,10.0,High,HIGH drought stress (-117.8mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Nagapattinam,Tamil Nadu,rice,grain_filling,26.64,25.8,149.3,249.5,81.6,77.3,4.22,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Nagapattinam,Tamil Nadu,sugarcane,harvest,26.64,25.8,149.3,249.5,81.6,77.3,10.0,High,HIGH drought stress (-100.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Namakkal,Tamil Nadu,rice,grain_filling,27.12,25.8,88.8,249.5,71.2,77.3,6.88,High,HIGH drought stress (-160.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Namakkal,Tamil Nadu,sugarcane,harvest,27.12,25.8,88.8,249.5,71.2,77.3,10.0,High,HIGH drought stress (-160.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Perambalur,Tamil Nadu,rice,grain_filling,26.07,25.8,109.8,249.5,78.6,77.3,5.65,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Perambalur,Tamil Nadu,sugarcane,harvest,26.07,25.8,109.8,249.5,78.6,77.3,10.0,High,HIGH drought stress (-139.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Pudukkottai,Tamil Nadu,rice,grain_filling,26.71,25.8,140.7,249.5,77.7,77.3,4.48,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Pudukkottai,Tamil Nadu,sugarcane,harvest,26.71,25.8,140.7,249.5,77.7,77.3,10.0,High,HIGH drought stress (-108.8mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Ramanathapuram,Tamil Nadu,rice,grain_filling,27.09,25.8,210.9,249.5,78.7,77.3,1.75,Low,No stress. Conditions are normal.
-Ramanathapuram,Tamil Nadu,sugarcane,harvest,27.09,25.8,210.9,249.5,78.7,77.3,6.56,High,HIGH drought stress (-38.6mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Salem,Tamil Nadu,rice,grain_filling,25.6,25.8,45.7,249.5,72.0,77.3,8.46,High,HIGH drought stress (-203.8mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Salem,Tamil Nadu,sugarcane,harvest,25.6,25.8,45.7,249.5,72.0,77.3,10.0,High,HIGH drought stress (-203.8mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Sivaganga,Tamil Nadu,rice,grain_filling,26.88,25.8,175.8,249.5,77.6,77.3,3.1,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Sivaganga,Tamil Nadu,sugarcane,harvest,26.88,25.8,175.8,249.5,77.6,77.3,10.0,High,HIGH drought stress (-73.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Thanjavur,Tamil Nadu,rice,grain_filling,26.23,25.8,174.6,249.5,82.5,77.3,3.17,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Thanjavur,Tamil Nadu,sugarcane,harvest,26.23,25.8,174.6,249.5,82.5,77.3,10.0,High,HIGH drought stress (-74.9mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Theni,Tamil Nadu,rice,grain_filling,26.56,25.8,105.8,249.5,72.3,77.3,6.08,High,HIGH drought stress (-143.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Theni,Tamil Nadu,sugarcane,harvest,26.56,25.8,105.8,249.5,72.3,77.3,10.0,High,HIGH drought stress (-143.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Thiruvallur,Tamil Nadu,rice,grain_filling,26.07,25.8,70.8,249.5,78.9,77.3,7.21,High,HIGH drought stress (-178.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Thiruvallur,Tamil Nadu,sugarcane,harvest,26.07,25.8,70.8,249.5,78.9,77.3,10.0,High,HIGH drought stress (-178.7mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Thiruvarur,Tamil Nadu,rice,grain_filling,26.45,25.8,174.2,249.5,82.8,77.3,3.22,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Thiruvarur,Tamil Nadu,sugarcane,harvest,26.45,25.8,174.2,249.5,82.8,77.3,10.0,High,HIGH drought stress (-75.3mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Thoothukudi,Tamil Nadu,rice,grain_filling,27.07,25.8,270.6,249.5,77.9,77.3,0.61,Low,No stress. Conditions are normal.
-Thoothukudi,Tamil Nadu,sugarcane,harvest,27.07,25.8,270.6,249.5,77.9,77.3,1.86,Low,No stress. Conditions are normal.
-Tiruchchirappalli,Tamil Nadu,rice,grain_filling,26.83,25.8,86.5,249.5,75.5,77.3,6.74,High,HIGH drought stress (-163.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Tiruchchirappalli,Tamil Nadu,sugarcane,harvest,26.83,25.8,86.5,249.5,75.5,77.3,10.0,High,HIGH drought stress (-163.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Tirunelveli Kattabo,Tamil Nadu,rice,grain_filling,26.78,25.8,268.9,249.5,79.1,77.3,0.56,Low,No stress. Conditions are normal.
-Tirunelveli Kattabo,Tamil Nadu,sugarcane,harvest,26.78,25.8,268.9,249.5,79.1,77.3,1.75,Low,No stress. Conditions are normal.
-Tiruvannamalai,Tamil Nadu,rice,grain_filling,25.83,25.8,81.6,249.5,76.7,77.3,6.74,High,HIGH drought stress (-167.9mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Tiruvannamalai,Tamil Nadu,sugarcane,harvest,25.83,25.8,81.6,249.5,76.7,77.3,10.0,High,HIGH drought stress (-167.9mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Vellore,Tamil Nadu,rice,grain_filling,22.28,25.8,103.3,249.5,81.9,77.3,6.94,High,HIGH drought stress (-146.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Vellore,Tamil Nadu,sugarcane,harvest,22.28,25.8,103.3,249.5,81.9,77.3,10.0,High,HIGH drought stress (-146.2mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Villupuram,Tamil Nadu,rice,grain_filling,26.04,25.8,133.5,249.5,78.7,77.3,4.7,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
-Villupuram,Tamil Nadu,sugarcane,harvest,26.04,25.8,133.5,249.5,78.7,77.3,10.0,High,HIGH drought stress (-116.0mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Virudhunagar,Tamil Nadu,rice,grain_filling,27.36,25.8,183.2,249.5,74.7,77.3,2.98,Low,No stress. Conditions are normal.
-Virudhunagar,Tamil Nadu,sugarcane,harvest,27.36,25.8,183.2,249.5,74.7,77.3,10.0,High,HIGH drought stress (-66.3mm rainfall deficit). Irrigate immediately — crop water demand critical.
-Agra,Uttar Pradesh,wheat,vegetative,20.71,18.2,0.2,8.3,63.1,59.3,1.39,Low,No stress. Conditions are normal.
-Agra,Uttar Pradesh,sugarcane,harvest,20.71,18.2,0.2,8.3,63.1,59.3,1.66,Low,No stress. Conditions are normal.
-Aligarh,Uttar Pradesh,wheat,vegetative,20.05,18.2,0.0,8.3,66.9,59.3,1.46,Low,No stress. Conditions are normal.
-Aligarh,Uttar Pradesh,sugarcane,harvest,20.05,18.2,0.0,8.3,66.9,59.3,1.8,Low,No stress. Conditions are normal.
-Allahabad,Uttar Pradesh,wheat,vegetative,21.08,18.2,0.1,8.3,70.2,59.3,1.72,Low,No stress. Conditions are normal.
-Allahabad,Uttar Pradesh,sugarcane,harvest,21.08,18.2,0.1,8.3,70.2,59.3,1.98,Low,No stress. Conditions are normal.
-Ambedkar Nagar,Uttar Pradesh,wheat,vegetative,20.96,18.2,0.3,8.3,69.3,59.3,1.64,Low,No stress. Conditions are normal.
-Ambedkar Nagar,Uttar Pradesh,sugarcane,harvest,20.96,18.2,0.3,8.3,69.3,59.3,1.9,Low,No stress. Conditions are normal.
-Auraiya,Uttar Pradesh,wheat,vegetative,20.74,18.2,0.0,8.3,64.4,59.3,1.46,Low,No stress. Conditions are normal.
-Auraiya,Uttar Pradesh,sugarcane,harvest,20.74,18.2,0.0,8.3,64.4,59.3,1.74,Low,No stress. Conditions are normal.
-Azamgarh,Uttar Pradesh,wheat,vegetative,20.8,18.2,0.0,8.3,70.3,59.3,1.69,Low,No stress. Conditions are normal.
-Azamgarh,Uttar Pradesh,sugarcane,harvest,20.8,18.2,0.0,8.3,70.3,59.3,1.98,Low,No stress. Conditions are normal.
-Badaun,Uttar Pradesh,wheat,vegetative,19.88,18.2,0.6,8.3,69.8,59.3,1.48,Low,No stress. Conditions are normal.
-Badaun,Uttar Pradesh,sugarcane,harvest,19.88,18.2,0.6,8.3,69.8,59.3,1.81,Low,No stress. Conditions are normal.
-Baghpat,Uttar Pradesh,wheat,vegetative,18.84,18.2,0.3,8.3,71.5,59.3,1.42,Low,No stress. Conditions are normal.
-Baghpat,Uttar Pradesh,sugarcane,harvest,18.84,18.2,0.3,8.3,71.5,59.3,1.86,Low,No stress. Conditions are normal.
-Bahraich,Uttar Pradesh,wheat,vegetative,20.07,18.2,0.3,8.3,73.8,59.3,1.68,Low,No stress. Conditions are normal.
-Bahraich,Uttar Pradesh,sugarcane,harvest,20.07,18.2,0.3,8.3,73.8,59.3,2.03,Low,No stress. Conditions are normal.
-Ballia,Uttar Pradesh,wheat,vegetative,20.96,18.2,0.7,8.3,70.5,59.3,1.64,Low,No stress. Conditions are normal.
-Ballia,Uttar Pradesh,sugarcane,harvest,20.96,18.2,0.7,8.3,70.5,59.3,1.88,Low,No stress. Conditions are normal.
-Balrampur,Uttar Pradesh,wheat,vegetative,20.14,18.2,0.2,8.3,75.4,59.3,1.77,Low,No stress. Conditions are normal.
-Balrampur,Uttar Pradesh,sugarcane,harvest,20.14,18.2,0.2,8.3,75.4,59.3,2.11,Low,No stress. Conditions are normal.
-Banda,Uttar Pradesh,wheat,vegetative,21.32,18.2,0.0,8.3,65.4,59.3,1.58,Low,No stress. Conditions are normal.
-Banda,Uttar Pradesh,sugarcane,harvest,21.32,18.2,0.0,8.3,65.4,59.3,1.82,Low,No stress. Conditions are normal.
-Bara Banki,Uttar Pradesh,wheat,vegetative,20.61,18.2,0.1,8.3,69.1,59.3,1.61,Low,No stress. Conditions are normal.
-Bara Banki,Uttar Pradesh,sugarcane,harvest,20.61,18.2,0.1,8.3,69.1,59.3,1.91,Low,No stress. Conditions are normal.
-Bareilly,Uttar Pradesh,wheat,vegetative,19.46,18.2,1.0,8.3,74.2,59.3,1.54,Low,No stress. Conditions are normal.
-Bareilly,Uttar Pradesh,sugarcane,harvest,19.46,18.2,1.0,8.3,74.2,59.3,1.89,Low,No stress. Conditions are normal.
-Basti,Uttar Pradesh,wheat,vegetative,20.48,18.2,0.3,8.3,71.9,59.3,1.67,Low,No stress. Conditions are normal.
-Basti,Uttar Pradesh,sugarcane,harvest,20.48,18.2,0.3,8.3,71.9,59.3,1.98,Low,No stress. Conditions are normal.
-Bijnor,Uttar Pradesh,wheat,vegetative,18.22,18.2,0.3,8.3,77.8,59.3,1.57,Low,No stress. Conditions are normal.
-Bijnor,Uttar Pradesh,sugarcane,harvest,18.22,18.2,0.3,8.3,77.8,59.3,2.07,Low,No stress. Conditions are normal.
-Bulandshahr,Uttar Pradesh,wheat,vegetative,19.59,18.2,0.0,8.3,70.2,59.3,1.51,Low,No stress. Conditions are normal.
-Bulandshahr,Uttar Pradesh,sugarcane,harvest,19.59,18.2,0.0,8.3,70.2,59.3,1.9,Low,No stress. Conditions are normal.
-Chandauli,Uttar Pradesh,wheat,vegetative,20.48,18.2,11.7,8.3,74.2,59.3,1.07,Low,No stress. Conditions are normal.
-Chandauli,Uttar Pradesh,sugarcane,harvest,20.48,18.2,11.7,8.3,74.2,59.3,1.02,Low,No stress. Conditions are normal.
-Chitrakoot,Uttar Pradesh,wheat,vegetative,21.03,18.2,1.5,8.3,65.9,59.3,1.39,Low,No stress. Conditions are normal.
-Chitrakoot,Uttar Pradesh,sugarcane,harvest,21.03,18.2,1.5,8.3,65.9,59.3,1.57,Low,No stress. Conditions are normal.
-Deoria,Uttar Pradesh,wheat,vegetative,20.9,18.2,0.5,8.3,69.9,59.3,1.64,Low,No stress. Conditions are normal.
-Deoria,Uttar Pradesh,sugarcane,harvest,20.9,18.2,0.5,8.3,69.9,59.3,1.89,Low,No stress. Conditions are normal.
-Etah,Uttar Pradesh,wheat,vegetative,20.04,18.2,0.0,8.3,67.7,59.3,1.48,Low,No stress. Conditions are normal.
-Etah,Uttar Pradesh,sugarcane,harvest,20.04,18.2,0.0,8.3,67.7,59.3,1.83,Low,No stress. Conditions are normal.
-Etawah,Uttar Pradesh,wheat,vegetative,20.48,18.2,0.0,8.3,66.7,59.3,1.51,Low,No stress. Conditions are normal.
-Etawah,Uttar Pradesh,sugarcane,harvest,20.48,18.2,0.0,8.3,66.7,59.3,1.82,Low,No stress. Conditions are normal.
-Faizabad,Uttar Pradesh,wheat,vegetative,20.7,18.2,1.3,8.3,69.9,59.3,1.52,Low,No stress. Conditions are normal.
-Faizabad,Uttar Pradesh,sugarcane,harvest,20.7,18.2,1.3,8.3,69.9,59.3,1.74,Low,No stress. Conditions are normal.
-Farrukhabad,Uttar Pradesh,wheat,vegetative,20.01,18.2,0.5,8.3,69.6,59.3,1.5,Low,No stress. Conditions are normal.
-Farrukhabad,Uttar Pradesh,sugarcane,harvest,20.01,18.2,0.5,8.3,69.6,59.3,1.82,Low,No stress. Conditions are normal.
-Fatehpur,Uttar Pradesh,wheat,vegetative,21.08,18.2,0.0,8.3,66.1,59.3,1.57,Low,No stress. Conditions are normal.
-Fatehpur,Uttar Pradesh,sugarcane,harvest,21.08,18.2,0.0,8.3,66.1,59.3,1.83,Low,No stress. Conditions are normal.
-Firozabad,Uttar Pradesh,wheat,vegetative,20.41,18.2,0.0,8.3,64.8,59.3,1.43,Low,No stress. Conditions are normal.
-Firozabad,Uttar Pradesh,sugarcane,harvest,20.41,18.2,0.0,8.3,64.8,59.3,1.74,Low,No stress. Conditions are normal.
-Gautam Buddha Nagar,Uttar Pradesh,wheat,vegetative,20.14,18.2,0.5,8.3,65.9,59.3,1.38,Low,No stress. Conditions are normal.
-Gautam Buddha Nagar,Uttar Pradesh,sugarcane,harvest,20.14,18.2,0.5,8.3,65.9,59.3,1.68,Low,No stress. Conditions are normal.
-Ghaziabad,Uttar Pradesh,wheat,vegetative,19.32,18.2,0.4,8.3,70.4,59.3,1.44,Low,No stress. Conditions are normal.
-Ghaziabad,Uttar Pradesh,sugarcane,harvest,19.32,18.2,0.4,8.3,70.4,59.3,1.83,Low,No stress. Conditions are normal.
-Ghazipur,Uttar Pradesh,wheat,vegetative,20.94,18.2,7.2,8.3,71.1,59.3,0.96,Low,No stress. Conditions are normal.
-Ghazipur,Uttar Pradesh,sugarcane,harvest,20.94,18.2,7.2,8.3,71.1,59.3,0.82,Low,No stress. Conditions are normal.
-Gonda,Uttar Pradesh,wheat,vegetative,20.51,18.2,1.0,8.3,71.6,59.3,1.59,Low,No stress. Conditions are normal.
-Gonda,Uttar Pradesh,sugarcane,harvest,20.51,18.2,1.0,8.3,71.6,59.3,1.85,Low,No stress. Conditions are normal.
-Gorakhpur,Uttar Pradesh,wheat,vegetative,20.76,18.2,0.0,8.3,69.8,59.3,1.67,Low,No stress. Conditions are normal.
-Gorakhpur,Uttar Pradesh,sugarcane,harvest,20.76,18.2,0.0,8.3,69.8,59.3,1.96,Low,No stress. Conditions are normal.
-Hamirpur,Uttar Pradesh,wheat,vegetative,21.09,18.2,0.0,8.3,65.0,59.3,1.53,Low,No stress. Conditions are normal.
-Hamirpur,Uttar Pradesh,sugarcane,harvest,21.09,18.2,0.0,8.3,65.0,59.3,1.79,Low,No stress. Conditions are normal.
-Hardoi,Uttar Pradesh,wheat,vegetative,20.56,18.2,0.5,8.3,66.9,59.3,1.47,Low,No stress. Conditions are normal.
-Hardoi,Uttar Pradesh,sugarcane,harvest,20.56,18.2,0.5,8.3,66.9,59.3,1.75,Low,No stress. Conditions are normal.
-Hathras,Uttar Pradesh,wheat,vegetative,20.07,18.2,0.0,8.3,67.3,59.3,1.47,Low,No stress. Conditions are normal.
-Hathras,Uttar Pradesh,sugarcane,harvest,20.07,18.2,0.0,8.3,67.3,59.3,1.82,Low,No stress. Conditions are normal.
-Jalaun,Uttar Pradesh,wheat,vegetative,21.04,18.2,0.0,8.3,62.7,59.3,1.44,Low,No stress. Conditions are normal.
-Jalaun,Uttar Pradesh,sugarcane,harvest,21.04,18.2,0.0,8.3,62.7,59.3,1.69,Low,No stress. Conditions are normal.
-Jaunpur,Uttar Pradesh,wheat,vegetative,21.03,18.2,0.0,8.3,69.4,59.3,1.69,Low,No stress. Conditions are normal.
-Jaunpur,Uttar Pradesh,sugarcane,harvest,21.03,18.2,0.0,8.3,69.4,59.3,1.96,Low,No stress. Conditions are normal.
-Jhansi,Uttar Pradesh,wheat,vegetative,21.14,18.2,0.0,8.3,61.3,59.3,1.4,Low,No stress. Conditions are normal.
-Jhansi,Uttar Pradesh,sugarcane,harvest,21.14,18.2,0.0,8.3,61.3,59.3,1.64,Low,No stress. Conditions are normal.
-Jyotiba Phule Nagar,Uttar Pradesh,wheat,vegetative,19.1,18.2,0.7,8.3,73.6,59.3,1.5,Low,No stress. Conditions are normal.
-Jyotiba Phule Nagar,Uttar Pradesh,sugarcane,harvest,19.1,18.2,0.7,8.3,73.6,59.3,1.89,Low,No stress. Conditions are normal.
-Kannauj,Uttar Pradesh,wheat,vegetative,20.33,18.2,0.3,8.3,67.9,59.3,1.5,Low,No stress. Conditions are normal.
-Kannauj,Uttar Pradesh,sugarcane,harvest,20.33,18.2,0.3,8.3,67.9,59.3,1.81,Low,No stress. Conditions are normal.
-Kanpur Dehat,Uttar Pradesh,wheat,vegetative,21.01,18.2,0.0,8.3,63.7,59.3,1.47,Low,No stress. Conditions are normal.
-Kanpur Dehat,Uttar Pradesh,sugarcane,harvest,21.01,18.2,0.0,8.3,63.7,59.3,1.73,Low,No stress. Conditions are normal.
-Kanpur,Uttar Pradesh,wheat,vegetative,21.31,18.2,0.0,8.3,64.8,59.3,1.56,Low,No stress. Conditions are normal.
-Kanpur,Uttar Pradesh,sugarcane,harvest,21.31,18.2,0.0,8.3,64.8,59.3,1.8,Low,No stress. Conditions are normal.
-Kaushambi,Uttar Pradesh,wheat,vegetative,21.07,18.2,0.7,8.3,68.4,59.3,1.58,Low,No stress. Conditions are normal.
-Kaushambi,Uttar Pradesh,sugarcane,harvest,21.07,18.2,0.7,8.3,68.4,59.3,1.81,Low,No stress. Conditions are normal.
-Kushinagar,Uttar Pradesh,wheat,vegetative,20.45,18.2,0.1,8.3,72.3,59.3,1.7,Low,No stress. Conditions are normal.
-Kushinagar,Uttar Pradesh,sugarcane,harvest,20.45,18.2,0.1,8.3,72.3,59.3,2.02,Low,No stress. Conditions are normal.
-Lakhimpur Kheri,Uttar Pradesh,wheat,vegetative,19.98,18.2,0.0,8.3,73.6,59.3,1.7,Low,No stress. Conditions are normal.
-Lakhimpur Kheri,Uttar Pradesh,sugarcane,harvest,19.98,18.2,0.0,8.3,73.6,59.3,2.06,Low,No stress. Conditions are normal.
-Lalitpur,Uttar Pradesh,wheat,vegetative,20.79,18.2,0.0,8.3,61.1,59.3,1.34,Low,No stress. Conditions are normal.
-Lalitpur,Uttar Pradesh,sugarcane,harvest,20.79,18.2,0.0,8.3,61.1,59.3,1.61,Low,No stress. Conditions are normal.
-Lucknow,Uttar Pradesh,wheat,vegetative,20.97,18.2,0.1,8.3,68.6,59.3,1.64,Low,No stress. Conditions are normal.
-Lucknow,Uttar Pradesh,sugarcane,harvest,20.97,18.2,0.1,8.3,68.6,59.3,1.91,Low,No stress. Conditions are normal.
-Maharajganj,Uttar Pradesh,wheat,vegetative,20.16,18.2,0.1,8.3,74.4,59.3,1.74,Low,No stress. Conditions are normal.
-Maharajganj,Uttar Pradesh,sugarcane,harvest,20.16,18.2,0.1,8.3,74.4,59.3,2.09,Low,No stress. Conditions are normal.
-Mahoba,Uttar Pradesh,wheat,vegetative,21.31,18.2,0.0,8.3,62.6,59.3,1.47,Low,No stress. Conditions are normal.
-Mahoba,Uttar Pradesh,sugarcane,harvest,21.31,18.2,0.0,8.3,62.6,59.3,1.71,Low,No stress. Conditions are normal.
-Mainpuri,Uttar Pradesh,wheat,vegetative,20.36,18.2,0.2,8.3,65.4,59.3,1.42,Low,No stress. Conditions are normal.
-Mainpuri,Uttar Pradesh,sugarcane,harvest,20.36,18.2,0.2,8.3,65.4,59.3,1.73,Low,No stress. Conditions are normal.
-Mathura,Uttar Pradesh,wheat,vegetative,20.19,18.2,0.0,8.3,64.7,59.3,1.39,Low,No stress. Conditions are normal.
-Mathura,Uttar Pradesh,sugarcane,harvest,20.19,18.2,0.0,8.3,64.7,59.3,1.72,Low,No stress. Conditions are normal.
-Mau,Uttar Pradesh,wheat,vegetative,20.78,18.2,0.5,8.3,70.4,59.3,1.64,Low,No stress. Conditions are normal.
-Mau,Uttar Pradesh,sugarcane,harvest,20.78,18.2,0.5,8.3,70.4,59.3,1.9,Low,No stress. Conditions are normal.
-Meerut,Uttar Pradesh,wheat,vegetative,18.61,18.2,0.2,8.3,73.8,59.3,1.49,Low,No stress. Conditions are normal.
-Meerut,Uttar Pradesh,sugarcane,harvest,18.61,18.2,0.2,8.3,73.8,59.3,1.95,Low,No stress. Conditions are normal.
-Mirzapur,Uttar Pradesh,wheat,vegetative,21.13,18.2,10.6,8.3,68.2,59.3,0.88,Low,No stress. Conditions are normal.
-Mirzapur,Uttar Pradesh,sugarcane,harvest,21.13,18.2,10.6,8.3,68.2,59.3,0.73,Low,No stress. Conditions are normal.
-Moradabad,Uttar Pradesh,wheat,vegetative,19.27,18.2,1.2,8.3,73.4,59.3,1.46,Low,No stress. Conditions are normal.
-Moradabad,Uttar Pradesh,sugarcane,harvest,19.27,18.2,1.2,8.3,73.4,59.3,1.81,Low,No stress. Conditions are normal.
-Muzaffarnagar,Uttar Pradesh,wheat,vegetative,18.2,18.2,0.0,8.3,74.9,59.3,1.49,Low,No stress. Conditions are normal.
-Muzaffarnagar,Uttar Pradesh,sugarcane,harvest,18.2,18.2,0.0,8.3,74.9,59.3,2.0,Low,No stress. Conditions are normal.
-Pilibhit,Uttar Pradesh,wheat,vegetative,19.22,18.2,1.0,8.3,77.4,59.3,1.62,Low,No stress. Conditions are normal.
-Pilibhit,Uttar Pradesh,sugarcane,harvest,19.22,18.2,1.0,8.3,77.4,59.3,2.0,Low,No stress. Conditions are normal.
-Pratapgarh,Uttar Pradesh,wheat,vegetative,20.93,18.2,0.0,8.3,68.5,59.3,1.64,Low,No stress. Conditions are normal.
-Pratapgarh,Uttar Pradesh,sugarcane,harvest,20.93,18.2,0.0,8.3,68.5,59.3,1.92,Low,No stress. Conditions are normal.
-Rae Bareli,Uttar Pradesh,wheat,vegetative,20.77,18.2,0.0,8.3,67.8,59.3,1.59,Low,No stress. Conditions are normal.
-Rae Bareli,Uttar Pradesh,sugarcane,harvest,20.77,18.2,0.0,8.3,67.8,59.3,1.88,Low,No stress. Conditions are normal.
-Rampur,Uttar Pradesh,wheat,vegetative,19.28,18.2,2.7,8.3,74.8,59.3,1.35,Low,No stress. Conditions are normal.
-Rampur,Uttar Pradesh,sugarcane,harvest,19.28,18.2,2.7,8.3,74.8,59.3,1.62,Low,No stress. Conditions are normal.
-Saharanpur,Uttar Pradesh,wheat,vegetative,18.49,18.2,0.1,8.3,72.3,59.3,1.42,Low,No stress. Conditions are normal.
-Saharanpur,Uttar Pradesh,sugarcane,harvest,18.49,18.2,0.1,8.3,72.3,59.3,1.9,Low,No stress. Conditions are normal.
-Sant Kabir Nagar,Uttar Pradesh,wheat,vegetative,20.67,18.2,0.0,8.3,70.8,59.3,1.69,Low,No stress. Conditions are normal.
-Sant Kabir Nagar,Uttar Pradesh,sugarcane,harvest,20.67,18.2,0.0,8.3,70.8,59.3,2.0,Low,No stress. Conditions are normal.
-Sant Ravi Das Nagar,Uttar Pradesh,wheat,vegetative,20.98,18.2,0.9,8.3,71.0,59.3,1.64,Low,No stress. Conditions are normal.
-Sant Ravi Das Nagar,Uttar Pradesh,sugarcane,harvest,20.98,18.2,0.9,8.3,71.0,59.3,1.87,Low,No stress. Conditions are normal.
-Shahjahanpur,Uttar Pradesh,wheat,vegetative,19.69,18.2,0.7,8.3,72.7,59.3,1.55,Low,No stress. Conditions are normal.
-Shahjahanpur,Uttar Pradesh,sugarcane,harvest,19.69,18.2,0.7,8.3,72.7,59.3,1.89,Low,No stress. Conditions are normal.
-Shravasti,Uttar Pradesh,wheat,vegetative,20.24,18.2,1.0,8.3,73.4,59.3,1.62,Low,No stress. Conditions are normal.
-Shravasti,Uttar Pradesh,sugarcane,harvest,20.24,18.2,1.0,8.3,73.4,59.3,1.91,Low,No stress. Conditions are normal.
-Siddharth Nagar,Uttar Pradesh,wheat,vegetative,20.41,18.2,0.1,8.3,72.1,59.3,1.69,Low,No stress. Conditions are normal.
-Siddharth Nagar,Uttar Pradesh,sugarcane,harvest,20.41,18.2,0.1,8.3,72.1,59.3,2.01,Low,No stress. Conditions are normal.
-Sitapur,Uttar Pradesh,wheat,vegetative,20.02,18.2,0.7,8.3,72.4,59.3,1.58,Low,No stress. Conditions are normal.
-Sitapur,Uttar Pradesh,sugarcane,harvest,20.02,18.2,0.7,8.3,72.4,59.3,1.9,Low,No stress. Conditions are normal.
-Sonbhadra,Uttar Pradesh,wheat,vegetative,20.41,18.2,7.8,8.3,73.3,59.3,0.9,Low,No stress. Conditions are normal.
-Sonbhadra,Uttar Pradesh,sugarcane,harvest,20.41,18.2,7.8,8.3,73.3,59.3,0.78,Low,No stress. Conditions are normal.
-Sultanpur,Uttar Pradesh,wheat,vegetative,20.82,18.2,0.0,8.3,69.1,59.3,1.65,Low,No stress. Conditions are normal.
-Sultanpur,Uttar Pradesh,sugarcane,harvest,20.82,18.2,0.0,8.3,69.1,59.3,1.94,Low,No stress. Conditions are normal.
-Unnao,Uttar Pradesh,wheat,vegetative,20.67,18.2,0.0,8.3,66.6,59.3,1.53,Low,No stress. Conditions are normal.
-Unnao,Uttar Pradesh,sugarcane,harvest,20.67,18.2,0.0,8.3,66.6,59.3,1.83,Low,No stress. Conditions are normal.
-Varanasi,Uttar Pradesh,wheat,vegetative,20.88,18.2,4.1,8.3,71.3,59.3,1.29,Low,No stress. Conditions are normal.
-Varanasi,Uttar Pradesh,sugarcane,harvest,20.88,18.2,4.1,8.3,71.3,59.3,1.34,Low,No stress. Conditions are normal.
-Almora,Uttaranchal,wheat,vegetative,12.6,11.3,2.3,18.1,72.7,67.0,2.12,Low,No stress. Conditions are normal.
-Bageshwar,Uttaranchal,wheat,vegetative,8.33,11.3,10.8,18.1,47.9,67.0,3.09,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; low humidity — increase irrigation frequency.
-Champawat,Uttaranchal,wheat,vegetative,13.34,11.3,5.6,18.1,67.3,67.0,1.67,Low,No stress. Conditions are normal.
-Dehra Dun,Uttaranchal,wheat,vegetative,8.27,11.3,2.9,18.1,75.9,67.0,2.87,Low,No stress. Conditions are normal.
-Naini Tal,Uttaranchal,wheat,vegetative,13.45,11.3,1.6,18.1,75.3,67.0,2.42,Low,No stress. Conditions are normal.
-Pauri Garhwal,Uttaranchal,wheat,vegetative,14.9,11.3,1.8,18.1,74.6,67.0,2.58,Low,No stress. Conditions are normal.
-Pithoragarh,Uttaranchal,wheat,vegetative,8.33,11.3,12.3,18.1,49.7,67.0,2.79,Low,No stress. Conditions are normal.
-Rudra Prayag,Uttaranchal,wheat,vegetative,7.99,11.3,24.8,18.1,38.1,67.0,3.49,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; low humidity — increase irrigation frequency.
-Tehri Garhwal,Uttaranchal,wheat,vegetative,12.42,11.3,2.1,18.1,65.7,67.0,2.0,Low,No stress. Conditions are normal.
-Bankura,West Bengal,wheat,vegetative,22.85,21.3,98.2,22.1,71.5,70.0,4.42,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Barddhaman,West Bengal,wheat,vegetative,23.09,21.3,83.2,22.1,71.8,70.0,3.65,Moderate,Moderate stress. Excess rainfall — check field drainage.
-Birbhum,West Bengal,wheat,vegetative,22.96,21.3,25.4,22.1,69.7,70.0,0.43,Low,No stress. Conditions are normal.
-Dakshin Dinajpur,West Bengal,wheat,vegetative,22.71,21.3,33.6,22.1,72.8,70.0,0.93,Low,No stress. Conditions are normal.
-East Midnapore,West Bengal,wheat,vegetative,23.88,21.3,127.2,22.1,74.9,70.0,6.28,High,HIGH waterlogging risk (+105.1mm excess rainfall). Ensure drainage channels are clear.
-Haora,West Bengal,wheat,vegetative,23.38,21.3,122.7,22.1,75.8,70.0,6.0,High,HIGH waterlogging risk (+100.6mm excess rainfall). Ensure drainage channels are clear.
-Hugli,West Bengal,wheat,vegetative,23.65,21.3,153.1,22.1,71.4,70.0,7.53,High,HIGH waterlogging risk (+131.0mm excess rainfall). Ensure drainage channels are clear.
-Jalpaiguri,West Bengal,wheat,vegetative,21.68,21.3,5.7,22.1,72.8,70.0,1.95,Low,No stress. Conditions are normal.
-Kochbihar,West Bengal,wheat,vegetative,21.98,21.3,12.6,22.1,73.6,70.0,1.27,Low,No stress. Conditions are normal.
-Kolkata,West Bengal,wheat,vegetative,24.34,21.3,109.1,22.1,72.8,70.0,5.28,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
-Maldah,West Bengal,wheat,vegetative,22.22,21.3,23.2,22.1,75.3,70.0,0.38,Low,No stress. Conditions are normal.
-Murshidabad,West Bengal,wheat,vegetative,22.99,21.3,27.0,22.1,72.5,70.0,0.6,Low,No stress. Conditions are normal.
-Nadia,West Bengal,wheat,vegetative,23.35,21.3,80.9,22.1,74.3,70.0,3.66,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
-North 24 Parganas,West Bengal,wheat,vegetative,24.37,21.3,77.3,22.1,76.5,70.0,3.69,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
-Puruliya,West Bengal,wheat,vegetative,21.79,21.3,48.8,22.1,71.5,70.0,1.58,Low,No stress. Conditions are normal.
-South 24 Parganas,West Bengal,wheat,vegetative,23.8,21.3,111.8,22.1,76.7,70.0,5.5,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
-Uttar Dinajpur,West Bengal,wheat,vegetative,22.41,21.3,14.9,22.1,71.4,70.0,0.99,Low,No stress. Conditions are normal.
-West Midnapore,West Bengal,wheat,vegetative,23.49,21.3,71.9,22.1,73.2,70.0,3.14,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
+Adilabad,Telangana,cotton,harvest,22.26,22.2,11.5,9.6,70.2,68.2,0.28,Low,No stress. Conditions are normal.
+Adilabad,Telangana,sugarcane,harvest,22.26,22.2,11.5,9.6,70.2,68.2,0.24,Low,No stress. Conditions are normal.
+Anantapur,Andhra Pradesh,cotton,harvest,24.13,23.4,50.5,34.4,66.8,74.4,2.3,Low,No stress. Conditions are normal.
+Anantapur,Andhra Pradesh,sugarcane,harvest,24.13,23.4,50.5,34.4,66.8,74.4,1.99,Low,No stress. Conditions are normal.
+Chittoor,Andhra Pradesh,cotton,harvest,22.48,21.8,125.8,85.8,80.4,82.7,4.23,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Chittoor,Andhra Pradesh,sugarcane,harvest,22.48,21.8,125.8,85.8,80.4,82.7,3.56,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Cuddapah,Andhra Pradesh,cotton,harvest,24.2,23.9,101.6,99.6,76.6,80.0,0.52,Low,No stress. Conditions are normal.
+Cuddapah,Andhra Pradesh,sugarcane,harvest,24.2,23.9,101.6,99.6,76.6,80.0,0.46,Low,No stress. Conditions are normal.
+East Godavari,Andhra Pradesh,cotton,harvest,24.75,24.4,59.4,68.0,81.8,79.7,1.82,Low,No stress. Conditions are normal.
+East Godavari,Andhra Pradesh,sugarcane,harvest,24.75,24.4,59.4,68.0,81.8,79.7,1.53,Low,No stress. Conditions are normal.
+Guntur,Andhra Pradesh,cotton,harvest,23.98,24.2,140.2,51.8,80.5,78.0,8.97,High,HIGH waterlogging risk (88 mm more rain than normal). Ensure drainage channels are clear.
+Guntur,Andhra Pradesh,sugarcane,harvest,23.98,24.2,140.2,51.8,80.5,78.0,7.49,High,HIGH waterlogging risk (88 mm more rain than normal). Ensure drainage channels are clear.
+Hyderabad,Telangana,cotton,harvest,22.71,22.0,54.6,13.4,66.5,71.3,4.57,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Hyderabad,Telangana,sugarcane,harvest,22.71,22.0,54.6,13.4,66.5,71.3,3.86,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Karimnagar,Telangana,cotton,harvest,23.4,23.3,36.2,11.1,67.6,68.1,2.56,Low,No stress. Conditions are normal.
+Karimnagar,Telangana,sugarcane,harvest,23.4,23.3,36.2,11.1,67.6,68.1,2.14,Low,No stress. Conditions are normal.
+Khammam,Telangana,cotton,harvest,23.43,23.3,172.9,36.4,79.0,77.6,10.0,High,HIGH waterlogging risk (137 mm more rain than normal). Ensure drainage channels are clear.
+Khammam,Telangana,sugarcane,harvest,23.43,23.3,172.9,36.4,79.0,77.6,10.0,High,HIGH waterlogging risk (137 mm more rain than normal). Ensure drainage channels are clear.
+Krishna,Andhra Pradesh,cotton,harvest,24.39,24.4,189.5,68.0,82.3,80.2,10.0,High,HIGH waterlogging risk (122 mm more rain than normal). Ensure drainage channels are clear.
+Krishna,Andhra Pradesh,sugarcane,harvest,24.39,24.4,189.5,68.0,82.3,80.2,10.0,High,HIGH waterlogging risk (122 mm more rain than normal). Ensure drainage channels are clear.
+Kurnool,Andhra Pradesh,cotton,harvest,24.49,23.8,49.5,24.8,67.6,73.8,3.04,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Kurnool,Andhra Pradesh,sugarcane,harvest,24.49,23.8,49.5,24.8,67.6,73.8,2.6,Low,No stress. Conditions are normal.
+Mahbubnagar,Telangana,cotton,harvest,23.53,23.0,40.5,15.2,65.7,70.9,3.01,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Mahbubnagar,Telangana,sugarcane,harvest,23.53,23.0,40.5,15.2,65.7,70.9,2.56,Low,No stress. Conditions are normal.
+Medak,Telangana,cotton,harvest,22.88,22.1,22.1,11.7,62.7,68.2,1.56,Low,No stress. Conditions are normal.
+Medak,Telangana,sugarcane,harvest,22.88,22.1,22.1,11.7,62.7,68.2,1.36,Low,No stress. Conditions are normal.
+Nalgonda,Telangana,cotton,harvest,23.55,23.8,91.4,22.2,72.9,72.7,6.95,High,HIGH waterlogging risk (69 mm more rain than normal). Ensure drainage channels are clear.
+Nalgonda,Telangana,sugarcane,harvest,23.55,23.8,91.4,22.2,72.9,72.7,5.8,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Nellore,Andhra Pradesh,cotton,harvest,26.28,25.9,194.9,221.7,77.4,79.7,5.59,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Nellore,Andhra Pradesh,sugarcane,harvest,26.28,25.9,194.9,221.7,77.4,79.7,4.68,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Nizamabad,Telangana,cotton,harvest,23.07,22.7,14.4,10.5,63.2,65.2,0.58,Low,No stress. Conditions are normal.
+Nizamabad,Telangana,sugarcane,harvest,23.07,22.7,14.4,10.5,63.2,65.2,0.51,Low,No stress. Conditions are normal.
+Prakasam,Andhra Pradesh,cotton,harvest,24.15,23.9,161.6,90.7,78.4,80.3,7.26,High,HIGH waterlogging risk (71 mm more rain than normal). Ensure drainage channels are clear.
+Prakasam,Andhra Pradesh,sugarcane,harvest,24.15,23.9,161.6,90.7,78.4,80.3,6.07,High,HIGH waterlogging risk (71 mm more rain than normal). Ensure drainage channels are clear.
+Rangareddi,Telangana,cotton,harvest,22.51,21.8,35.6,12.8,64.9,69.9,2.75,Low,No stress. Conditions are normal.
+Rangareddi,Telangana,sugarcane,harvest,22.51,21.8,35.6,12.8,64.9,69.9,2.35,Low,No stress. Conditions are normal.
+Srikakulam,Andhra Pradesh,cotton,harvest,23.87,23.3,56.3,65.5,82.0,78.3,2.04,Low,No stress. Conditions are normal.
+Srikakulam,Andhra Pradesh,sugarcane,harvest,23.87,23.3,56.3,65.5,82.0,78.3,1.72,Low,No stress. Conditions are normal.
+Vishakhapatnam,Andhra Pradesh,cotton,harvest,21.79,20.0,39.0,52.5,81.2,81.3,2.8,Low,No stress. Conditions are normal.
+Vishakhapatnam,Andhra Pradesh,sugarcane,harvest,21.79,20.0,39.0,52.5,81.2,81.3,2.37,Low,No stress. Conditions are normal.
+Vizianagaram,Andhra Pradesh,cotton,harvest,21.85,20.3,52.4,54.8,82.0,80.7,0.61,Low,No stress. Conditions are normal.
+Vizianagaram,Andhra Pradesh,sugarcane,harvest,21.85,20.3,52.4,54.8,82.0,80.7,0.54,Low,No stress. Conditions are normal.
+Warangal,Telangana,cotton,harvest,23.37,23.1,80.3,16.1,72.9,72.9,6.43,High,HIGH waterlogging risk (64 mm more rain than normal). Ensure drainage channels are clear.
+Warangal,Telangana,sugarcane,harvest,23.37,23.1,80.3,16.1,72.9,72.9,5.36,Moderate,Moderate stress. Excess rainfall — check field drainage.
+West Godavari,Andhra Pradesh,cotton,harvest,24.59,23.9,133.8,64.5,80.3,79.8,6.99,High,HIGH waterlogging risk (69 mm more rain than normal). Ensure drainage channels are clear.
+West Godavari,Andhra Pradesh,sugarcane,harvest,24.59,23.9,133.8,64.5,80.3,79.8,5.84,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Araria,Bihar,wheat,vegetative,22.71,20.8,13.3,4.1,69.8,71.9,0.93,Low,No stress. Conditions are normal.
+Aurangabad,Bihar,wheat,vegetative,21.08,20.8,22.2,2.4,73.9,61.9,1.57,Low,No stress. Conditions are normal.
+Banka,Bihar,wheat,vegetative,21.86,20.7,19.2,3.3,73.4,69.3,1.18,Low,No stress. Conditions are normal.
+Begusarai,Bihar,wheat,vegetative,21.68,21.1,12.2,1.8,74.1,64.9,0.99,Low,No stress. Conditions are normal.
+Bhabua,Bihar,wheat,vegetative,20.99,20.8,16.4,2.7,73.1,59.2,1.3,Low,No stress. Conditions are normal.
+Bhagalpur,Bihar,wheat,vegetative,22.1,21.0,13.8,2.7,72.8,68.4,0.93,Low,No stress. Conditions are normal.
+Bhojpur,Bihar,wheat,vegetative,21.03,20.7,9.1,1.6,74.8,62.1,0.94,Low,No stress. Conditions are normal.
+Buxar,Bihar,wheat,vegetative,21.03,20.7,9.1,1.6,74.8,62.1,0.94,Low,No stress. Conditions are normal.
+Darbhanga,Bihar,wheat,vegetative,21.8,21.2,11.1,1.8,73.5,64.1,0.95,Low,No stress. Conditions are normal.
+Gaya,Bihar,wheat,vegetative,20.92,20.0,22.4,3.6,71.3,65.6,1.37,Low,No stress. Conditions are normal.
+Gopalganj,Bihar,wheat,vegetative,21.33,20.5,1.7,1.3,73.5,62.3,0.56,Low,No stress. Conditions are normal.
+Jamui,Bihar,wheat,vegetative,21.39,20.6,14.0,2.4,73.6,67.3,0.99,Low,No stress. Conditions are normal.
+Jehanabad,Bihar,wheat,vegetative,21.14,20.6,17.0,2.1,73.5,64.8,1.22,Low,No stress. Conditions are normal.
+Katihar,Bihar,wheat,vegetative,22.55,20.8,20.6,3.8,71.6,72.5,1.23,Low,No stress. Conditions are normal.
+Khagaria,Bihar,wheat,vegetative,22.1,21.0,13.8,2.7,72.8,68.4,0.93,Low,No stress. Conditions are normal.
+Kishanganj,Bihar,wheat,vegetative,22.03,20.6,13.2,5.3,68.2,69.4,0.73,Low,No stress. Conditions are normal.
+Lakhisarai,Bihar,wheat,vegetative,21.39,20.6,14.0,2.4,73.6,67.3,0.99,Low,No stress. Conditions are normal.
+Madhepura,Bihar,wheat,vegetative,22.23,20.9,11.4,2.7,72.2,68.4,0.81,Low,No stress. Conditions are normal.
+Madhubani,Bihar,wheat,vegetative,22.0,21.2,5.9,1.8,70.8,61.5,0.69,Low,No stress. Conditions are normal.
+Munger,Bihar,wheat,vegetative,21.39,20.6,14.0,2.4,73.6,67.3,0.99,Low,No stress. Conditions are normal.
+Muzaffarpur,Bihar,wheat,vegetative,21.59,21.0,9.4,1.3,73.6,63.0,0.93,Low,No stress. Conditions are normal.
+Nalanda,Bihar,wheat,vegetative,21.23,20.4,14.1,2.4,72.9,66.6,0.99,Low,No stress. Conditions are normal.
+Nawada,Bihar,wheat,vegetative,21.23,20.4,14.1,2.4,72.9,66.6,0.99,Low,No stress. Conditions are normal.
+Pashchim Champaran,Bihar,wheat,vegetative,21.38,20.5,3.2,1.9,76.4,62.5,0.72,Low,No stress. Conditions are normal.
+Patna,Bihar,wheat,vegetative,21.21,20.7,10.4,1.5,74.6,63.5,0.97,Low,No stress. Conditions are normal.
+Purba Champaran,Bihar,wheat,vegetative,21.58,20.8,2.9,1.6,73.4,62.7,0.59,Low,No stress. Conditions are normal.
+Purnia,Bihar,wheat,vegetative,22.71,20.8,13.3,4.1,69.8,71.9,0.93,Low,No stress. Conditions are normal.
+Rohtas,Bihar,wheat,vegetative,20.99,20.8,16.4,2.7,73.1,59.2,1.3,Low,No stress. Conditions are normal.
+Saharsa,Bihar,wheat,vegetative,22.23,20.9,11.4,2.7,72.2,68.4,0.81,Low,No stress. Conditions are normal.
+Samastipur,Bihar,wheat,vegetative,21.59,21.0,9.4,1.3,73.6,63.0,0.93,Low,No stress. Conditions are normal.
+Saran,Bihar,wheat,vegetative,21.52,20.8,6.1,1.3,72.9,62.4,0.76,Low,No stress. Conditions are normal.
+Sheikhpura,Bihar,wheat,vegetative,21.23,20.4,14.1,2.4,72.9,66.6,0.99,Low,No stress. Conditions are normal.
+Sheohar,Bihar,wheat,vegetative,21.82,21.0,4.2,1.6,72.7,62.8,0.63,Low,No stress. Conditions are normal.
+Sitamarhi,Bihar,wheat,vegetative,21.82,21.0,4.2,1.6,72.7,62.8,0.63,Low,No stress. Conditions are normal.
+Siwan,Bihar,wheat,vegetative,21.31,20.6,4.0,1.3,72.8,61.8,0.66,Low,No stress. Conditions are normal.
+Supaul,Bihar,wheat,vegetative,22.23,20.9,11.4,2.7,72.2,68.4,0.81,Low,No stress. Conditions are normal.
+Vaishali,Bihar,wheat,vegetative,21.59,21.0,9.4,1.3,73.6,63.0,0.93,Low,No stress. Conditions are normal.
+Chandigarh,Chandigarh,wheat,vegetative,21.46,18.9,0.0,5.9,28.0,43.4,2.16,Low,No stress. Conditions are normal.
+Bastar,Chhattisgarh,wheat,vegetative,19.99,19.3,28.5,15.1,81.3,80.6,0.86,Low,No stress. Conditions are normal.
+Bilaspur,Chhattisgarh,wheat,vegetative,20.43,20.1,9.6,8.4,69.2,64.1,0.31,Low,No stress. Conditions are normal.
+Dantewada,Chhattisgarh,wheat,vegetative,22.44,21.6,33.4,24.4,76.7,78.6,0.75,Low,No stress. Conditions are normal.
+Dhamtari,Chhattisgarh,wheat,vegetative,20.8,20.2,24.6,9.6,77.8,76.4,0.95,Low,No stress. Conditions are normal.
+Durg,Chhattisgarh,wheat,vegetative,21.34,20.6,15.7,8.1,75.5,74.6,0.56,Low,No stress. Conditions are normal.
+Janjgir-Champa,Chhattisgarh,wheat,vegetative,21.46,20.4,16.5,8.1,74.4,72.3,0.69,Low,No stress. Conditions are normal.
+Jashpur,Chhattisgarh,wheat,vegetative,18.9,18.0,35.2,7.2,77.0,70.5,1.9,Low,No stress. Conditions are normal.
+Kanker,Chhattisgarh,wheat,vegetative,20.54,19.7,24.4,11.6,77.7,78.2,0.86,Low,No stress. Conditions are normal.
+Kawardha,Chhattisgarh,wheat,vegetative,21.11,20.8,9.4,8.1,67.6,64.3,0.24,Low,No stress. Conditions are normal.
+Korba,Chhattisgarh,wheat,vegetative,20.56,19.9,15.9,8.4,73.1,69.6,0.64,Low,No stress. Conditions are normal.
+Koriya,Chhattisgarh,wheat,vegetative,19.19,18.8,22.4,6.9,73.0,63.8,1.24,Low,No stress. Conditions are normal.
+Mahasamund,Chhattisgarh,wheat,vegetative,21.47,20.5,22.0,8.1,77.2,74.8,0.98,Low,No stress. Conditions are normal.
+Raigarh,Chhattisgarh,wheat,vegetative,21.47,20.7,33.9,7.6,75.3,71.6,1.68,Low,No stress. Conditions are normal.
+Raipur,Chhattisgarh,wheat,vegetative,21.14,20.5,19.6,7.8,77.5,75.0,0.82,Low,No stress. Conditions are normal.
+Raj Nandgaon,Chhattisgarh,wheat,vegetative,21.66,20.8,12.4,8.6,72.6,72.2,0.34,Low,No stress. Conditions are normal.
+Surguja,Chhattisgarh,wheat,vegetative,19.35,19.3,41.3,6.9,72.7,63.8,2.22,Low,No stress. Conditions are normal.
+Delhi,Delhi,wheat,vegetative,22.1,20.2,0.0,3.7,37.7,39.9,0.84,Low,No stress. Conditions are normal.
+Ahmadabad,Gujarat,wheat,vegetative,24.64,24.3,0.0,3.8,53.4,52.1,0.52,Low,No stress. Conditions are normal.
+Amreli,Gujarat,wheat,vegetative,26.22,24.7,0.0,6.7,41.6,49.4,1.54,Low,No stress. Conditions are normal.
+Anand,Gujarat,wheat,vegetative,24.64,24.3,0.0,3.8,53.4,52.1,0.52,Low,No stress. Conditions are normal.
+Banas Kantha,Gujarat,wheat,vegetative,26.23,24.1,0.0,4.7,29.6,35.2,1.24,Low,No stress. Conditions are normal.
+Bharuch,Gujarat,wheat,vegetative,25.03,24.7,0.0,4.7,51.5,51.4,0.57,Low,No stress. Conditions are normal.
+Bhavnagar,Gujarat,wheat,vegetative,25.99,25.1,0.2,5.9,51.3,55.1,1.03,Low,No stress. Conditions are normal.
+Dahod,Gujarat,wheat,vegetative,23.06,23.7,0.0,5.3,56.1,48.1,1.07,Low,No stress. Conditions are normal.
+Gandhinagar,Gujarat,wheat,vegetative,24.4,24.1,0.0,3.5,49.5,45.8,0.56,Low,No stress. Conditions are normal.
+Jamnagar,Gujarat,wheat,vegetative,27.17,25.4,0.9,8.1,47.8,54.5,1.54,Low,No stress. Conditions are normal.
+Junagadh,Gujarat,wheat,vegetative,27.17,25.4,1.8,7.9,48.1,55.6,1.48,Low,No stress. Conditions are normal.
+Kachchh,Gujarat,wheat,vegetative,26.71,24.6,0.2,7.0,34.2,40.1,1.48,Low,No stress. Conditions are normal.
+Kheda,Gujarat,wheat,vegetative,23.52,23.8,0.0,3.5,54.8,48.6,0.68,Low,No stress. Conditions are normal.
+Mahesana,Gujarat,wheat,vegetative,24.94,24.1,0.0,3.5,43.5,41.5,0.58,Low,No stress. Conditions are normal.
+Narmada,Gujarat,wheat,vegetative,23.65,24.4,0.4,9.7,60.0,52.8,1.49,Low,No stress. Conditions are normal.
+Navsari,Gujarat,wheat,vegetative,25.1,25.4,1.2,8.8,56.4,54.4,1.0,Low,No stress. Conditions are normal.
+Panch Mahals,Gujarat,wheat,vegetative,23.06,23.7,0.0,5.3,56.1,48.1,1.07,Low,No stress. Conditions are normal.
+Patan,Gujarat,wheat,vegetative,26.37,24.3,0.0,5.0,33.3,38.2,1.21,Low,No stress. Conditions are normal.
+Porbandar,Gujarat,wheat,vegetative,27.53,25.8,1.3,7.8,45.1,52.3,1.5,Low,No stress. Conditions are normal.
+Rajkot,Gujarat,wheat,vegetative,26.51,24.5,0.2,7.5,39.9,47.1,1.63,Low,No stress. Conditions are normal.
+Sabar Kantha,Gujarat,wheat,vegetative,23.67,23.7,0.0,3.5,49.6,44.0,0.6,Low,No stress. Conditions are normal.
+Surat,Gujarat,wheat,vegetative,25.1,25.4,1.2,8.8,56.4,54.4,1.0,Low,No stress. Conditions are normal.
+Surendranagar,Gujarat,wheat,vegetative,26.14,24.3,0.0,5.8,38.7,43.8,1.28,Low,No stress. Conditions are normal.
+The Dangs,Gujarat,wheat,vegetative,23.36,23.9,1.4,12.6,59.5,55.1,1.53,Low,No stress. Conditions are normal.
+Vadodara,Gujarat,wheat,vegetative,23.89,24.3,0.0,7.3,56.3,50.2,1.14,Low,No stress. Conditions are normal.
+Valsad,Gujarat,wheat,vegetative,25.03,25.3,2.6,11.4,56.8,55.9,1.07,Low,No stress. Conditions are normal.
+Ambala,Haryana,wheat,vegetative,21.46,18.9,0.0,5.9,28.0,43.4,2.16,Low,No stress. Conditions are normal.
+Bhiwani,Haryana,wheat,vegetative,22.69,20.8,0.0,3.7,33.7,34.8,0.75,Low,No stress. Conditions are normal.
+Faridabad,Haryana,wheat,vegetative,21.69,20.3,0.0,4.0,44.2,42.0,0.71,Low,No stress. Conditions are normal.
+Fatehabad,Haryana,wheat,vegetative,22.87,20.5,0.0,4.0,29.0,33.4,1.1,Low,No stress. Conditions are normal.
+Gurgaon,Haryana,wheat,vegetative,22.18,20.5,0.0,4.0,39.1,38.9,0.68,Low,No stress. Conditions are normal.
+Hisar,Haryana,wheat,vegetative,23.02,20.8,0.0,3.6,30.7,33.3,0.91,Low,No stress. Conditions are normal.
+Jhajjar,Haryana,wheat,vegetative,22.1,20.2,0.0,3.7,37.7,39.9,0.84,Low,No stress. Conditions are normal.
+Jind,Haryana,wheat,vegetative,22.34,19.9,0.0,4.0,30.3,37.6,1.33,Low,No stress. Conditions are normal.
+Kaithal,Haryana,wheat,vegetative,22.13,19.5,0.0,4.6,28.8,40.1,1.73,Low,No stress. Conditions are normal.
+Karnal,Haryana,wheat,vegetative,21.68,19.3,0.0,4.0,33.4,43.2,1.51,Low,No stress. Conditions are normal.
+Kurukshetra,Haryana,wheat,vegetative,21.72,19.1,0.0,4.7,30.8,45.3,1.97,Low,No stress. Conditions are normal.
+Mahendragarh,Haryana,wheat,vegetative,22.6,20.8,0.0,3.9,34.7,34.7,0.69,Low,No stress. Conditions are normal.
+Panchkula,Haryana,wheat,vegetative,21.46,18.9,0.0,5.9,28.0,43.4,2.16,Low,No stress. Conditions are normal.
+Panipat,Haryana,wheat,vegetative,21.68,19.3,0.0,4.0,33.4,43.2,1.51,Low,No stress. Conditions are normal.
+Rewari,Haryana,wheat,vegetative,22.6,20.8,0.0,3.9,34.7,34.7,0.69,Low,No stress. Conditions are normal.
+Rohtak,Haryana,wheat,vegetative,22.63,20.4,0.0,4.0,32.0,36.2,1.07,Low,No stress. Conditions are normal.
+Sirsa,Haryana,wheat,vegetative,23.3,20.8,0.0,4.5,28.2,31.5,1.09,Low,No stress. Conditions are normal.
+Sonepat,Haryana,wheat,vegetative,21.99,19.8,0.0,3.7,35.1,41.2,1.18,Low,No stress. Conditions are normal.
+Yamuna Nagar,Haryana,wheat,vegetative,19.32,16.8,0.0,5.9,33.6,47.9,2.08,Low,No stress. Conditions are normal.
+Bilaspur,Himachal Pradesh,wheat,vegetative,15.84,14.7,0.0,10.0,32.4,42.8,2.04,Low,No stress. Conditions are normal.
+Chamba,Himachal Pradesh,wheat,vegetative,9.47,7.5,3.4,17.3,37.8,46.8,2.46,Low,No stress. Conditions are normal.
+Hamirpur,Himachal Pradesh,wheat,vegetative,21.16,19.0,0.0,8.6,25.8,40.6,2.36,Low,No stress. Conditions are normal.
+Kangra,Himachal Pradesh,wheat,vegetative,17.28,15.7,0.0,12.2,28.9,41.2,2.48,Low,No stress. Conditions are normal.
+Kinnaur,Himachal Pradesh,wheat,vegetative,0.32,-2.0,2.7,9.4,51.2,52.8,1.18,Low,No stress. Conditions are normal.
+Kullu,Himachal Pradesh,wheat,vegetative,-1.34,-4.4,4.0,11.1,52.3,62.1,1.95,Low,No stress. Conditions are normal.
+Lahul and Spiti,Himachal Pradesh,wheat,vegetative,-8.68,-11.7,6.9,13.2,55.4,66.0,1.92,Low,No stress. Conditions are normal.
+Mandi,Himachal Pradesh,wheat,vegetative,15.84,14.7,0.0,10.0,32.4,42.8,2.04,Low,No stress. Conditions are normal.
+Shimla,Himachal Pradesh,wheat,vegetative,13.59,10.5,0.1,7.4,41.7,49.0,1.78,Low,No stress. Conditions are normal.
+Sirmaur,Himachal Pradesh,wheat,vegetative,19.32,16.8,0.0,5.9,33.6,47.9,2.08,Low,No stress. Conditions are normal.
+Solan,Himachal Pradesh,wheat,vegetative,19.54,16.3,0.0,7.7,27.8,44.3,2.54,Low,No stress. Conditions are normal.
+Una,Himachal Pradesh,wheat,vegetative,21.16,19.0,0.0,8.6,25.8,40.6,2.36,Low,No stress. Conditions are normal.
+Anantnag,Jammu and Kashmir,wheat,vegetative,-3.22,-4.5,26.0,32.0,52.6,56.7,1.14,Low,No stress. Conditions are normal.
+Budgam,Jammu and Kashmir,wheat,vegetative,3.26,4.8,32.1,35.8,46.2,42.3,1.0,Low,No stress. Conditions are normal.
+Baramulla,Jammu and Kashmir,wheat,vegetative,1.49,4.2,71.9,37.0,56.8,45.9,3.08,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; excess rainfall — check field drainage; high humidity — watch for fungal disease.
+Doda,Jammu and Kashmir,wheat,vegetative,3.37,2.5,15.1,28.8,41.2,46.5,2.01,Low,No stress. Conditions are normal.
+Jammu,Jammu and Kashmir,wheat,vegetative,21.11,18.9,0.1,13.7,24.0,36.6,2.75,Low,No stress. Conditions are normal.
+Kathua,Jammu and Kashmir,wheat,vegetative,17.53,15.7,0.6,15.2,27.3,39.5,2.77,Low,No stress. Conditions are normal.
+Kupwara,Jammu and Kashmir,wheat,vegetative,1.49,4.2,71.9,37.0,56.8,45.9,3.08,Moderate,Moderate stress. Below-normal temperature — watch for cold damage; excess rainfall — check field drainage; high humidity — watch for fungal disease.
+Pulwama,Jammu and Kashmir,wheat,vegetative,3.26,4.8,32.1,35.8,46.2,42.3,1.0,Low,No stress. Conditions are normal.
+Poonch,Jammu and Kashmir,wheat,vegetative,13.86,10.2,8.2,25.6,32.7,43.9,3.26,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
+Rajauri,Jammu and Kashmir,wheat,vegetative,13.86,10.2,8.2,25.6,32.7,43.9,3.26,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
+Srinagar,Jammu and Kashmir,wheat,vegetative,3.26,4.8,32.1,35.8,46.2,42.3,1.0,Low,No stress. Conditions are normal.
+Udhampur,Jammu and Kashmir,wheat,vegetative,16.66,14.3,2.4,21.5,28.0,39.2,3.26,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; rainfall deficit — consider supplemental irrigation; low humidity — increase irrigation frequency.
+Bokaro,Jharkhand,wheat,vegetative,20.95,20.0,34.0,7.2,79.9,72.9,1.86,Low,No stress. Conditions are normal.
+Chatra,Jharkhand,wheat,vegetative,20.11,19.1,17.2,4.8,72.7,67.8,1.0,Low,No stress. Conditions are normal.
+Deoghar,Jharkhand,wheat,vegetative,21.34,20.1,30.6,4.5,76.8,72.1,1.78,Low,No stress. Conditions are normal.
+Dhanbad,Jharkhand,wheat,vegetative,20.73,19.7,28.1,5.7,77.9,72.0,1.59,Low,No stress. Conditions are normal.
+Dumka,Jharkhand,wheat,vegetative,22.0,20.5,40.4,5.9,76.3,73.7,2.19,Low,No stress. Conditions are normal.
+Garhwa,Jharkhand,wheat,vegetative,20.11,19.8,44.8,5.7,72.7,64.5,2.48,Low,No stress. Conditions are normal.
+Giridih,Jharkhand,wheat,vegetative,20.83,19.7,17.1,3.9,75.6,70.4,1.08,Low,No stress. Conditions are normal.
+Godda,Jharkhand,wheat,vegetative,22.38,20.8,34.5,4.4,72.7,71.9,1.9,Low,No stress. Conditions are normal.
+Gumla,Jharkhand,wheat,vegetative,19.05,18.1,24.7,7.0,78.3,71.5,1.36,Low,No stress. Conditions are normal.
+Hazaribag,Jharkhand,wheat,vegetative,20.19,19.1,18.3,5.1,75.7,70.7,1.06,Low,No stress. Conditions are normal.
+Jamtara,Jharkhand,wheat,vegetative,21.52,20.3,36.7,6.6,78.0,73.2,1.99,Low,No stress. Conditions are normal.
+Koderma,Jharkhand,wheat,vegetative,20.74,19.7,15.0,3.6,73.0,68.2,0.95,Low,No stress. Conditions are normal.
+Latehar,Jharkhand,wheat,vegetative,19.09,18.1,24.2,6.3,75.2,68.5,1.37,Low,No stress. Conditions are normal.
+Lohardaga,Jharkhand,wheat,vegetative,19.09,18.1,24.2,6.3,75.2,68.5,1.37,Low,No stress. Conditions are normal.
+Pakur,Jharkhand,wheat,vegetative,22.0,20.5,40.4,5.9,76.3,73.7,2.19,Low,No stress. Conditions are normal.
+Palamu,Jharkhand,wheat,vegetative,20.17,19.9,28.9,5.1,72.5,64.7,1.63,Low,No stress. Conditions are normal.
+Pashchim Singhbhum,Jharkhand,wheat,vegetative,20.76,20.2,27.5,9.9,80.5,71.4,1.38,Low,No stress. Conditions are normal.
+Purba Singhbhum,Jharkhand,wheat,vegetative,21.3,20.5,30.5,12.5,81.7,73.8,1.39,Low,No stress. Conditions are normal.
+Ranchi,Jharkhand,wheat,vegetative,20.46,19.8,31.7,8.1,79.8,71.6,1.69,Low,No stress. Conditions are normal.
+Sahibganj,Jharkhand,wheat,vegetative,22.38,20.8,34.5,4.4,72.7,71.9,1.9,Low,No stress. Conditions are normal.
+Saraikela Kharsawan,Jharkhand,wheat,vegetative,21.2,20.3,33.5,9.3,81.3,73.6,1.74,Low,No stress. Conditions are normal.
+Simdega,Jharkhand,wheat,vegetative,20.43,19.8,23.7,7.6,77.7,71.6,1.2,Low,No stress. Conditions are normal.
+Bagalkot,Karnataka,sugarcane,grain_filling,23.9,23.3,18.7,22.4,57.9,64.9,0.74,Low,No stress. Conditions are normal.
+Bangalore Rural,Karnataka,sugarcane,grain_filling,21.41,21.1,67.0,54.7,79.1,79.0,0.34,Low,No stress. Conditions are normal.
+Bangalore Urban,Karnataka,sugarcane,grain_filling,21.41,21.1,67.0,54.7,79.1,79.0,0.34,Low,No stress. Conditions are normal.
+Belgaum,Karnataka,sugarcane,grain_filling,23.45,22.8,17.1,22.1,58.9,66.6,0.87,Low,No stress. Conditions are normal.
+Bellary,Karnataka,sugarcane,grain_filling,24.25,23.0,27.2,32.1,60.4,70.8,1.11,Low,No stress. Conditions are normal.
+Bidar,Karnataka,sugarcane,grain_filling,22.77,21.9,11.8,12.5,62.6,67.6,0.48,Low,No stress. Conditions are normal.
+Bijapur,Karnataka,sugarcane,grain_filling,23.92,23.4,14.7,14.9,58.5,64.5,0.49,Low,No stress. Conditions are normal.
+Chamrajnagar,Karnataka,sugarcane,grain_filling,22.34,21.7,76.8,73.1,78.8,79.6,0.21,Low,No stress. Conditions are normal.
+Chikmagalur,Karnataka,sugarcane,grain_filling,21.95,20.8,47.4,58.9,77.4,82.1,1.03,Low,No stress. Conditions are normal.
+Chitradurga,Karnataka,sugarcane,grain_filling,23.13,22.1,28.7,42.3,66.4,74.5,1.36,Low,No stress. Conditions are normal.
+Dakshin Kannad,Karnataka,sugarcane,grain_filling,26.02,26.0,80.0,79.6,73.8,77.0,0.24,Low,No stress. Conditions are normal.
+Davanagere,Karnataka,sugarcane,grain_filling,23.73,22.7,29.6,38.1,64.6,73.0,1.13,Low,No stress. Conditions are normal.
+Dharwad,Karnataka,sugarcane,grain_filling,23.54,22.4,20.4,27.7,61.7,71.4,1.17,Low,No stress. Conditions are normal.
+Gadag,Karnataka,sugarcane,grain_filling,23.59,23.0,19.0,28.3,61.1,68.0,1.02,Low,No stress. Conditions are normal.
+Gulbarga,Karnataka,sugarcane,grain_filling,23.79,23.6,20.7,14.3,60.9,65.0,0.47,Low,No stress. Conditions are normal.
+Hassan,Karnataka,sugarcane,grain_filling,21.43,20.8,58.8,50.8,78.3,80.1,0.39,Low,No stress. Conditions are normal.
+Haveri,Karnataka,sugarcane,grain_filling,23.73,22.7,29.6,38.1,64.6,73.0,1.13,Low,No stress. Conditions are normal.
+Kodagu,Karnataka,sugarcane,grain_filling,22.76,22.3,81.5,86.6,82.6,84.2,0.42,Low,No stress. Conditions are normal.
+Kolar,Karnataka,sugarcane,grain_filling,21.61,21.0,88.0,68.3,77.8,81.1,0.8,Low,No stress. Conditions are normal.
+Koppal,Karnataka,sugarcane,grain_filling,24.17,23.2,24.3,26.5,59.4,68.7,0.87,Low,No stress. Conditions are normal.
+Mandya,Karnataka,sugarcane,grain_filling,21.77,22.1,75.1,55.0,79.9,78.0,0.65,Low,No stress. Conditions are normal.
+Mysore,Karnataka,sugarcane,grain_filling,22.03,21.5,91.6,80.6,82.7,83.4,0.38,Low,No stress. Conditions are normal.
+Raichur,Karnataka,sugarcane,grain_filling,24.35,23.9,26.8,18.0,61.4,67.2,0.68,Low,No stress. Conditions are normal.
+Shimoga,Karnataka,sugarcane,grain_filling,24.27,22.9,62.3,51.2,73.8,81.0,0.93,Low,No stress. Conditions are normal.
+Tumkur,Karnataka,sugarcane,grain_filling,22.15,21.6,47.6,45.8,71.5,76.1,0.43,Low,No stress. Conditions are normal.
+Udupi,Karnataka,sugarcane,grain_filling,25.44,24.6,73.7,64.9,71.8,77.3,0.7,Low,No stress. Conditions are normal.
+Uttar Kannand,Karnataka,sugarcane,grain_filling,25.0,23.5,47.8,32.6,70.2,82.6,1.42,Low,No stress. Conditions are normal.
+Anuppur,Madhya Pradesh,wheat,vegetative,19.4,19.0,12.3,8.1,70.5,64.4,0.52,Low,No stress. Conditions are normal.
+Ashoknagar,Madhya Pradesh,wheat,vegetative,20.2,20.6,0.7,12.1,63.3,54.8,1.68,Low,No stress. Conditions are normal.
+Balaghat,Madhya Pradesh,wheat,vegetative,20.35,20.3,10.1,8.4,70.1,64.0,0.33,Low,No stress. Conditions are normal.
+Barwani,Madhya Pradesh,wheat,vegetative,21.77,22.8,0.1,12.0,64.6,54.7,1.96,Low,No stress. Conditions are normal.
+Betul,Madhya Pradesh,wheat,vegetative,20.16,20.8,0.7,10.3,66.8,59.2,1.52,Low,No stress. Conditions are normal.
+Bhind,Madhya Pradesh,wheat,vegetative,21.37,21.1,0.0,6.0,52.5,45.2,0.96,Low,No stress. Conditions are normal.
+Bhopal,Madhya Pradesh,wheat,vegetative,19.8,20.6,0.8,10.9,68.1,58.0,1.72,Low,No stress. Conditions are normal.
+Burhanpur,Madhya Pradesh,wheat,vegetative,21.41,22.2,0.2,14.6,68.3,61.1,2.08,Low,No stress. Conditions are normal.
+Chhatarpur,Madhya Pradesh,wheat,vegetative,20.71,20.8,0.4,6.0,63.2,55.5,0.92,Low,No stress. Conditions are normal.
+Chhindwara,Madhya Pradesh,wheat,vegetative,19.69,20.3,1.4,10.6,68.4,61.0,1.46,Low,No stress. Conditions are normal.
+Damoh,Madhya Pradesh,wheat,vegetative,20.01,20.2,2.6,7.2,67.5,59.9,0.83,Low,No stress. Conditions are normal.
+Datia,Madhya Pradesh,wheat,vegetative,21.43,21.3,0.0,6.3,54.9,47.1,1.0,Low,No stress. Conditions are normal.
+Dewas,Madhya Pradesh,wheat,vegetative,20.69,22.1,0.1,12.9,68.5,56.4,2.25,Low,No stress. Conditions are normal.
+Dhar,Madhya Pradesh,wheat,vegetative,21.39,22.7,0.0,10.5,63.7,52.4,1.94,Low,No stress. Conditions are normal.
+Dindori,Madhya Pradesh,wheat,vegetative,19.24,18.6,9.9,7.8,69.3,64.1,0.41,Low,No stress. Conditions are normal.
+East Nimar,Madhya Pradesh,wheat,vegetative,20.94,22.5,0.2,12.9,68.5,57.7,2.25,Low,No stress. Conditions are normal.
+Guna,Madhya Pradesh,wheat,vegetative,19.89,20.4,0.4,10.6,64.1,53.6,1.65,Low,No stress. Conditions are normal.
+Gwalior,Madhya Pradesh,wheat,vegetative,21.32,21.2,0.0,7.4,53.6,45.1,1.14,Low,No stress. Conditions are normal.
+Harda,Madhya Pradesh,wheat,vegetative,20.94,22.5,0.2,12.9,68.5,57.7,2.25,Low,No stress. Conditions are normal.
+Hoshangabad,Madhya Pradesh,wheat,vegetative,20.55,21.7,0.9,10.0,65.0,57.2,1.62,Low,No stress. Conditions are normal.
+Indore,Madhya Pradesh,wheat,vegetative,20.8,22.2,0.0,11.4,67.0,54.3,2.11,Low,No stress. Conditions are normal.
+Jabalpur,Madhya Pradesh,wheat,vegetative,19.55,20.0,9.3,6.5,72.4,63.1,0.62,Low,No stress. Conditions are normal.
+Jhabua,Madhya Pradesh,wheat,vegetative,22.38,23.2,0.0,9.1,58.9,51.3,1.5,Low,No stress. Conditions are normal.
+Katni,Madhya Pradesh,wheat,vegetative,19.34,19.9,7.3,6.3,72.0,61.0,0.63,Low,No stress. Conditions are normal.
+Mandla,Madhya Pradesh,wheat,vegetative,19.3,19.8,10.2,7.7,72.2,62.7,0.63,Low,No stress. Conditions are normal.
+Mandsaur,Madhya Pradesh,wheat,vegetative,20.25,21.4,0.1,8.5,62.6,50.4,1.7,Low,No stress. Conditions are normal.
+Morena,Madhya Pradesh,wheat,vegetative,21.84,21.2,0.0,6.0,48.7,43.5,0.93,Low,No stress. Conditions are normal.
+Narsinghpur,Madhya Pradesh,wheat,vegetative,19.71,20.6,6.9,7.7,71.7,61.1,0.74,Low,No stress. Conditions are normal.
+Neemuch,Madhya Pradesh,wheat,vegetative,21.32,21.4,0.0,7.0,52.7,46.7,1.03,Low,No stress. Conditions are normal.
+Panna,Madhya Pradesh,wheat,vegetative,20.62,20.0,2.0,6.3,63.0,59.8,0.67,Low,No stress. Conditions are normal.
+Raisen,Madhya Pradesh,wheat,vegetative,20.2,21.7,1.2,9.4,69.2,56.6,1.8,Low,No stress. Conditions are normal.
+Rajgarh,Madhya Pradesh,wheat,vegetative,19.91,21.1,0.4,11.8,66.9,53.5,2.09,Low,No stress. Conditions are normal.
+Ratlam,Madhya Pradesh,wheat,vegetative,20.78,21.9,0.0,8.8,61.3,50.2,1.69,Low,No stress. Conditions are normal.
+Rewa,Madhya Pradesh,wheat,vegetative,20.57,20.7,1.4,4.0,70.8,58.4,0.78,Low,No stress. Conditions are normal.
+Sagar,Madhya Pradesh,wheat,vegetative,19.89,20.2,2.3,9.5,66.9,58.2,1.19,Low,No stress. Conditions are normal.
+Satna,Madhya Pradesh,wheat,vegetative,20.49,20.0,3.0,5.7,65.1,59.8,0.56,Low,No stress. Conditions are normal.
+Sehore,Madhya Pradesh,wheat,vegetative,20.11,21.2,0.6,12.0,68.6,56.5,2.02,Low,No stress. Conditions are normal.
+Seoni,Madhya Pradesh,wheat,vegetative,19.29,19.9,5.4,8.3,72.2,62.4,0.84,Low,No stress. Conditions are normal.
+Shahdol,Madhya Pradesh,wheat,vegetative,19.32,19.9,9.9,6.9,71.0,61.0,0.71,Low,No stress. Conditions are normal.
+Shajapur,Madhya Pradesh,wheat,vegetative,19.89,21.4,0.3,11.2,66.9,52.9,2.15,Low,No stress. Conditions are normal.
+Sheopur,Madhya Pradesh,wheat,vegetative,21.45,21.4,0.1,7.4,50.7,42.6,1.1,Low,No stress. Conditions are normal.
+Shivpuri,Madhya Pradesh,wheat,vegetative,20.49,20.9,0.1,8.3,58.4,46.4,1.45,Low,No stress. Conditions are normal.
+Sidhi,Madhya Pradesh,wheat,vegetative,19.69,19.9,12.9,6.3,71.3,59.8,0.86,Low,No stress. Conditions are normal.
+Tikamgarh,Madhya Pradesh,wheat,vegetative,21.04,20.8,0.3,8.0,58.6,54.5,1.03,Low,No stress. Conditions are normal.
+Ujjain,Madhya Pradesh,wheat,vegetative,20.03,21.5,0.1,9.7,64.7,51.7,1.94,Low,No stress. Conditions are normal.
+Umaria,Madhya Pradesh,wheat,vegetative,19.34,19.9,7.3,6.3,72.0,61.0,0.63,Low,No stress. Conditions are normal.
+Vidisha,Madhya Pradesh,wheat,vegetative,19.85,20.3,0.6,10.6,65.6,56.8,1.57,Low,No stress. Conditions are normal.
+West Nimar,Madhya Pradesh,wheat,vegetative,21.14,22.7,0.1,12.6,68.6,56.4,2.25,Low,No stress. Conditions are normal.
+Ahmednagar,Maharashtra,wheat,vegetative,22.5,21.6,0.7,20.4,58.4,64.5,2.74,Low,No stress. Conditions are normal.
+Ahmednagar,Maharashtra,sugarcane,grain_filling,22.5,21.6,0.7,20.4,58.4,64.5,1.51,Low,No stress. Conditions are normal.
+Akola,Maharashtra,wheat,vegetative,21.87,22.5,0.5,13.5,67.3,61.9,1.8,Low,No stress. Conditions are normal.
+Akola,Maharashtra,sugarcane,grain_filling,21.87,22.5,0.5,13.5,67.3,61.9,0.98,Low,No stress. Conditions are normal.
+Amravati,Maharashtra,wheat,vegetative,21.65,22.4,0.3,10.8,67.6,61.3,1.58,Low,No stress. Conditions are normal.
+Amravati,Maharashtra,sugarcane,grain_filling,21.65,22.4,0.3,10.8,67.6,61.3,0.9,Low,No stress. Conditions are normal.
+Aurangabad,Maharashtra,wheat,vegetative,21.7,22.2,1.8,21.0,66.0,61.3,2.42,Low,No stress. Conditions are normal.
+Aurangabad,Maharashtra,sugarcane,grain_filling,21.7,22.2,1.8,21.0,66.0,61.3,1.24,Low,No stress. Conditions are normal.
+Bhandara,Maharashtra,wheat,vegetative,21.84,21.6,8.9,9.5,72.1,69.4,0.2,Low,No stress. Conditions are normal.
+Bhandara,Maharashtra,sugarcane,grain_filling,21.84,21.6,8.9,9.5,72.1,69.4,0.15,Low,No stress. Conditions are normal.
+Bid,Maharashtra,wheat,vegetative,21.71,22.1,1.3,18.1,66.5,62.8,2.08,Low,No stress. Conditions are normal.
+Bid,Maharashtra,sugarcane,grain_filling,21.71,22.1,1.3,18.1,66.5,62.8,1.06,Low,No stress. Conditions are normal.
+Buldana,Maharashtra,wheat,vegetative,21.54,22.2,0.6,17.5,68.4,61.6,2.3,Low,No stress. Conditions are normal.
+Buldana,Maharashtra,sugarcane,grain_filling,21.54,22.2,0.6,17.5,68.4,61.6,1.24,Low,No stress. Conditions are normal.
+Chandrapur,Maharashtra,wheat,vegetative,22.16,22.3,12.9,10.0,74.2,70.0,0.37,Low,No stress. Conditions are normal.
+Chandrapur,Maharashtra,sugarcane,grain_filling,22.16,22.3,12.9,10.0,74.2,70.0,0.26,Low,No stress. Conditions are normal.
+Dhule,Maharashtra,wheat,vegetative,22.42,22.9,1.5,16.0,61.9,56.7,1.92,Low,No stress. Conditions are normal.
+Dhule,Maharashtra,sugarcane,grain_filling,22.42,22.9,1.5,16.0,61.9,56.7,1.02,Low,No stress. Conditions are normal.
+Garhchiroli,Maharashtra,wheat,vegetative,22.35,22.0,18.4,10.3,73.5,72.2,0.54,Low,No stress. Conditions are normal.
+Garhchiroli,Maharashtra,sugarcane,grain_filling,22.35,22.0,18.4,10.3,73.5,72.2,0.29,Low,No stress. Conditions are normal.
+Gondiya,Maharashtra,wheat,vegetative,21.84,21.6,8.9,9.5,72.1,69.4,0.2,Low,No stress. Conditions are normal.
+Gondiya,Maharashtra,sugarcane,grain_filling,21.84,21.6,8.9,9.5,72.1,69.4,0.15,Low,No stress. Conditions are normal.
+Greater Bombay,Maharashtra,wheat,vegetative,25.31,24.6,5.1,16.7,63.5,68.6,1.75,Low,No stress. Conditions are normal.
+Greater Bombay,Maharashtra,sugarcane,grain_filling,25.31,24.6,5.1,16.7,63.5,68.6,1.02,Low,No stress. Conditions are normal.
+Hingoli,Maharashtra,wheat,vegetative,22.23,22.4,2.0,13.4,65.1,63.6,1.35,Low,No stress. Conditions are normal.
+Hingoli,Maharashtra,sugarcane,grain_filling,22.23,22.4,2.0,13.4,65.1,63.6,0.66,Low,No stress. Conditions are normal.
+Jalgaon,Maharashtra,wheat,vegetative,21.55,23.1,0.6,17.5,70.5,59.0,2.72,Low,No stress. Conditions are normal.
+Jalgaon,Maharashtra,sugarcane,grain_filling,21.55,23.1,0.6,17.5,70.5,59.0,1.59,Low,No stress. Conditions are normal.
+Jalna,Maharashtra,wheat,vegetative,21.66,21.9,0.6,18.1,66.9,63.1,2.11,Low,No stress. Conditions are normal.
+Jalna,Maharashtra,sugarcane,grain_filling,21.66,21.9,0.6,18.1,66.9,63.1,1.05,Low,No stress. Conditions are normal.
+Kolhapur,Maharashtra,wheat,vegetative,23.02,22.5,10.8,16.3,63.6,68.1,1.01,Low,No stress. Conditions are normal.
+Kolhapur,Maharashtra,sugarcane,grain_filling,23.02,22.5,10.8,16.3,63.6,68.1,0.65,Low,No stress. Conditions are normal.
+Latur,Maharashtra,wheat,vegetative,22.61,21.9,4.2,13.1,61.9,65.5,1.34,Low,No stress. Conditions are normal.
+Latur,Maharashtra,sugarcane,grain_filling,22.61,21.9,4.2,13.1,61.9,65.5,0.77,Low,No stress. Conditions are normal.
+Nagpur,Maharashtra,wheat,vegetative,21.59,21.8,5.6,9.7,72.5,67.8,0.68,Low,No stress. Conditions are normal.
+Nagpur,Maharashtra,sugarcane,grain_filling,21.59,21.8,5.6,9.7,72.5,67.8,0.41,Low,No stress. Conditions are normal.
+Nanded,Maharashtra,wheat,vegetative,22.64,22.6,6.2,10.5,64.5,64.3,0.48,Low,No stress. Conditions are normal.
+Nanded,Maharashtra,sugarcane,grain_filling,22.64,22.6,6.2,10.5,64.5,64.3,0.22,Low,No stress. Conditions are normal.
+Nandurbar,Maharashtra,wheat,vegetative,22.7,23.3,0.6,12.8,60.9,55.0,1.73,Low,No stress. Conditions are normal.
+Nandurbar,Maharashtra,sugarcane,grain_filling,22.7,23.3,0.6,12.8,60.9,55.0,0.95,Low,No stress. Conditions are normal.
+Nashik,Maharashtra,wheat,vegetative,21.78,22.1,2.5,18.9,64.3,59.6,2.05,Low,No stress. Conditions are normal.
+Nashik,Maharashtra,sugarcane,grain_filling,21.78,22.1,2.5,18.9,64.3,59.6,1.05,Low,No stress. Conditions are normal.
+Osmanabad,Maharashtra,wheat,vegetative,23.36,22.3,3.9,14.6,57.6,64.2,1.81,Low,No stress. Conditions are normal.
+Osmanabad,Maharashtra,sugarcane,grain_filling,23.36,22.3,3.9,14.6,57.6,64.2,1.12,Low,No stress. Conditions are normal.
+Parbhani,Maharashtra,wheat,vegetative,22.23,22.4,2.0,13.4,65.1,63.6,1.35,Low,No stress. Conditions are normal.
+Parbhani,Maharashtra,sugarcane,grain_filling,22.23,22.4,2.0,13.4,65.1,63.6,0.66,Low,No stress. Conditions are normal.
+Pune,Maharashtra,wheat,vegetative,22.93,22.1,0.8,19.5,56.3,64.4,2.77,Low,No stress. Conditions are normal.
+Pune,Maharashtra,sugarcane,grain_filling,22.93,22.1,0.8,19.5,56.3,64.4,1.6,Low,No stress. Conditions are normal.
+Raigarh,Maharashtra,wheat,vegetative,25.05,24.6,6.3,18.7,69.8,70.2,1.44,Low,No stress. Conditions are normal.
+Raigarh,Maharashtra,sugarcane,grain_filling,25.05,24.6,6.3,18.7,69.8,70.2,0.69,Low,No stress. Conditions are normal.
+Ratnagiri,Maharashtra,wheat,vegetative,23.4,22.2,7.6,17.5,64.5,71.2,1.75,Low,No stress. Conditions are normal.
+Ratnagiri,Maharashtra,sugarcane,grain_filling,23.4,22.2,7.6,17.5,64.5,71.2,1.1,Low,No stress. Conditions are normal.
+Sangli,Maharashtra,wheat,vegetative,23.47,23.0,5.9,14.3,57.0,62.6,1.4,Low,No stress. Conditions are normal.
+Sangli,Maharashtra,sugarcane,grain_filling,23.47,23.0,5.9,14.3,57.0,62.6,0.87,Low,No stress. Conditions are normal.
+Satara,Maharashtra,wheat,vegetative,23.28,21.7,3.4,15.1,55.8,67.1,2.35,Low,No stress. Conditions are normal.
+Satara,Maharashtra,sugarcane,grain_filling,23.28,21.7,3.4,15.1,55.8,67.1,1.56,Low,No stress. Conditions are normal.
+Sindhudurg,Maharashtra,wheat,vegetative,25.98,25.4,31.1,21.5,66.4,72.3,1.05,Low,No stress. Conditions are normal.
+Sindhudurg,Maharashtra,sugarcane,grain_filling,25.98,25.4,31.1,21.5,66.4,72.3,0.72,Low,No stress. Conditions are normal.
+Solapur,Maharashtra,wheat,vegetative,23.68,23.0,3.4,15.1,56.2,62.3,1.83,Low,No stress. Conditions are normal.
+Solapur,Maharashtra,sugarcane,grain_filling,23.68,23.0,3.4,15.1,56.2,62.3,1.09,Low,No stress. Conditions are normal.
+Thane,Maharashtra,wheat,vegetative,25.78,24.9,4.4,14.9,56.0,62.8,1.79,Low,No stress. Conditions are normal.
+Thane,Maharashtra,sugarcane,grain_filling,25.78,24.9,4.4,14.9,56.0,62.8,1.1,Low,No stress. Conditions are normal.
+Wardha,Maharashtra,wheat,vegetative,21.64,21.6,3.1,9.9,68.5,66.8,0.81,Low,No stress. Conditions are normal.
+Wardha,Maharashtra,sugarcane,grain_filling,21.64,21.6,3.1,9.9,68.5,66.8,0.41,Low,No stress. Conditions are normal.
+Washim,Maharashtra,wheat,vegetative,21.8,21.9,2.4,10.2,68.7,65.6,1.0,Low,No stress. Conditions are normal.
+Washim,Maharashtra,sugarcane,grain_filling,21.8,21.9,2.4,10.2,68.7,65.6,0.52,Low,No stress. Conditions are normal.
+Yavatmal,Maharashtra,wheat,vegetative,21.66,22.2,4.2,9.9,72.2,66.7,1.0,Low,No stress. Conditions are normal.
+Yavatmal,Maharashtra,sugarcane,grain_filling,21.66,22.2,4.2,9.9,72.2,66.7,0.61,Low,No stress. Conditions are normal.
+Karaikal,Puducherry,rice,grain_filling,27.8,26.9,123.9,247.7,77.8,82.3,5.28,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Karaikal,Puducherry,sugarcane,harvest,27.8,26.9,123.9,247.7,77.8,82.3,10.0,High,HIGH drought stress (124 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Mahe,Puducherry,rice,grain_filling,28.4,27.4,87.7,116.3,68.9,75.6,1.59,Low,No stress. Conditions are normal.
+Mahe,Puducherry,sugarcane,harvest,28.4,27.4,87.7,116.3,68.9,75.6,5.37,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Puducherry,Puducherry,rice,grain_filling,27.38,26.6,163.1,267.8,77.5,81.7,4.49,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Puducherry,Puducherry,sugarcane,harvest,27.38,26.6,163.1,267.8,77.5,81.7,10.0,High,HIGH drought stress (105 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Yanam,Puducherry,rice,grain_filling,27.57,27.0,60.0,83.8,74.7,75.0,1.04,Low,No stress. Conditions are normal.
+Yanam,Puducherry,sugarcane,harvest,27.57,27.0,60.0,83.8,74.7,75.0,4.03,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Amritsar,Punjab,wheat,vegetative,22.24,19.3,0.0,7.3,25.7,38.9,2.2,Low,No stress. Conditions are normal.
+Bathinda,Punjab,wheat,vegetative,23.13,20.5,0.0,5.1,26.8,32.5,1.37,Low,No stress. Conditions are normal.
+Faridkot,Punjab,wheat,vegetative,22.9,20.0,0.0,6.0,26.0,34.5,1.7,Low,No stress. Conditions are normal.
+Fatehgarh Sahib,Punjab,wheat,vegetative,22.1,19.4,0.0,5.5,27.4,41.0,2.01,Low,No stress. Conditions are normal.
+Firozpur,Punjab,wheat,vegetative,23.29,20.4,0.0,9.5,25.6,32.3,1.95,Low,No stress. Conditions are normal.
+Gurdaspur,Punjab,wheat,vegetative,21.54,19.3,0.0,10.1,24.4,39.4,2.54,Low,No stress. Conditions are normal.
+Hoshiarpur,Punjab,wheat,vegetative,22.24,19.2,0.0,7.4,25.6,41.0,2.4,Low,No stress. Conditions are normal.
+Jalandhar,Punjab,wheat,vegetative,22.19,19.3,0.0,6.1,26.5,39.8,2.08,Low,No stress. Conditions are normal.
+Kapurthala,Punjab,wheat,vegetative,22.24,19.2,0.0,7.4,25.6,41.0,2.4,Low,No stress. Conditions are normal.
+Ludhiana,Punjab,wheat,vegetative,22.19,19.3,0.0,6.1,26.5,39.8,2.08,Low,No stress. Conditions are normal.
+Mansa,Punjab,wheat,vegetative,22.61,20.0,0.0,4.6,27.6,35.8,1.49,Low,No stress. Conditions are normal.
+Moga,Punjab,wheat,vegetative,22.6,19.6,0.0,6.7,25.7,36.7,1.98,Low,No stress. Conditions are normal.
+Muktsar,Punjab,wheat,vegetative,23.29,20.4,0.0,9.5,25.6,32.3,1.95,Low,No stress. Conditions are normal.
+Nawan Shehar,Punjab,wheat,vegetative,21.88,19.5,0.0,6.8,26.4,40.5,2.13,Low,No stress. Conditions are normal.
+Patiala,Punjab,wheat,vegetative,22.1,19.4,0.0,5.5,27.4,41.0,2.01,Low,No stress. Conditions are normal.
+Rupnagar,Punjab,wheat,vegetative,21.88,19.5,0.0,6.8,26.4,40.5,2.13,Low,No stress. Conditions are normal.
+Sangrur,Punjab,wheat,vegetative,22.37,19.5,0.0,5.2,26.8,38.0,1.82,Low,No stress. Conditions are normal.
+Ajmer,Rajasthan,wheat,vegetative,22.85,21.4,0.0,4.7,36.5,37.4,0.78,Low,No stress. Conditions are normal.
+Alwar,Rajasthan,wheat,vegetative,22.25,21.0,0.0,4.2,41.0,37.8,0.75,Low,No stress. Conditions are normal.
+Banswara,Rajasthan,wheat,vegetative,22.25,22.9,0.0,7.3,55.0,48.3,1.24,Low,No stress. Conditions are normal.
+Baran,Rajasthan,wheat,vegetative,20.31,21.2,0.1,11.4,62.5,49.2,1.98,Low,No stress. Conditions are normal.
+Barmer,Rajasthan,wheat,vegetative,25.67,23.4,0.0,5.6,25.3,30.6,1.33,Low,No stress. Conditions are normal.
+Bharatpur,Rajasthan,wheat,vegetative,21.76,20.8,0.1,4.2,45.9,40.5,0.78,Low,No stress. Conditions are normal.
+Bhilwara,Rajasthan,wheat,vegetative,22.77,21.5,0.0,5.3,39.2,39.7,0.79,Low,No stress. Conditions are normal.
+Bikaner,Rajasthan,wheat,vegetative,24.22,21.7,0.3,5.3,26.3,29.7,1.17,Low,No stress. Conditions are normal.
+Bundi,Rajasthan,wheat,vegetative,22.27,21.8,0.0,5.9,46.5,41.7,0.89,Low,No stress. Conditions are normal.
+Chittaurgarh,Rajasthan,wheat,vegetative,21.32,21.4,0.0,7.0,52.7,46.7,1.03,Low,No stress. Conditions are normal.
+Churu,Rajasthan,wheat,vegetative,23.53,21.3,0.0,4.5,29.1,31.3,0.97,Low,No stress. Conditions are normal.
+Dausa,Rajasthan,wheat,vegetative,22.64,21.1,0.0,4.8,36.8,36.8,0.74,Low,No stress. Conditions are normal.
+Dhaulpur,Rajasthan,wheat,vegetative,21.94,21.3,0.0,6.3,47.1,41.7,0.97,Low,No stress. Conditions are normal.
+Dungarpur,Rajasthan,wheat,vegetative,22.87,23.2,0.0,5.0,53.4,46.7,0.89,Low,No stress. Conditions are normal.
+Ganganagar,Rajasthan,wheat,vegetative,23.97,21.3,0.0,16.9,26.5,29.1,2.42,Low,No stress. Conditions are normal.
+Hanumangarh,Rajasthan,wheat,vegetative,23.68,21.2,0.0,6.5,28.7,30.9,1.22,Low,No stress. Conditions are normal.
+Jaipur,Rajasthan,wheat,vegetative,22.52,20.9,0.0,4.2,34.9,35.3,0.71,Low,No stress. Conditions are normal.
+Jaisalmer,Rajasthan,wheat,vegetative,25.67,22.7,0.2,4.5,22.3,27.1,1.25,Low,No stress. Conditions are normal.
+Jalor,Rajasthan,wheat,vegetative,25.59,22.9,0.0,3.8,28.5,36.4,1.39,Low,No stress. Conditions are normal.
+Jhalawar,Rajasthan,wheat,vegetative,20.16,21.6,0.2,10.5,66.2,49.7,2.16,Low,No stress. Conditions are normal.
+Jhunjhunun,Rajasthan,wheat,vegetative,22.73,20.8,0.0,3.6,32.2,32.9,0.71,Low,No stress. Conditions are normal.
+Jodhpur,Rajasthan,wheat,vegetative,24.57,22.2,0.2,3.0,26.2,31.3,1.03,Low,No stress. Conditions are normal.
+Karauli,Rajasthan,wheat,vegetative,21.91,21.3,0.0,5.9,46.2,40.5,0.95,Low,No stress. Conditions are normal.
+Kota,Rajasthan,wheat,vegetative,20.52,21.7,0.2,9.4,63.3,47.3,1.94,Low,No stress. Conditions are normal.
+Nagaur,Rajasthan,wheat,vegetative,23.08,21.2,0.0,3.6,30.7,33.5,0.87,Low,No stress. Conditions are normal.
+Pali,Rajasthan,wheat,vegetative,23.46,21.7,0.0,3.5,33.1,35.7,0.83,Low,No stress. Conditions are normal.
+Rajsamand,Rajasthan,wheat,vegetative,23.0,20.9,0.0,4.1,35.5,38.0,0.94,Low,No stress. Conditions are normal.
+Sawai Madhopur,Rajasthan,wheat,vegetative,22.02,21.4,0.0,6.5,47.1,43.2,0.95,Low,No stress. Conditions are normal.
+Sikar,Rajasthan,wheat,vegetative,22.64,20.8,0.0,3.9,31.7,33.6,0.82,Low,No stress. Conditions are normal.
+Sirohi,Rajasthan,wheat,vegetative,25.59,22.9,0.0,3.8,28.5,36.4,1.39,Low,No stress. Conditions are normal.
+Tonk,Rajasthan,wheat,vegetative,22.63,21.5,0.0,5.3,40.9,39.7,0.78,Low,No stress. Conditions are normal.
+Udaipur,Rajasthan,wheat,vegetative,23.15,21.4,0.0,4.7,38.7,40.0,0.86,Low,No stress. Conditions are normal.
+Ariyalur,Tamil Nadu,rice,grain_filling,26.36,25.5,122.5,245.0,80.9,85.9,5.24,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Ariyalur,Tamil Nadu,sugarcane,harvest,26.36,25.5,122.5,245.0,80.9,85.9,10.0,High,HIGH drought stress (123 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Chennai,Tamil Nadu,rice,grain_filling,26.27,25.7,137.6,286.2,79.7,82.3,6.14,High,HIGH drought stress (149 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Chennai,Tamil Nadu,sugarcane,harvest,26.27,25.7,137.6,286.2,79.7,82.3,10.0,High,HIGH drought stress (149 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Coimbatore,Tamil Nadu,rice,grain_filling,23.73,22.8,159.8,115.2,80.7,83.7,1.16,Low,No stress. Conditions are normal.
+Coimbatore,Tamil Nadu,sugarcane,harvest,23.73,22.8,159.8,115.2,80.7,83.7,4.02,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Cuddalore,Tamil Nadu,rice,grain_filling,26.04,25.4,125.0,245.2,80.4,85.2,5.11,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Cuddalore,Tamil Nadu,sugarcane,harvest,26.04,25.4,125.0,245.2,80.4,85.2,10.0,High,HIGH drought stress (120 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Dharmapuri,Tamil Nadu,rice,grain_filling,22.42,21.9,113.9,92.1,80.7,82.5,0.59,Low,No stress. Conditions are normal.
+Dharmapuri,Tamil Nadu,sugarcane,harvest,22.42,21.9,113.9,92.1,80.7,82.5,1.99,Low,No stress. Conditions are normal.
+Dindigul,Tamil Nadu,rice,grain_filling,24.19,23.2,245.2,127.1,79.4,82.1,2.63,Low,No stress. Conditions are normal.
+Dindigul,Tamil Nadu,sugarcane,harvest,24.19,23.2,245.2,127.1,79.4,82.1,10.0,High,HIGH waterlogging risk (118 mm more rain than normal). Ensure drainage channels are clear.
+Erode,Tamil Nadu,rice,grain_filling,24.32,23.7,122.7,102.4,76.8,79.7,0.62,Low,No stress. Conditions are normal.
+Erode,Tamil Nadu,sugarcane,harvest,24.32,23.7,122.7,102.4,76.8,79.7,1.96,Low,No stress. Conditions are normal.
+Kancheepuram,Tamil Nadu,rice,grain_filling,26.77,26.1,153.5,287.9,78.6,82.0,5.63,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Kancheepuram,Tamil Nadu,sugarcane,harvest,26.77,26.1,153.5,287.9,78.6,82.0,10.0,High,HIGH drought stress (134 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Kanniyakumari,Tamil Nadu,rice,grain_filling,26.03,24.4,125.7,215.1,83.0,87.3,4.0,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Kanniyakumari,Tamil Nadu,sugarcane,harvest,26.03,24.4,125.7,215.1,83.0,87.3,10.0,High,HIGH drought stress (89 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Karur,Tamil Nadu,rice,grain_filling,25.47,24.7,210.8,138.8,78.9,81.6,1.68,Low,No stress. Conditions are normal.
+Karur,Tamil Nadu,sugarcane,harvest,25.47,24.7,210.8,138.8,78.9,81.6,6.27,High,HIGH waterlogging risk (72 mm more rain than normal). Ensure drainage channels are clear.
+Madurai,Tamil Nadu,rice,grain_filling,25.29,24.6,242.3,172.7,82.0,84.4,1.59,Low,No stress. Conditions are normal.
+Madurai,Tamil Nadu,sugarcane,harvest,25.29,24.6,242.3,172.7,82.0,84.4,6.03,High,HIGH waterlogging risk (70 mm more rain than normal). Ensure drainage channels are clear.
+Nagapattinam,Tamil Nadu,rice,grain_filling,27.8,26.9,123.9,247.7,77.8,82.3,5.28,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Nagapattinam,Tamil Nadu,sugarcane,harvest,27.8,26.9,123.9,247.7,77.8,82.3,10.0,High,HIGH drought stress (124 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Namakkal,Tamil Nadu,rice,grain_filling,24.85,24.0,107.5,129.6,77.7,81.6,1.18,Low,No stress. Conditions are normal.
+Namakkal,Tamil Nadu,sugarcane,harvest,24.85,24.0,107.5,129.6,77.7,81.6,4.06,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Nilgiris,Tamil Nadu,rice,grain_filling,22.96,21.5,108.9,95.9,79.4,82.0,0.58,Low,No stress. Conditions are normal.
+Nilgiris,Tamil Nadu,sugarcane,harvest,22.96,21.5,108.9,95.9,79.4,82.0,1.38,Low,No stress. Conditions are normal.
+Perambalur,Tamil Nadu,rice,grain_filling,24.96,23.9,122.0,157.4,80.4,84.6,1.75,Low,No stress. Conditions are normal.
+Perambalur,Tamil Nadu,sugarcane,harvest,24.96,23.9,122.0,157.4,80.4,84.6,6.3,High,HIGH drought stress (35 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Pudukkottai,Tamil Nadu,rice,grain_filling,25.89,25.3,218.7,178.4,82.1,84.4,1.0,Low,No stress. Conditions are normal.
+Pudukkottai,Tamil Nadu,sugarcane,harvest,25.89,25.3,218.7,178.4,82.1,84.4,3.58,Moderate,Moderate stress. Excess rainfall — check field drainage.
+Ramanathapuram,Tamil Nadu,rice,grain_filling,27.41,26.3,212.2,219.2,78.7,83.5,0.65,Low,No stress. Conditions are normal.
+Ramanathapuram,Tamil Nadu,sugarcane,harvest,27.41,26.3,212.2,219.2,78.7,83.5,1.61,Low,No stress. Conditions are normal.
+Salem,Tamil Nadu,rice,grain_filling,24.85,24.0,107.5,129.6,77.7,81.6,1.18,Low,No stress. Conditions are normal.
+Salem,Tamil Nadu,sugarcane,harvest,24.85,24.0,107.5,129.6,77.7,81.6,4.06,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Sivaganga,Tamil Nadu,rice,grain_filling,26.43,25.6,202.4,199.7,81.7,84.7,0.31,Low,No stress. Conditions are normal.
+Sivaganga,Tamil Nadu,sugarcane,harvest,26.43,25.6,202.4,199.7,81.7,84.7,0.52,Low,No stress. Conditions are normal.
+Thanjavur,Tamil Nadu,rice,grain_filling,26.92,26.0,147.2,248.2,80.2,85.5,4.42,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Thanjavur,Tamil Nadu,sugarcane,harvest,26.92,26.0,147.2,248.2,80.2,85.5,10.0,High,HIGH drought stress (101 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Theni,Tamil Nadu,rice,grain_filling,23.88,21.9,184.8,151.3,79.7,85.7,1.22,Low,No stress. Conditions are normal.
+Theni,Tamil Nadu,sugarcane,harvest,23.88,21.9,184.8,151.3,79.7,85.7,3.39,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
+Thiruvallur,Tamil Nadu,rice,grain_filling,26.27,25.7,137.6,286.2,79.7,82.3,6.14,High,HIGH drought stress (149 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Thiruvallur,Tamil Nadu,sugarcane,harvest,26.27,25.7,137.6,286.2,79.7,82.3,10.0,High,HIGH drought stress (149 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Thiruvarur,Tamil Nadu,rice,grain_filling,26.92,26.0,147.2,248.2,80.2,85.5,4.42,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Thiruvarur,Tamil Nadu,sugarcane,harvest,26.92,26.0,147.2,248.2,80.2,85.5,10.0,High,HIGH drought stress (101 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Thoothukudi,Tamil Nadu,rice,grain_filling,27.16,26.0,192.7,218.9,80.1,85.2,1.45,Low,No stress. Conditions are normal.
+Thoothukudi,Tamil Nadu,sugarcane,harvest,27.16,26.0,192.7,218.9,80.1,85.2,4.85,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Tiruchchirappalli,Tamil Nadu,rice,grain_filling,25.51,24.7,175.4,166.6,81.2,84.1,0.42,Low,No stress. Conditions are normal.
+Tiruchchirappalli,Tamil Nadu,sugarcane,harvest,25.51,24.7,175.4,166.6,81.2,84.1,1.02,Low,No stress. Conditions are normal.
+Tirunelveli Kattabo,Tamil Nadu,rice,grain_filling,25.58,24.3,164.1,208.3,83.3,87.4,2.14,Low,No stress. Conditions are normal.
+Tirunelveli Kattabo,Tamil Nadu,sugarcane,harvest,25.58,24.3,164.1,208.3,83.3,87.4,7.77,High,HIGH drought stress (44 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Tiruvannamalai,Tamil Nadu,rice,grain_filling,24.94,24.3,124.2,218.2,80.9,85.4,4.06,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Tiruvannamalai,Tamil Nadu,sugarcane,harvest,24.94,24.3,124.2,218.2,80.9,85.4,10.0,High,HIGH drought stress (94 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Vellore,Tamil Nadu,rice,grain_filling,22.59,22.3,116.0,93.3,82.5,83.1,0.52,Low,No stress. Conditions are normal.
+Vellore,Tamil Nadu,sugarcane,harvest,22.59,22.3,116.0,93.3,82.5,83.1,1.96,Low,No stress. Conditions are normal.
+Villupuram,Tamil Nadu,rice,grain_filling,25.63,25.0,131.7,238.3,79.8,84.8,4.58,Moderate,Moderate stress. Rainfall deficit — consider supplemental irrigation.
+Villupuram,Tamil Nadu,sugarcane,harvest,25.63,25.0,131.7,238.3,79.8,84.8,10.0,High,HIGH drought stress (107 mm less rain than normal). Irrigate immediately — crop water demand critical.
+Virudhunagar,Tamil Nadu,rice,grain_filling,26.15,25.4,193.0,197.9,81.4,84.8,0.45,Low,No stress. Conditions are normal.
+Virudhunagar,Tamil Nadu,sugarcane,harvest,26.15,25.4,193.0,197.9,81.4,84.8,1.13,Low,No stress. Conditions are normal.
+Agra,Uttar Pradesh,wheat,vegetative,21.6,21.0,0.0,4.8,48.5,42.5,0.83,Low,No stress. Conditions are normal.
+Agra,Uttar Pradesh,sugarcane,harvest,21.6,21.0,0.0,4.8,48.5,42.5,1.08,Low,No stress. Conditions are normal.
+Aligarh,Uttar Pradesh,wheat,vegetative,20.93,20.0,0.0,3.7,50.5,45.4,0.73,Low,No stress. Conditions are normal.
+Aligarh,Uttar Pradesh,sugarcane,harvest,20.93,20.0,0.0,3.7,50.5,45.4,0.88,Low,No stress. Conditions are normal.
+Allahabad,Uttar Pradesh,wheat,vegetative,20.66,20.8,0.5,3.1,71.6,56.9,0.88,Low,No stress. Conditions are normal.
+Allahabad,Uttar Pradesh,sugarcane,harvest,20.66,20.8,0.5,3.1,71.6,56.9,1.04,Low,No stress. Conditions are normal.
+Ambedkar Nagar,Uttar Pradesh,wheat,vegetative,20.49,20.2,0.5,2.2,72.7,58.7,0.75,Low,No stress. Conditions are normal.
+Ambedkar Nagar,Uttar Pradesh,sugarcane,harvest,20.49,20.2,0.5,2.2,72.7,58.7,0.86,Low,No stress. Conditions are normal.
+Auraiya,Uttar Pradesh,wheat,vegetative,21.21,20.9,0.2,4.8,55.3,47.7,0.83,Low,No stress. Conditions are normal.
+Auraiya,Uttar Pradesh,sugarcane,harvest,21.21,20.9,0.2,4.8,55.3,47.7,1.09,Low,No stress. Conditions are normal.
+Azamgarh,Uttar Pradesh,wheat,vegetative,20.58,20.5,1.0,1.6,74.3,59.2,0.65,Low,No stress. Conditions are normal.
+Azamgarh,Uttar Pradesh,sugarcane,harvest,20.58,20.5,1.0,1.6,74.3,59.2,0.71,Low,No stress. Conditions are normal.
+Badaun,Uttar Pradesh,wheat,vegetative,20.77,19.9,0.1,3.7,52.2,47.5,0.69,Low,No stress. Conditions are normal.
+Badaun,Uttar Pradesh,sugarcane,harvest,20.77,19.9,0.1,3.7,52.2,47.5,0.84,Low,No stress. Conditions are normal.
+Baghpat,Uttar Pradesh,wheat,vegetative,20.93,19.5,0.0,3.8,42.8,45.4,0.82,Low,No stress. Conditions are normal.
+Baghpat,Uttar Pradesh,sugarcane,harvest,20.93,19.5,0.0,3.8,42.8,45.4,0.93,Low,No stress. Conditions are normal.
+Bahraich,Uttar Pradesh,wheat,vegetative,20.59,20.2,1.3,3.4,68.6,56.0,0.76,Low,No stress. Conditions are normal.
+Bahraich,Uttar Pradesh,sugarcane,harvest,20.59,20.2,1.3,3.4,68.6,56.0,0.88,Low,No stress. Conditions are normal.
+Ballia,Uttar Pradesh,wheat,vegetative,21.31,20.6,4.0,1.3,72.8,61.8,0.66,Low,No stress. Conditions are normal.
+Ballia,Uttar Pradesh,sugarcane,harvest,21.31,20.6,4.0,1.3,72.8,61.8,0.71,Low,No stress. Conditions are normal.
+Balrampur,Uttar Pradesh,wheat,vegetative,21.01,20.6,2.9,2.8,71.5,55.2,0.67,Low,No stress. Conditions are normal.
+Balrampur,Uttar Pradesh,sugarcane,harvest,21.01,20.6,2.9,2.8,71.5,55.2,0.68,Low,No stress. Conditions are normal.
+Banda,Uttar Pradesh,wheat,vegetative,20.99,20.9,0.7,4.0,64.6,55.5,0.7,Low,No stress. Conditions are normal.
+Banda,Uttar Pradesh,sugarcane,harvest,20.99,20.9,0.7,4.0,64.6,55.5,0.91,Low,No stress. Conditions are normal.
+Bara Banki,Uttar Pradesh,wheat,vegetative,20.51,20.0,1.4,3.1,67.0,56.5,0.65,Low,No stress. Conditions are normal.
+Bara Banki,Uttar Pradesh,sugarcane,harvest,20.51,20.0,1.4,3.1,67.0,56.5,0.73,Low,No stress. Conditions are normal.
+Bareilly,Uttar Pradesh,wheat,vegetative,20.84,19.4,0.4,3.8,55.3,54.1,0.63,Low,No stress. Conditions are normal.
+Bareilly,Uttar Pradesh,sugarcane,harvest,20.84,19.4,0.4,3.8,55.3,54.1,0.71,Low,No stress. Conditions are normal.
+Basti,Uttar Pradesh,wheat,vegetative,20.53,20.1,1.1,2.5,74.7,59.4,0.79,Low,No stress. Conditions are normal.
+Basti,Uttar Pradesh,sugarcane,harvest,20.53,20.1,1.1,2.5,74.7,59.4,0.87,Low,No stress. Conditions are normal.
+Bijnor,Uttar Pradesh,wheat,vegetative,20.85,19.0,0.0,4.4,44.5,51.7,1.28,Low,No stress. Conditions are normal.
+Bijnor,Uttar Pradesh,sugarcane,harvest,20.85,19.0,0.0,4.4,44.5,51.7,1.42,Low,No stress. Conditions are normal.
+Bulandshahr,Uttar Pradesh,wheat,vegetative,20.55,19.5,0.0,3.7,51.0,47.6,0.68,Low,No stress. Conditions are normal.
+Bulandshahr,Uttar Pradesh,sugarcane,harvest,20.55,19.5,0.0,3.7,51.0,47.6,0.82,Low,No stress. Conditions are normal.
+Chandauli,Uttar Pradesh,wheat,vegetative,20.7,20.6,6.3,2.8,73.7,59.4,0.74,Low,No stress. Conditions are normal.
+Chandauli,Uttar Pradesh,sugarcane,harvest,20.7,20.6,6.3,2.8,73.7,59.4,0.87,Low,No stress. Conditions are normal.
+Chitrakoot,Uttar Pradesh,wheat,vegetative,20.6,20.7,1.0,4.0,68.4,57.2,0.76,Low,No stress. Conditions are normal.
+Chitrakoot,Uttar Pradesh,sugarcane,harvest,20.6,20.7,1.0,4.0,68.4,57.2,0.95,Low,No stress. Conditions are normal.
+Deoria,Uttar Pradesh,wheat,vegetative,20.98,20.4,0.7,1.0,74.6,61.0,0.62,Low,No stress. Conditions are normal.
+Deoria,Uttar Pradesh,sugarcane,harvest,20.98,20.4,0.7,1.0,74.6,61.0,0.63,Low,No stress. Conditions are normal.
+Etah,Uttar Pradesh,wheat,vegetative,21.14,20.5,0.0,4.3,51.0,44.4,0.8,Low,No stress. Conditions are normal.
+Etah,Uttar Pradesh,sugarcane,harvest,21.14,20.5,0.0,4.3,51.0,44.4,1.01,Low,No stress. Conditions are normal.
+Etawah,Uttar Pradesh,wheat,vegetative,21.1,20.7,0.2,4.3,54.3,46.8,0.79,Low,No stress. Conditions are normal.
+Etawah,Uttar Pradesh,sugarcane,harvest,21.1,20.7,0.2,4.3,54.3,46.8,1.01,Low,No stress. Conditions are normal.
+Faizabad,Uttar Pradesh,wheat,vegetative,20.43,20.2,1.2,2.5,70.0,57.7,0.64,Low,No stress. Conditions are normal.
+Faizabad,Uttar Pradesh,sugarcane,harvest,20.43,20.2,1.2,2.5,70.0,57.7,0.72,Low,No stress. Conditions are normal.
+Farrukhabad,Uttar Pradesh,wheat,vegetative,20.88,20.2,0.3,4.0,55.0,48.9,0.73,Low,No stress. Conditions are normal.
+Farrukhabad,Uttar Pradesh,sugarcane,harvest,20.88,20.2,0.3,4.0,55.0,48.9,0.9,Low,No stress. Conditions are normal.
+Fatehpur,Uttar Pradesh,wheat,vegetative,20.66,20.7,0.8,3.7,65.4,54.1,0.74,Low,No stress. Conditions are normal.
+Fatehpur,Uttar Pradesh,sugarcane,harvest,20.66,20.7,0.8,3.7,65.4,54.1,0.93,Low,No stress. Conditions are normal.
+Firozabad,Uttar Pradesh,wheat,vegetative,21.41,20.9,0.0,4.8,50.3,44.0,0.83,Low,No stress. Conditions are normal.
+Firozabad,Uttar Pradesh,sugarcane,harvest,21.41,20.9,0.0,4.8,50.3,44.0,1.09,Low,No stress. Conditions are normal.
+Gautam Buddha Nagar,Uttar Pradesh,wheat,vegetative,21.4,19.9,0.0,3.7,43.5,43.3,0.63,Low,No stress. Conditions are normal.
+Gautam Buddha Nagar,Uttar Pradesh,sugarcane,harvest,21.4,19.9,0.0,3.7,43.5,43.3,0.72,Low,No stress. Conditions are normal.
+Ghaziabad,Uttar Pradesh,wheat,vegetative,21.4,19.9,0.0,3.7,43.5,43.3,0.63,Low,No stress. Conditions are normal.
+Ghaziabad,Uttar Pradesh,sugarcane,harvest,21.4,19.9,0.0,3.7,43.5,43.3,0.72,Low,No stress. Conditions are normal.
+Ghazipur,Uttar Pradesh,wheat,vegetative,20.9,20.9,6.1,1.9,74.2,59.0,0.81,Low,No stress. Conditions are normal.
+Ghazipur,Uttar Pradesh,sugarcane,harvest,20.9,20.9,6.1,1.9,74.2,59.0,0.96,Low,No stress. Conditions are normal.
+Gonda,Uttar Pradesh,wheat,vegetative,20.5,20.1,1.6,2.8,70.8,58.5,0.66,Low,No stress. Conditions are normal.
+Gonda,Uttar Pradesh,sugarcane,harvest,20.5,20.1,1.6,2.8,70.8,58.5,0.72,Low,No stress. Conditions are normal.
+Gorakhpur,Uttar Pradesh,wheat,vegetative,20.68,20.3,0.4,1.3,74.3,59.6,0.7,Low,No stress. Conditions are normal.
+Gorakhpur,Uttar Pradesh,sugarcane,harvest,20.68,20.3,0.4,1.3,74.3,59.6,0.76,Low,No stress. Conditions are normal.
+Hamirpur,Uttar Pradesh,wheat,vegetative,21.22,20.9,0.4,4.5,60.8,54.3,0.74,Low,No stress. Conditions are normal.
+Hamirpur,Uttar Pradesh,sugarcane,harvest,21.22,20.9,0.4,4.5,60.8,54.3,0.97,Low,No stress. Conditions are normal.
+Hardoi,Uttar Pradesh,wheat,vegetative,20.7,19.8,0.8,3.7,59.4,53.6,0.66,Low,No stress. Conditions are normal.
+Hardoi,Uttar Pradesh,sugarcane,harvest,20.7,19.8,0.8,3.7,59.4,53.6,0.78,Low,No stress. Conditions are normal.
+Hathras,Uttar Pradesh,wheat,vegetative,21.22,20.7,0.0,4.0,50.1,42.5,0.8,Low,No stress. Conditions are normal.
+Hathras,Uttar Pradesh,sugarcane,harvest,21.22,20.7,0.0,4.0,50.1,42.5,1.0,Low,No stress. Conditions are normal.
+Jalaun,Uttar Pradesh,wheat,vegetative,21.45,21.2,0.1,4.8,56.2,48.9,0.82,Low,No stress. Conditions are normal.
+Jalaun,Uttar Pradesh,sugarcane,harvest,21.45,21.2,0.1,4.8,56.2,48.9,1.1,Low,No stress. Conditions are normal.
+Jaunpur,Uttar Pradesh,wheat,vegetative,20.6,20.9,0.8,2.5,73.4,58.0,0.84,Low,No stress. Conditions are normal.
+Jaunpur,Uttar Pradesh,sugarcane,harvest,20.6,20.9,0.8,2.5,73.4,58.0,0.93,Low,No stress. Conditions are normal.
+Jhansi,Uttar Pradesh,wheat,vegetative,21.41,21.3,0.1,6.9,55.9,49.4,1.0,Low,No stress. Conditions are normal.
+Jhansi,Uttar Pradesh,sugarcane,harvest,21.41,21.3,0.1,6.9,55.9,49.4,1.39,Low,No stress. Conditions are normal.
+Jyotiba Phule Nagar,Uttar Pradesh,wheat,vegetative,20.36,19.1,0.0,4.0,50.4,50.1,0.63,Low,No stress. Conditions are normal.
+Jyotiba Phule Nagar,Uttar Pradesh,sugarcane,harvest,20.36,19.1,0.0,4.0,50.4,50.1,0.76,Low,No stress. Conditions are normal.
+Kannauj,Uttar Pradesh,wheat,vegetative,21.1,20.7,0.2,4.3,54.3,46.8,0.79,Low,No stress. Conditions are normal.
+Kannauj,Uttar Pradesh,sugarcane,harvest,21.1,20.7,0.2,4.3,54.3,46.8,1.01,Low,No stress. Conditions are normal.
+Kanpur Dehat,Uttar Pradesh,wheat,vegetative,20.89,20.8,0.6,4.0,59.7,49.9,0.75,Low,No stress. Conditions are normal.
+Kanpur Dehat,Uttar Pradesh,sugarcane,harvest,20.89,20.8,0.6,4.0,59.7,49.9,0.96,Low,No stress. Conditions are normal.
+Kanpur,Uttar Pradesh,wheat,vegetative,20.63,20.6,1.0,3.7,63.9,52.5,0.73,Low,No stress. Conditions are normal.
+Kanpur,Uttar Pradesh,sugarcane,harvest,20.63,20.6,1.0,3.7,63.9,52.5,0.9,Low,No stress. Conditions are normal.
+Kaushambi,Uttar Pradesh,wheat,vegetative,20.82,21.0,0.6,3.1,67.9,55.5,0.78,Low,No stress. Conditions are normal.
+Kaushambi,Uttar Pradesh,sugarcane,harvest,20.82,21.0,0.6,3.1,67.9,55.5,0.93,Low,No stress. Conditions are normal.
+Kushinagar,Uttar Pradesh,wheat,vegetative,20.99,20.2,1.8,1.3,77.7,62.7,0.7,Low,No stress. Conditions are normal.
+Kushinagar,Uttar Pradesh,sugarcane,harvest,20.99,20.2,1.8,1.3,77.7,62.7,0.69,Low,No stress. Conditions are normal.
+Lakhimpur Kheri,Uttar Pradesh,wheat,vegetative,20.6,19.7,0.6,4.1,65.9,56.6,0.85,Low,No stress. Conditions are normal.
+Lakhimpur Kheri,Uttar Pradesh,sugarcane,harvest,20.6,19.7,0.6,4.1,65.9,56.6,1.0,Low,No stress. Conditions are normal.
+Lalitpur,Uttar Pradesh,wheat,vegetative,20.56,20.3,1.1,9.2,60.7,57.3,1.04,Low,No stress. Conditions are normal.
+Lalitpur,Uttar Pradesh,sugarcane,harvest,20.56,20.3,1.1,9.2,60.7,57.3,1.49,Low,No stress. Conditions are normal.
+Lucknow,Uttar Pradesh,wheat,vegetative,20.56,20.2,1.2,3.7,63.6,53.7,0.7,Low,No stress. Conditions are normal.
+Lucknow,Uttar Pradesh,sugarcane,harvest,20.56,20.2,1.2,3.7,63.6,53.7,0.84,Low,No stress. Conditions are normal.
+Maharajganj,Uttar Pradesh,wheat,vegetative,20.99,20.2,1.8,1.3,77.7,62.7,0.7,Low,No stress. Conditions are normal.
+Maharajganj,Uttar Pradesh,sugarcane,harvest,20.99,20.2,1.8,1.3,77.7,62.7,0.69,Low,No stress. Conditions are normal.
+Mahoba,Uttar Pradesh,wheat,vegetative,21.22,20.9,0.4,4.5,60.8,54.3,0.74,Low,No stress. Conditions are normal.
+Mahoba,Uttar Pradesh,sugarcane,harvest,21.22,20.9,0.4,4.5,60.8,54.3,0.97,Low,No stress. Conditions are normal.
+Mainpuri,Uttar Pradesh,wheat,vegetative,21.41,20.9,0.0,4.8,50.3,44.0,0.83,Low,No stress. Conditions are normal.
+Mainpuri,Uttar Pradesh,sugarcane,harvest,21.41,20.9,0.0,4.8,50.3,44.0,1.09,Low,No stress. Conditions are normal.
+Mathura,Uttar Pradesh,wheat,vegetative,21.76,20.8,0.1,4.2,45.9,40.5,0.78,Low,No stress. Conditions are normal.
+Mathura,Uttar Pradesh,sugarcane,harvest,21.76,20.8,0.1,4.2,45.9,40.5,0.96,Low,No stress. Conditions are normal.
+Mau,Uttar Pradesh,wheat,vegetative,20.91,20.5,2.6,1.3,73.8,60.9,0.62,Low,No stress. Conditions are normal.
+Mau,Uttar Pradesh,sugarcane,harvest,20.91,20.5,2.6,1.3,73.8,60.9,0.65,Low,No stress. Conditions are normal.
+Meerut,Uttar Pradesh,wheat,vegetative,20.93,19.5,0.0,3.8,42.8,45.4,0.82,Low,No stress. Conditions are normal.
+Meerut,Uttar Pradesh,sugarcane,harvest,20.93,19.5,0.0,3.8,42.8,45.4,0.93,Low,No stress. Conditions are normal.
+Mirzapur,Uttar Pradesh,wheat,vegetative,20.62,20.8,2.5,3.4,72.9,57.9,0.72,Low,No stress. Conditions are normal.
+Mirzapur,Uttar Pradesh,sugarcane,harvest,20.62,20.8,2.5,3.4,72.9,57.9,0.78,Low,No stress. Conditions are normal.
+Moradabad,Uttar Pradesh,wheat,vegetative,20.54,19.6,0.2,3.8,53.1,49.8,0.65,Low,No stress. Conditions are normal.
+Moradabad,Uttar Pradesh,sugarcane,harvest,20.54,19.6,0.2,3.8,53.1,49.8,0.79,Low,No stress. Conditions are normal.
+Muzaffarnagar,Uttar Pradesh,wheat,vegetative,21.05,19.0,0.0,4.1,38.5,48.1,1.45,Low,No stress. Conditions are normal.
+Muzaffarnagar,Uttar Pradesh,sugarcane,harvest,21.05,19.0,0.0,4.1,38.5,48.1,1.57,Low,No stress. Conditions are normal.
+Pilibhit,Uttar Pradesh,wheat,vegetative,20.85,19.5,0.6,4.1,60.6,56.8,0.72,Low,No stress. Conditions are normal.
+Pilibhit,Uttar Pradesh,sugarcane,harvest,20.85,19.5,0.6,4.1,60.6,56.8,0.82,Low,No stress. Conditions are normal.
+Pratapgarh,Uttar Pradesh,wheat,vegetative,20.37,20.4,0.4,2.8,71.5,57.3,0.8,Low,No stress. Conditions are normal.
+Pratapgarh,Uttar Pradesh,sugarcane,harvest,20.37,20.4,0.4,2.8,71.5,57.3,0.97,Low,No stress. Conditions are normal.
+Rae Bareli,Uttar Pradesh,wheat,vegetative,20.43,20.4,0.7,2.8,69.0,56.1,0.72,Low,No stress. Conditions are normal.
+Rae Bareli,Uttar Pradesh,sugarcane,harvest,20.43,20.4,0.7,2.8,69.0,56.1,0.87,Low,No stress. Conditions are normal.
+Rampur,Uttar Pradesh,wheat,vegetative,20.21,19.5,0.9,4.1,56.5,51.6,0.65,Low,No stress. Conditions are normal.
+Rampur,Uttar Pradesh,sugarcane,harvest,20.21,19.5,0.9,4.1,56.5,51.6,0.78,Low,No stress. Conditions are normal.
+Saharanpur,Uttar Pradesh,wheat,vegetative,21.23,18.8,0.0,5.0,34.8,49.9,2.03,Low,No stress. Conditions are normal.
+Saharanpur,Uttar Pradesh,sugarcane,harvest,21.23,18.8,0.0,5.0,34.8,49.9,2.2,Low,No stress. Conditions are normal.
+Sant Kabir Nagar,Uttar Pradesh,wheat,vegetative,20.68,20.3,0.4,1.3,74.3,59.6,0.7,Low,No stress. Conditions are normal.
+Sant Kabir Nagar,Uttar Pradesh,sugarcane,harvest,20.68,20.3,0.4,1.3,74.3,59.6,0.76,Low,No stress. Conditions are normal.
+Sant Ravi Das Nagar,Uttar Pradesh,wheat,vegetative,20.6,20.9,0.8,2.5,73.4,58.0,0.84,Low,No stress. Conditions are normal.
+Sant Ravi Das Nagar,Uttar Pradesh,sugarcane,harvest,20.6,20.9,0.8,2.5,73.4,58.0,0.93,Low,No stress. Conditions are normal.
+Shahjahanpur,Uttar Pradesh,wheat,vegetative,20.64,19.5,0.0,3.8,60.0,55.6,0.74,Low,No stress. Conditions are normal.
+Shahjahanpur,Uttar Pradesh,sugarcane,harvest,20.64,19.5,0.0,3.8,60.0,55.6,0.88,Low,No stress. Conditions are normal.
+Shravasti,Uttar Pradesh,wheat,vegetative,20.76,20.3,2.8,3.1,71.5,56.6,0.66,Low,No stress. Conditions are normal.
+Shravasti,Uttar Pradesh,sugarcane,harvest,20.76,20.3,2.8,3.1,71.5,56.6,0.68,Low,No stress. Conditions are normal.
+Siddharth Nagar,Uttar Pradesh,wheat,vegetative,20.69,20.2,1.0,1.3,76.9,60.3,0.72,Low,No stress. Conditions are normal.
+Siddharth Nagar,Uttar Pradesh,sugarcane,harvest,20.69,20.2,1.0,1.3,76.9,60.3,0.74,Low,No stress. Conditions are normal.
+Sitapur,Uttar Pradesh,wheat,vegetative,20.49,19.9,0.7,3.7,64.6,55.0,0.77,Low,No stress. Conditions are normal.
+Sitapur,Uttar Pradesh,sugarcane,harvest,20.49,19.9,0.7,3.7,64.6,55.0,0.93,Low,No stress. Conditions are normal.
+Sonbhadra,Uttar Pradesh,wheat,vegetative,20.77,20.5,22.7,4.3,71.4,59.7,1.48,Low,No stress. Conditions are normal.
+Sonbhadra,Uttar Pradesh,sugarcane,harvest,20.77,20.5,22.7,4.3,71.4,59.7,2.02,Low,No stress. Conditions are normal.
+Sultanpur,Uttar Pradesh,wheat,vegetative,20.43,20.2,1.2,2.5,70.0,57.7,0.64,Low,No stress. Conditions are normal.
+Sultanpur,Uttar Pradesh,sugarcane,harvest,20.43,20.2,1.2,2.5,70.0,57.7,0.72,Low,No stress. Conditions are normal.
+Unnao,Uttar Pradesh,wheat,vegetative,20.63,20.6,1.0,3.7,63.9,52.5,0.73,Low,No stress. Conditions are normal.
+Unnao,Uttar Pradesh,sugarcane,harvest,20.63,20.6,1.0,3.7,63.9,52.5,0.9,Low,No stress. Conditions are normal.
+Varanasi,Uttar Pradesh,wheat,vegetative,20.8,21.0,2.2,1.9,73.4,57.3,0.69,Low,No stress. Conditions are normal.
+Varanasi,Uttar Pradesh,sugarcane,harvest,20.8,21.0,2.2,1.9,73.4,57.3,0.7,Low,No stress. Conditions are normal.
+Almora,Uttarakhand,wheat,vegetative,17.01,15.7,1.6,5.0,60.1,51.2,0.9,Low,No stress. Conditions are normal.
+Bageshwar,Uttarakhand,wheat,vegetative,7.67,8.9,2.1,5.9,59.6,45.1,1.32,Low,No stress. Conditions are normal.
+Chamoli,Uttarakhand,wheat,vegetative,3.04,3.3,1.2,5.6,54.3,44.6,0.93,Low,No stress. Conditions are normal.
+Champawat,Uttarakhand,wheat,vegetative,14.91,13.9,4.0,5.6,64.8,51.6,0.82,Low,No stress. Conditions are normal.
+Dehra Dun,Uttarakhand,wheat,vegetative,14.74,13.5,0.2,5.9,47.9,50.3,0.98,Low,No stress. Conditions are normal.
+Haridwar,Uttarakhand,wheat,vegetative,19.76,18.0,0.0,5.0,42.6,50.4,1.37,Low,No stress. Conditions are normal.
+Naini Tal,Uttarakhand,wheat,vegetative,17.01,15.7,1.6,5.0,60.1,51.2,0.9,Low,No stress. Conditions are normal.
+Pauri Garhwal,Uttarakhand,wheat,vegetative,16.16,14.6,0.7,5.3,53.9,51.3,0.83,Low,No stress. Conditions are normal.
+Pithoragarh,Uttarakhand,wheat,vegetative,3.68,2.6,1.9,5.9,57.0,49.2,0.88,Low,No stress. Conditions are normal.
+Rudra Prayag,Uttarakhand,wheat,vegetative,3.04,3.3,1.2,5.6,54.3,44.6,0.93,Low,No stress. Conditions are normal.
+Tehri Garhwal,Uttarakhand,wheat,vegetative,8.64,9.9,1.0,5.9,56.4,46.9,1.24,Low,No stress. Conditions are normal.
+Udham Singh Nagar,Uttarakhand,wheat,vegetative,20.21,19.5,0.9,4.1,56.5,51.6,0.65,Low,No stress. Conditions are normal.
+Uttarkashi,Uttarakhand,wheat,vegetative,-1.06,-3.2,1.3,6.5,56.1,53.2,0.98,Low,No stress. Conditions are normal.
+Bankura,West Bengal,wheat,vegetative,22.0,20.8,30.6,11.6,81.4,75.2,1.44,Low,No stress. Conditions are normal.
+Barddhaman,West Bengal,wheat,vegetative,22.51,21.1,27.0,10.4,78.0,75.5,1.2,Low,No stress. Conditions are normal.
+Birbhum,West Bengal,wheat,vegetative,22.22,20.8,32.3,8.0,77.7,74.4,1.64,Low,No stress. Conditions are normal.
+Dakshin Dinajpur,West Bengal,wheat,vegetative,23.07,20.9,47.2,5.3,71.9,78.8,3.11,Moderate,Moderate stress. Above-normal temperature — monitor for heat stress; excess rainfall — check field drainage.
+Darjiling,West Bengal,wheat,vegetative,15.96,15.3,44.0,4.2,74.1,68.9,2.47,Low,No stress. Conditions are normal.
+East Midnapore,West Bengal,wheat,vegetative,23.34,22.3,33.2,26.1,81.0,76.4,0.71,Low,No stress. Conditions are normal.
+Haora,West Bengal,wheat,vegetative,23.3,21.8,37.3,22.0,78.6,77.8,1.08,Low,No stress. Conditions are normal.
+Hugli,West Bengal,wheat,vegetative,23.27,21.4,28.6,17.1,75.9,77.9,1.04,Low,No stress. Conditions are normal.
+Jalpaiguri,West Bengal,wheat,vegetative,21.58,20.8,16.4,5.9,71.5,74.3,0.9,Low,No stress. Conditions are normal.
+Kochbihar,West Bengal,wheat,vegetative,21.58,20.8,16.4,5.9,71.5,74.3,0.9,Low,No stress. Conditions are normal.
+Kolkata,West Bengal,wheat,vegetative,23.3,21.8,37.3,22.0,78.6,77.8,1.08,Low,No stress. Conditions are normal.
+Maldah,West Bengal,wheat,vegetative,23.0,21.2,48.4,5.6,71.8,75.1,2.84,Low,No stress. Conditions are normal.
+Murshidabad,West Bengal,wheat,vegetative,22.94,21.4,32.9,9.8,75.0,75.4,1.51,Low,No stress. Conditions are normal.
+Nadia,West Bengal,wheat,vegetative,23.48,21.8,36.7,16.9,73.8,76.6,1.53,Low,No stress. Conditions are normal.
+North 24 Parganas,West Bengal,wheat,vegetative,23.79,22.1,49.4,28.2,76.4,77.2,1.46,Low,No stress. Conditions are normal.
+Puruliya,West Bengal,wheat,vegetative,20.95,20.0,34.0,7.2,79.9,72.9,1.86,Low,No stress. Conditions are normal.
+South 24 Parganas,West Bengal,wheat,vegetative,23.94,23.1,59.9,30.4,79.3,74.3,1.91,Low,No stress. Conditions are normal.
+Uttar Dinajpur,West Bengal,wheat,vegetative,23.0,20.7,14.7,5.3,69.0,75.2,1.3,Low,No stress. Conditions are normal.
+West Midnapore,West Bengal,wheat,vegetative,22.82,21.4,23.5,17.7,80.8,77.8,0.64,Low,No stress. Conditions are normal.

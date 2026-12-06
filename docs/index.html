@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FasalAlert, crop weather stress across India</title>
-<meta name="description" content="Which Indian districts' crops are under weather stress: the last 30 days of weather in every district compared with IMD normals and scored for each crop at its current growth stage.">
+<meta name="description" content="Which Indian districts' crops are under weather stress: the last 30 days of weather in every district compared with the normal for the same days and scored for each crop at its current growth stage.">
 <meta property="og:title" content="FasalAlert, crop weather stress across India">
 <meta property="og:description" content="Zoomable map of crop weather stress in every Indian district, from the last 30 days of weather.">
 <meta property="og:image" content="https://sathwikramaka.github.io/fasalalert/figures/dashboard.jpg">
@@ -28,7 +28,10 @@
   --accent: #2d6a4f;    /* field green */
   --accent-soft: #e6f0ea;
   --on-ink: #ffffff;
-  --map-bg: #e9ebe7;
+  --map-bg: #dbe3e6;   /* sea */
+  --land: #eef0ec;
+  --land-line: #c2c8c1;
+  --border: #2f3b34;    /* India's boundary */
   --edge: rgb(0 0 0 / .12);
   --shadow: 0 1px 2px rgb(27 38 32 / .12), 0 0 0 1px rgb(27 38 32 / .1);
   --font: "Anek Latin", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -48,7 +51,10 @@
   --accent: #82c2a0;
   --accent-soft: #1d2c23;
   --on-ink: #161e19;
-  --map-bg: #1a211c;
+  --map-bg: #111a1d;
+  --land: #1e2621;
+  --land-line: #39443d;
+  --border: #c9d3cc;
   --edge: rgb(255 255 255 / .14);
   --shadow: 0 1px 3px rgb(0 0 0 / .5), 0 0 0 1px rgb(255 255 255 / .08);
 }
@@ -134,6 +140,9 @@ h1 { font-size: clamp(1.75rem, 1.3rem + 1vw, 2.125rem); line-height: 1.1; letter
 .leaflet-tooltip.tip::before { display: none; }
 .tip b { font-weight: 600; }
 .tip span { color: var(--muted); }
+.leaflet-tooltip.state { padding: 0; border: 0; background: none; box-shadow: none; color: var(--ink-2); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 3px var(--land), 0 0 3px var(--land); }
+.leaflet-tooltip.state::before { display: none; }
+.sw.line { background: none; box-shadow: none; border-top: 2px solid var(--border); height: 0; width: 14px; }
 .leaflet-popup-content-wrapper { border-radius: var(--r-md); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
 .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
@@ -292,16 +301,16 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
   <p class="dek">A crop is stressed when the weather is far from what is normal for its district at that time of year, and more so at sensitive stages such as flowering.</p>
   <div class="cols">
     <ol class="how">
-      <li><b>Recent weather</b><span>Average temperature, total rainfall and average humidity over the last 30 days, at the centre of every district.</span></li>
-      <li><b>Compare with normal</b><span>Each is compared with the IMD climate normal for the same days, giving how much warmer or colder, wetter or drier it has been.</span></li>
-      <li><b>Find the crop's stage</b><span>The ICAR crop calendar gives which crops a district grows and when they are sown and harvested, so each crop's stage this month.</span></li>
-      <li><b>Score from 0 to 10</b><span>Each difference is measured against ICAR stress thresholds for that crop and stage, weighted, and added. The biggest part of the score decides the advice.</span></li>
+      <li><b>Recent weather</b><span>Average temperature, total rainfall and average humidity over the last 30 days, at the centre of every district, from NASA POWER.</span></li>
+      <li><b>Compare with normal</b><span>Each is compared with the 2001–2025 normal for the same days at the same point, from the same source, giving how much warmer or colder, wetter or drier it has been.</span></li>
+      <li><b>Find the crop's stage</b><span>The crop calendar gives which crops a district grows and when they are sown and harvested, so each crop's stage this month.</span></li>
+      <li><b>Score from 0 to 10</b><span>Each difference is measured against stress thresholds for that crop and stage, weighted, and added. The biggest part of the score decides the advice.</span></li>
     </ol>
     <div class="panel">
       <h3>Stress levels</h3>
       <p>The same levels and advice as the FasalAlert app.</p>
       <ul class="levels" id="levels"></ul>
-      <p>The <a href="https://github.com/sathwikramaka/fasalalert#run-it-yourself">FasalAlert app</a> runs the same score for any district, crop and stage you choose. Normals are monthly and often shared across a state, so treat the map as a first look, not a field forecast.</p>
+      <p>The <a href="https://github.com/sathwikramaka/fasalalert#run-it-yourself">FasalAlert app</a> runs the same score for any district, crop and stage you choose. Weather is taken at one point per district on a grid about 50 km wide, and the crop calendar is mostly one per state, so treat the map as a first look, not a field forecast.</p>
     </div>
   </div>
 </div></section>
@@ -328,7 +337,7 @@ footer .credit { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid var(
       </ul>
     </div>
   </div>
-  <p class="credit">Data: weather by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0), IMD district climate normals, ICAR crop calendar and stress thresholds, GADM district boundaries. Base maps © Esri and © OpenStreetMap contributors.</p>
+  <p class="credit">Data: daily weather and the 2001–2025 normals from the <a href="https://power.larc.nasa.gov/">NASA POWER</a> project; crop calendar and stress thresholds compiled by the team from ICAR sources; district boundaries from GADM; India's boundary and neighbouring land from <a href="https://www.naturalearthdata.com/">Natural Earth</a>, India's point of view. Satellite imagery © Esri, Maxar, Earthstar Geographics. These data were obtained from the NASA Langley Research Center (LaRC) POWER Project funded through the NASA Earth Science/Applied Science Program.</p>
 </div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -377,24 +386,23 @@ const score = d => {  // [css, crop] for the current crop choice, or null when n
 const delta = (d, i) => d.obs[i] - d.norm[i];
 const colour = d => {
   if (!d) return null;
-  if (d.fit === false) return NOFIT();
   if (cur === 'css') { const s = score(d); return s ? RAMP[dark() ? 'dark' : 'light'][bin(s[0], CSS_EDGES)] : null; }
   const L = LAYERS[cur];
   return DIV[cur][dark() ? 'dark' : 'light'][bin(delta(d, L.i), L.edges)];
 };
 
 // ---------- intro and results ----------
-const all = F.districts, ok = all.filter(d => d.fit !== false), inField = all.filter(d => Object.keys(d.crops).length);
-const NOFIT = () => dark() ? '#5f6761' : '#a3aaa4';  // normal is for another altitude: neutral, on every layer
+const all = F.districts, ok = all.filter(d => !d.held_by), inField = all.filter(d => Object.keys(d.crops).length);  // ok: districts, not the occupied areas
+const HELD = d => `Indian territory under ${d.held_by === 'China' ? 'Chinese' : 'Pakistani'} occupation`;
 for (const d of all) for (const s of Object.values(d.crops)) s.advice = s.advice.replace(/^HIGH /, 'High ');  // the app's advice shouts
 const pairs = all.flatMap(d => Object.entries(d.crops).map(([c, s]) => ({d, c, ...s})));
 const nCls = k => pairs.filter(p => p.cls === k).length;
-$('lede').innerHTML = `We compared the last 30 days of weather in all <strong class="num">${fmt(all.length)}</strong> districts with what is normal, and scored each crop at its current stage. Weather from ${day(F.start)} to ${day(F.end)}.`;
+$('lede').innerHTML = `We compared the last 30 days of weather in all <strong class="num">${fmt(ok.length)}</strong> districts with what is normal, and scored each crop at its current stage. Weather from ${day(F.start)} to ${day(F.end)}.`;
 $('month-h').textContent = `${MONTH} at a glance`;
 const share = f => ok.filter(f).length;
 const warm = share(d => delta(d, 0) > .5), dry = share(d => delta(d, 1) < -5), humid = share(d => delta(d, 2) > 2);
 const med = i => { const v = ok.map(d => delta(d, i)).sort((a, b) => a - b); return v[v.length >> 1]; };
-$('month-dek').textContent = `Across ${fmt(inField.length)} districts, ${fmt(pairs.length)} crops are in the field this ${MONTH}. ${fmt(nCls('High'))} of them are under high stress and ${fmt(nCls('Moderate'))} under moderate stress. ${fmt(all.length - ok.length)} districts, all in hill states, are left out because their normal is for a different altitude.`;
+$('month-dek').textContent = `Across ${fmt(inField.length)} districts, ${fmt(pairs.length)} crops are in the field this ${MONTH}. ${fmt(nCls('High'))} of them are under high stress and ${fmt(nCls('Moderate'))} under moderate stress.`;
 $('stats').innerHTML = [
   [warm, 'districts were warmer than normal', `By more than half a degree. Typical district: ${sgn(med(0))} °C.`],
   [dry, 'districts had less rain than normal', `By more than 5 mm. Typical district: ${sgn(med(1), 0)} mm.`],
@@ -437,7 +445,7 @@ $('layers').insertAdjacentHTML('beforeend',
   opts.map(([v, n, k, wide]) => `<label class="opt${wide ? ' wide' : ''}"><input type="radio" name="layer" value="${v}"${v === 'css:all' ? ' checked' : ''}${k ? '' : ' disabled'}>${n}<small>${k ? fmt(k) : 'not in field'}</small></label>`).join('') +
   `</div><p class="sub">Weather against normal</p><div class="opts">` +
   ['temp', 'rain', 'hum'].map(k => `<label class="opt${k === 'hum' ? ' wide' : ''}"><input type="radio" name="layer" value="${k}">${LAYERS[k].name}</label>`).join('') + '</div>');
-const nofitKey = () => `<div class="nofill">${sw(NOFIT())}Normal is for a different altitude, left out</div>`;
+const nofitKey = () => `<div class="nofill"><i class="sw line"></i>India's boundary, with the areas under Pakistani and Chinese occupation</div>`;
 const drawKey = () => {
   if (cur === 'css') {
     const r = RAMP[dark() ? 'dark' : 'light'];
@@ -468,11 +476,12 @@ redraw();
 // ---------- map ----------
 if (!window.L) { $('map').innerHTML = '<p style="padding:20px">The map could not load. Check the internet connection and reload the page.</p>'; onTheme = redraw; return; }
 let opacity = .85;
-const map = L.map('map', {zoomSnap: .25, minZoom: 4, maxZoom: 12, preferCanvas: true});
+const map = L.map('map', {zoomSnap: .25, minZoom: 2, maxZoom: 12, preferCanvas: true});
 const geo = L.geoJSON(window.FA_GEO, {style: f => style(D.get(f.properties.id))});
 const IB = geo.getBounds();
 const fit = () => map.fitBounds(IB, {padding: [12, 12]});
 fit();
+map.setMinZoom(map.getZoom() - .5);  // all of India fits, on a phone too
 map.setMaxBounds(IB.pad(.6));
 L.control.scale({imperial: false}).addTo(map);
 const Home = L.Control.extend({options: {position: 'topleft'}, onAdd() {
@@ -483,33 +492,35 @@ const Home = L.Control.extend({options: {position: 'topleft'}, onAdd() {
 }});
 new Home().addTo(map);
 
-const GRAY = kind => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark() ? 'Dark' : 'Light'}_Gray_${kind}/MapServer/tile/{z}/{y}/{x}`;
+// No map tiles with boundaries: they cut Indian territory. Land and India's boundary come
+// from Natural Earth's India point of view; satellite imagery draws no boundaries.
+const css = v => getComputedStyle(root).getPropertyValue(v).trim();
+for (const [pane, z] of [['land', 250], ['border', 450]]) { map.createPane(pane).style.zIndex = z; map.getPane(pane).style.pointerEvents = 'none'; }
+const landStyle = () => ({fillColor: css('--land'), fillOpacity: 1, color: css('--land-line'), weight: .8});
 const BASES = {
-  Plain: L.tileLayer(GRAY('Base'), {maxNativeZoom: 16, attribution: 'Tiles © Esri'}),
+  Plain: L.geoJSON(window.FA_BASE, {pane: 'land', interactive: false, style: landStyle, attribution: 'Land and boundary: Natural Earth'}),
   Satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom: 18, attribution: 'Imagery © Esri, Maxar, Earthstar Geographics'}),
-  Streets: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxNativeZoom: 19, attribution: '© OpenStreetMap contributors'}),
 };
-map.createPane('names').style.zIndex = 450;
-map.getPane('names').style.pointerEvents = 'none';
-const names = L.tileLayer(GRAY('Reference'), {pane: 'names', maxNativeZoom: 16});
+const border = L.geoJSON(window.FA_OUTLINE, {pane: 'border', interactive: false, style: () => ({color: css('--border'), weight: 1.3, opacity: .9})}).addTo(map);
+const states = L.layerGroup(F.states.map(s => L.tooltip({permanent: true, direction: 'center', className: 'state', pane: 'border'}).setLatLng(s.at).setContent(s.name)));
 let base = BASES.Plain.addTo(map);
-names.addTo(map);
+const labelStates = () => map.getZoom() >= 5.5 && base === BASES.Plain ? states.addTo(map) : map.removeLayer(states);
+map.on('zoomend', labelStates); labelStates();
 function style(d) {
   const c = colour(d);
   return {color: dark() ? '#0f1511' : '#ffffff', weight: .6, opacity: .9, fillColor: c || '#000', fillOpacity: c ? opacity : 0};
 }
 geo.addTo(map);
 const restyle = () => geo.setStyle(f => style(D.get(f.properties.id)));
-onTheme = () => { BASES.Plain.setUrl(GRAY('Base')); names.setUrl(GRAY('Reference')); restyle(); redraw(); };
+onTheme = () => { BASES.Plain.setStyle(landStyle); border.setStyle({color: css('--border')}); restyle(); redraw(); };
 
 // hover
 const tipText = d => {
   if (!d) return '';
   let v;
-  if (d.fit === false) return `<b>${d.name}</b> <span>${d.state}</span><br><span>Normal is for a different altitude, left out</span>`;
   if (cur === 'css') { const s = score(d); v = s ? `${CN[s[1]]}, score <b>${fmt(s[0], 1)}</b>` : '<span>No crop scored this month</span>'; }
   else { const L = LAYERS[cur]; v = `${L.name} <b>${sgn(delta(d, L.i), L.d)} ${L.unit === 'points' ? 'points' : L.unit}</b>`; }
-  return `<b>${d.name}</b> <span>${d.state}</span><br>${v}`;
+  return `<b>${d.name}</b> <span>${d.state}</span><br>${d.held_by ? `<span>${HELD(d)}</span><br>` : ''}${v}`;
 };
 geo.eachLayer(l => {
   const d = D.get(l.feature.properties.id);
@@ -524,12 +535,12 @@ const row = (a, b) => `<div class="r"><span>${a}</span><span>${b}</span></div>`;
 function popup(d, at) {
   if (!d) return;
   const C = clsColour(), u = ['°C', 'mm', '%'], dd = [1, 0, 0];
-  let h = `<div class="pop"><h3>${d.name}</h3><span class="at">${d.state}</span><h4>Last 30 days${d.fit === false ? '' : ' against normal'}</h4>`;
+  let h = `<div class="pop"><h3>${d.name}</h3><span class="at">${d.state}</span>${d.held_by ? `<p class="adv">${HELD(d)}.</p>` : ''}<h4>Last 30 days against normal</h4>`;
   ['Temperature', 'Rainfall', 'Humidity'].forEach((n, i) => {
-    h += row(n, `${fmt(d.obs[i], dd[i])} ${u[i]}` + (d.fit === false ? '' : ` <em>${sgn(delta(d, i), dd[i])}</em>`));
+    h += row(n, `${fmt(d.obs[i], dd[i])} ${u[i]} <em>${sgn(delta(d, i), dd[i])}</em>`);
   });
   const cs = Object.entries(d.crops).sort((a, b) => b[1].css - a[1].css);
-  if (d.fit === false) h += '<small>The normal on file is for a different altitude than this district, so its crops are not scored.</small>';
+  if (d.held_by) h += '<small>The crop calendar does not cover this area, so no crops are scored.</small>';
   else if (cs.length) {
     h += '<h4>Crops in the field</h4>' + cs.map(([c, s]) => row(`${CN[c]}, ${SN[s.stage]}`, `${sw(C[s.cls])}${s.cls} ${fmt(s.css, 1)}`)).join('');
     const [c, s] = crop !== 'all' && d.crops[crop] ? [crop, d.crops[crop]] : cs[0];
@@ -554,8 +565,7 @@ $('bases').innerHTML = Object.keys(BASES).map(k => `<button type="button" aria-p
 $('bases').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   for (const x of $('bases').children) x.setAttribute('aria-pressed', x === b);
-  map.removeLayer(base); base = BASES[b.textContent].addTo(map); base.bringToBack();
-  if (b.textContent === 'Plain') names.addTo(map); else map.removeLayer(names);
+  map.removeLayer(base); base = BASES[b.textContent].addTo(map); labelStates();
 });
 $('op').addEventListener('input', e => { opacity = +e.target.value; restyle(); });
 window.__fa = {map, D, score, colour, popup};
