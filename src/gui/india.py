@@ -2,6 +2,7 @@
 # (docs/assets/data.js, written by scripts/build_dashboard.py), so the numbers match
 # the static page on GitHub Pages.
 import json
+import math
 import re
 from bisect import bisect_right
 from collections import Counter
@@ -35,6 +36,10 @@ def snapshot():
         for s in d["crops"].values():
             s["advice"] = re.sub(r"^HIGH ", "High ", s["advice"])  # the advice shouts
     return S
+
+
+def one(x):  # one decimal rounded down, so 5.95 (Moderate) shows 5.9, not a High-looking 6.0
+    return f"{math.floor(x * 10 + 1e-9) / 10:.1f}"
 
 
 def stage_name(s):
@@ -80,7 +85,7 @@ def tip(d, layer):
         value = f"{name} <b>{sgn(v, dp)} {unit}</b>"
     else:
         s = score(d, layer)
-        value = f"{s[0].capitalize()}, score <b>{s[1]['css']:.1f}</b>" if s else "No crop scored this month"
+        value = f"{s[0].capitalize()}, score <b>{one(s[1]['css'])}</b>" if s else "No crop scored this month"
     return f"<b>{d['name']}</b>, {d['state']}<br>" + (f"{held(d)}<br>" if d.get("held_by") else "") + value
 
 
@@ -99,7 +104,7 @@ def popup(d, layer):
     elif crops:
         h += "<p style='margin:8px 0 2px'><b>Crops in the field</b></p><table style='width:100%'>" + "".join(
             row(f"{c.capitalize()}, {stage_name(s['stage']).lower()}",
-                f"<span style='color:{LEVELS[s['cls']]}'>■</span> {s['cls']} {s['css']:.1f}") for c, s in crops) + "</table>"
+                f"<span style='color:{LEVELS[s['cls']]}'>■</span> {s['cls']} {one(s['css'])}") for c, s in crops) + "</table>"
         c, s = (layer, d["crops"][layer]) if layer in d["crops"] else crops[0]
         h += f"<p style='margin-top:8px'><b>{c.capitalize()}:</b> {s['advice']}</p>"
     else:
@@ -214,7 +219,7 @@ st.subheader("Most stressed districts")
 st.caption("The three highest scores for each crop in the field, with what is driving them and what farmers can do.")
 top = [p for c in F["crops"] for p in sorted((p for p in pairs if p[1] == c), key=lambda p: -p[2]["css"])[:3]]
 st.table(pd.DataFrame([{"District": d["name"], "State": d["state"], "Crop": c.capitalize(), "Stage": stage_name(s["stage"]),
-                        "Level": s["cls"], "Score": f"{s['css']:.1f}", "Advice": s["advice"],
+                        "Level": s["cls"], "Score": f"{one(s['css'])}", "Advice": s["advice"],
                         "Main cause": DRIVER.get(s["driver"], "")} for d, c, s in top]).set_index("District"))
 
 with open("docs/assets/fasalalert_snapshot.csv", "rb") as f:
