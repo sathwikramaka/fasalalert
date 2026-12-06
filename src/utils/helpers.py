@@ -1,8 +1,6 @@
 import calendar
 import re
 
-import pandas as pd
-
 # -----------------------------
 # ANOMALY CALCULATION
 # -----------------------------
@@ -24,25 +22,18 @@ def get_anomalies(temp, rain, humidity, normal_temp, normal_rain, normal_humidit
 
 
 # -----------------------------
-# IMD NORMALS FOR THE SAME DAYS AS THE OBSERVED WINDOW
+# NORMALS FOR THE SAME DAYS AS THE OBSERVED WINDOW
+# (data/normals_nasa_power.csv: monthly means at each district's weather point)
 # Temperature and humidity: mean of each day's monthly normal.
-# Rainfall: each day gets its month's total / days in that month, summed,
-# so a 30-day window is compared with about one month of normal rain.
+# Rainfall: each day's normal mm/day, summed over the window.
 # -----------------------------
 def normals_for_window(normals_df, district, state, days):
-    rows = normals_df[normals_df["district"].str.lower() == district.lower()]
-    if rows["state"].nunique() > 1:  # Aurangabad, Bilaspur, Hamirpur, Raigarh are in two states
-        rows = rows[rows["state"] == state]
+    # match the state too: Aurangabad, Bilaspur, Hamirpur, Raigarh are in two states
+    rows = normals_df[(normals_df["district"] == district) & (normals_df["state"] == state)]
     if rows.empty:
         return None
-    month = rows.set_index("month")
-    temp = rain = hum = 0.0
-    for d in days:
-        m = month.loc[d.month]
-        temp += m["normal_temp_c"]
-        hum  += m["normal_humidity_pct"]
-        rain += m["normal_rainfall_mm"] / calendar.monthrange(d.year, d.month)[1]
-    return temp / len(days), rain, hum / len(days)
+    m = rows.set_index("month").loc[[d.month for d in days]]
+    return m["temp_c"].mean(), m["rain_mm_day"].sum(), m["humidity_pct"].mean()
 
 
 # -----------------------------
@@ -124,43 +115,34 @@ def generate_advisory(css, crop, anomalies=None, components=None):
             if dominant == "temp":
                 if dt > 0:
                     return (f"{crop}: HIGH heat stress "
-                            f"(+{dt:.1f}°C above normal). "
+                            f"({dt:.1f} °C above normal). "
                             f"Irrigate within 48 hours to cool root zone.")
                 else:
                     return (f"{crop}: HIGH cold stress "
-                            f"({dt:.1f}°C below normal). "
+                            f"({-dt:.1f} °C below normal). "
                             f"Apply frost protection immediately.")
 
             elif dominant == "rain":
                 if dr < 0:
                     return (f"{crop}: HIGH drought stress "
-                            f"({dr:.1f}mm rainfall deficit). "
+                            f"({-dr:.0f} mm less rain than normal). "
                             f"Irrigate immediately — crop water demand critical.")
                 else:
                     return (f"{crop}: HIGH waterlogging risk "
-                            f"(+{dr:.1f}mm excess rainfall). "
+                            f"({dr:.0f} mm more rain than normal). "
                             f"Ensure drainage channels are clear.")
 
             else:  # humidity dominant
                 if dh > 0:
                     return (f"{crop}: HIGH humidity stress "
-                            f"(+{dh:.1f}% above normal). "
+                            f"(humidity {dh:.0f} points above normal). "
                             f"Apply fungicide — disease outbreak risk.")
                 else:
                     return (f"{crop}: HIGH dry stress "
-                            f"({dh:.1f}% below normal humidity). "
+                            f"(humidity {-dh:.0f} points below normal). "
                             f"Increase irrigation frequency.")
 
         return f"{crop}: HIGH stress! Take immediate action (irrigation/spray)."
-
-
-# -----------------------------
-# CSV EXPORT
-# -----------------------------
-def export_to_csv(data, filename="output.csv"):
-    df = pd.DataFrame(data)
-    df.to_csv(filename, index=False)
-    print(f"Data exported to {filename}")
 
 
 # -----------------------------
