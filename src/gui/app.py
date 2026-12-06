@@ -16,7 +16,7 @@ from src.logic.spatial import (
     build_choropleth_map
 )
 from src.logic.stress  import load_thresholds, stress_components, calculate_css, classify_css
-from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window
+from src.utils.helpers import get_anomalies, generate_advisory, normals_for_window, heat_days
 
 # ---------------------------
 # PAGE SETUP
@@ -119,13 +119,17 @@ if fetch:
             n_temp, n_rain, n_hum
         )
 
-        # Compute CSS using sign-aware delta formula
-        deltas = (anomalies["delta_temp"], anomalies["delta_rain"], anomalies["delta_humidity"])
-        css_score  = calculate_css(*deltas, crop, stage, thresholds)
-        components = stress_components(*deltas, crop, stage, thresholds)
+        # Hot days above the crop's heat limit, against a normal year
+        heat = heat_days(row["tmax"], normals_df, district, selected_state, days,
+                         thresholds[crop][stage]["temp_threshold"])
+
+        # Compute CSS: extra hot days, sign-aware rain and humidity
+        args = (heat, anomalies["delta_rain"], anomalies["delta_humidity"], crop, stage, thresholds)
+        css_score  = calculate_css(*args)
+        components = stress_components(*args)
 
         category = classify_css(css_score)
-        advisory = generate_advisory(css_score, crop.capitalize(), anomalies, components)
+        advisory = generate_advisory(css_score, crop.capitalize(), anomalies, components, heat)
 
         results.append({
             "District":      district,
@@ -134,6 +138,7 @@ if fetch:
             "Stage":         stage.replace("_", "-").capitalize(),
             "Temp (°C)":     row["temperature"],  # 30-day means and rain total
             "ΔTemp":         round(anomalies["delta_temp"],     2),
+            f"Days > {heat['limit']} °C": f"{heat['hot']} (normal {heat['usual']:.0f})",
             "Rainfall (mm)": row["rainfall"],
             "ΔRainfall":     round(anomalies["delta_rain"],     2),
             "Humidity (%)":  row["humidity"],

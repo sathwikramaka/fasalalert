@@ -10,28 +10,26 @@ def load_thresholds(path="data/crop_thresholds.json"):
 
 # -----------------------------
 # CALCULATE CSS — SIGN-AWARE
-# Uses direction of delta to apply correct threshold:
-#   Temperature  → heat threshold vs cold threshold
+#   Temperature  → extra hot days: how much more often than normal the day's
+#                  maximum passed the crop's heat limit (temp_threshold)
 #   Rainfall     → excess threshold vs deficit threshold
 #   Humidity     → high threshold vs low threshold
-# Cold/deficit/low thresholds default to 50% of the heat threshold
+# Deficit/low thresholds default to 50% of the main threshold
 # if not separately defined in crop_thresholds.json
 # -----------------------------
-def stress_components(delta_temp, delta_rain, delta_humidity, crop, stage, thresholds):
-    """Weighted stress from each variable; CSS is their sum x 10."""
+def stress_components(heat, delta_rain, delta_humidity, crop, stage, thresholds):
+    """Weighted stress from each variable; CSS is their sum x 10.
+    heat: {"hot": days above the limit, "usual": the same in a normal year, "days": days counted}
+    (from helpers.heat_days)."""
 
     crop_data = thresholds[crop][stage]
     weights   = crop_data["weights"]
 
     # --- TEMPERATURE ---
-    if delta_temp > 0:
-        # Heat stress
-        temp_score = delta_temp / crop_data["temp_threshold"]
-    else:
-        # Cold stress — use separate cold threshold if available, else 50% of heat
-        cold_thresh = crop_data.get("temp_threshold_cold",
-                                    crop_data["temp_threshold"] * 0.5)
-        temp_score  = abs(delta_temp) / cold_thresh
+    # The thresholds are absolute heat limits (35 °C for wheat at grain filling), so count
+    # the days above the limit and score the share of days beyond a normal year's count.
+    # Cold is not scored: the thresholds give no cold limits.
+    temp_score = max(0.0, (heat["hot"] - heat["usual"]) / heat["days"]) if heat["days"] else 0.0
 
     # --- RAINFALL ---
     if delta_rain >= 0:
@@ -60,10 +58,10 @@ def stress_components(delta_temp, delta_rain, delta_humidity, crop, stage, thres
     }
 
 
-def calculate_css(delta_temp, delta_rain, delta_humidity, crop, stage, thresholds):
+def calculate_css(heat, delta_rain, delta_humidity, crop, stage, thresholds):
 
     # --- CSS FORMULA ---
-    css = sum(stress_components(delta_temp, delta_rain, delta_humidity,
+    css = sum(stress_components(heat, delta_rain, delta_humidity,
                                 crop, stage, thresholds).values()) * 10
 
     # Clamp to valid 0–10 range
@@ -89,14 +87,11 @@ if __name__ == "__main__":
 
     thresholds = load_thresholds()
 
-    # Test 1: Heat stress
-    css1 = calculate_css(6, -30, 10, "wheat", "grain_filling", thresholds)
+    # Test 1: Heat + drought: 20 of 30 days above 35 °C against 3 normally
+    heat = {"hot": 20, "usual": 3, "days": 30}
+    css1 = calculate_css(heat, -30, 10, "wheat", "grain_filling", thresholds)
     print(f"Heat + Drought stress  → CSS: {css1} | {classify_css(css1)}")
 
-    # Test 2: Cold stress
-    css2 = calculate_css(-4, 5, -8, "wheat", "sowing", thresholds)
-    print(f"Cold stress            → CSS: {css2} | {classify_css(css2)}")
-
-    # Test 3: Normal conditions
-    css3 = calculate_css(0.5, 1.0, -0.5, "rice", "vegetative", thresholds)
-    print(f"Near-normal conditions → CSS: {css3} | {classify_css(css3)}")
+    # Test 2: Normal conditions
+    css2 = calculate_css({"hot": 0, "usual": 0, "days": 30}, 1.0, -0.5, "rice", "vegetative", thresholds)
+    print(f"Near-normal conditions → CSS: {css2} | {classify_css(css2)}")
