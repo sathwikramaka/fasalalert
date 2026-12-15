@@ -22,6 +22,8 @@ The last 30 days of weather in every district compared with the normal for the s
 
 </div>
 
+🎬 **[Walkthrough of the live app (54 s video)](docs/media/walkthrough.mp4)**
+
 ---
 
 ## 🧭 Where to use it
